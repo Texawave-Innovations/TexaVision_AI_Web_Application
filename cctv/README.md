@@ -30,7 +30,7 @@ logs/               backend.log (credentials redacted), process logs
 1. Python venv: `python -m venv .venv` then `.venv\Scripts\pip install -r backend\requirements.txt`
 2. Frontend: with Node 22+ on PATH: `cd frontend`, `npm install`, `npm run build`
    (this project used the portable Node in `tools\`).
-3. MediaMTX binary in `tools\mediamtx\` (https://github.com/bluenviron/mediamtx/releases).
+3. MediaMTX v1.21.4 binary in `tools\mediamtx\` (https://github.com/bluenviron/mediamtx/releases).
 4. FFmpeg (installed via winget, `Gyan.FFmpeg`) is needed only when a future KP2P adapter must transcode.
 5. `copy backend\.env.example backend\.env` and fill in camera credentials if/when RTSP is available.
 
@@ -62,25 +62,25 @@ the Reconnect button retries immediately. One camera failing never affects the o
 - **Windows Firewall prompt**: allow on Private networks only. Set the Wi-Fi profile to Private if devices cannot reach the laptop.
 
 ## AI model (YOLOv8) installation
-Model weights, the training dataset and sample footage are **not stored in this repository** (they are
-git-ignored). Obtain them from the Texawave internal share / project owner and place them as follows:
+The trained model **is included in this repository** at
+`runs/detect/runs/cctv/yolov8s_v13_baseline/weights/` (`best.pt` used for inference, `last.pt` last epoch), together with
+`args.yaml`, `results.csv` and `results.png` (training settings and metrics). It is the default path used by
+`predict_colored.py` and `backend/app/services/detector.py`; override with the `DETECT_MODEL` env var.
+No extra download is needed to run detection. `yolov8s.pt` (training only) is downloaded automatically by Ultralytics.
 
-| Asset | Place at | Notes |
-|---|---|---|
-| Trained seat-occupancy model `best.pt` | `runs/detect/runs/cctv/yolov8s_v13_baseline/weights/best.pt` | Default path used by `predict_colored.py` and `backend/app/services/detector.py`. Override with the `DETECT_MODEL` env var. |
-| Base model `yolov8s.pt` (training only) | project root | Downloaded automatically by Ultralytics (AGPL-3.0) when you train. |
+**Licence note:** the model is fine-tuned from Ultralytics YOLOv8 (AGPL-3.0), so it and code that uses it are subject to
+AGPL-3.0 terms. Review with the project owner before any external redistribution or commercial use.
 
-If `best.pt` is missing, the backend still starts; detection stays unavailable and the dashboard works without overlays.
 Detector settings (`backend/.env`): `DETECT_ENABLED` (1/0), `DETECT_CONF` (0.25), `DETECT_IMGSZ` (640), `DETECT_MODEL`.
 Classes: `0 EMPTY`, `1 OCCUPIED`, `2 PERSON`, `3 UNCERTAIN`.
 
 ## Dataset setup (training only)
-The dataset is the Roboflow export *CCTV Seat Occupancy Detection v13* (CC BY 4.0, 1316 images, 4 classes):
+The dataset is **not published** (its frames show identifiable employees in the mech room, so it stays internal). It is the Roboflow export *CCTV Seat Occupancy Detection v13* (CC BY 4.0, 1316 images, 4 classes):
 https://universe.roboflow.com/royals-workspace-oadp3/cctv-seat-occupancy-detection
-1. Export it in **YOLOv8** format and extract into `dataset/` (`train/`, `valid/`, `test/`, `data.yaml`).
+1. Obtain it from the project owner (or export it from Roboflow in **YOLOv8** format) and extract into `dataset/` (`train/`, `valid/`, `test/`, `data.yaml`).
 2. Set `path:` in `dataset/data.yaml` to your local `dataset` folder.
 3. Train: `yolo detect train model=yolov8s.pt data=dataset/data.yaml epochs=100 imgsz=640 project=runs/cctv name=yolov8s_v13_baseline`
-   (move/copy the resulting `weights/best.pt` to the path in the table above).
+   (move/copy the resulting `weights/best.pt` to `runs/detect/runs/cctv/yolov8s_v13_baseline/weights/`).
 
 ## Run the AI on an image or video
 `.venv\Scripts\python.exe predict_colored.py --source <image | video | folder>`
@@ -88,4 +88,4 @@ https://universe.roboflow.com/royals-workspace-oadp3/cctv-seat-occupancy-detecti
 
 ## Never commit
 `backend/.env`, `backend/config/cameras.yaml` (real MACs / device IDs), `auto.key` / `auto.crt` (MediaMTX TLS), footage,
-datasets, weights, logs, `tools/`. This repository is public.
+datasets, logs, `tools/`. This repository is public.
