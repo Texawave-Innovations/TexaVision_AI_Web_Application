@@ -60,3 +60,32 @@ the Reconnect button retries immediately. One camera failing never affects the o
 - **"MediaMTX down" badge**: see `logs\mediamtx.err.log`. Port conflicts on 8889/8189/8554 are the usual cause.
 - **LIVE but black video in a browser on another PC**: set `webrtcAdditionalHosts` and open UDP/TCP 8189.
 - **Windows Firewall prompt**: allow on Private networks only. Set the Wi-Fi profile to Private if devices cannot reach the laptop.
+
+## AI model (YOLOv8) installation
+Model weights, the training dataset and sample footage are **not stored in this repository** (they are
+git-ignored). Obtain them from the Texawave internal share / project owner and place them as follows:
+
+| Asset | Place at | Notes |
+|---|---|---|
+| Trained seat-occupancy model `best.pt` | `runs/detect/runs/cctv/yolov8s_v13_baseline/weights/best.pt` | Default path used by `predict_colored.py` and `backend/app/services/detector.py`. Override with the `DETECT_MODEL` env var. |
+| Base model `yolov8s.pt` (training only) | project root | Downloaded automatically by Ultralytics (AGPL-3.0) when you train. |
+
+If `best.pt` is missing, the backend still starts; detection stays unavailable and the dashboard works without overlays.
+Detector settings (`backend/.env`): `DETECT_ENABLED` (1/0), `DETECT_CONF` (0.25), `DETECT_IMGSZ` (640), `DETECT_MODEL`.
+Classes: `0 EMPTY`, `1 OCCUPIED`, `2 PERSON`, `3 UNCERTAIN`.
+
+## Dataset setup (training only)
+The dataset is the Roboflow export *CCTV Seat Occupancy Detection v13* (CC BY 4.0, 1316 images, 4 classes):
+https://universe.roboflow.com/royals-workspace-oadp3/cctv-seat-occupancy-detection
+1. Export it in **YOLOv8** format and extract into `dataset/` (`train/`, `valid/`, `test/`, `data.yaml`).
+2. Set `path:` in `dataset/data.yaml` to your local `dataset` folder.
+3. Train: `yolo detect train model=yolov8s.pt data=dataset/data.yaml epochs=100 imgsz=640 project=runs/cctv name=yolov8s_v13_baseline`
+   (move/copy the resulting `weights/best.pt` to the path in the table above).
+
+## Run the AI on an image or video
+`.venv\Scripts\python.exe predict_colored.py --source <image | video | folder>`
+(needs a CUDA GPU; outputs go to `runs/detect/predict_colored*`). Live detection in the dashboard is switched on per camera.
+
+## Never commit
+`backend/.env`, `backend/config/cameras.yaml` (real MACs / device IDs), `auto.key` / `auto.crt` (MediaMTX TLS), footage,
+datasets, weights, logs, `tools/`. This repository is public.
