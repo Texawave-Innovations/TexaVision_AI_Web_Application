@@ -1,0 +1,104 @@
+2026/12/01 10:54:55 INF MediaMTX v1.21.4, windows, amd64
+2026/12/01 10:54:55 INF configuration loaded from C:\Users\TTS\Desktop\New folder\cctv\mediamtx\mediamtx.yml
+2026/12/01 10:54:55 INF [RTSP] started with listeners on 127.0.0.1:8554 (TCP/RTSP)
+2026/12/01 10:54:55 INF [WebRTC] started with listeners on :8889 (TCP/HTTP), :8189 (UDP/ICE), :8189 (TCP/ICE)
+2026/12/01 10:54:55 INF [API] started with listener on 127.0.0.1:9997 (TCP/HTTP)
+2026/12/01 10:55:56 INF [RTSP] [conn 127.0.0.1:51681] opened
+2026/12/01 10:55:56 INF [RTSP] [session e3714ec6] created by 127.0.0.1:51681
+2026/12/01 10:55:56 INF [path cam1] stream is available and online, 1 track (H264)
+2026/12/01 10:55:56 INF [RTSP] [session e3714ec6] is publishing to path 'cam1'
+2026/12/01 10:55:56 INF [path cam1] RTP packets are too big (1460 > 1440), remuxing them into smaller ones
+2026/12/01 10:55:56 INF [RTSP] [conn 127.0.0.1:51682] opened
+2026/12/01 10:55:56 INF [RTSP] [session 05ab6b93] created by 127.0.0.1:51682
+2026/12/01 10:55:56 INF [path cam2] stream is available and online, 1 track (H264)
+2026/12/01 10:55:56 INF [RTSP] [session 05ab6b93] is publishing to path 'cam2'
+2026/12/01 10:55:56 INF [path cam2] RTP packets are too big (1460 > 1440), remuxing them into smaller ones
+2026/12/01 10:55:59 INF [WebRTC] [session 9ebcc06f] created by [::1]:53961
+2026/12/01 10:55:59 INF [WebRTC] [session ba038d0c] created by [::1]:60749
+2026/12/01 10:56:04 INF [WebRTC] [session 9ebcc06f] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/127.0.0.1/53129
+2026/12/01 10:56:04 INF [WebRTC] [session 9ebcc06f] is reading from path 'cam1', 1 track (H264)
+2026/12/01 10:56:04 INF [WebRTC] [session ba038d0c] peer connection established, local candidate: host/udp/127.0.0.1/8189, remote candidate: prflx/udp/127.0.0.1/53133
+2026/12/01 10:56:04 INF [WebRTC] [session ba038d0c] is reading from path 'cam2', 1 track (H264)
+2026/12/01 10:56:08 INF [RTSP] [conn 127.0.0.1:51682] closed: read tcp 127.0.0.1:8554->127.0.0.1:51682: i/o timeout
+2026/12/01 10:56:08 INF [RTSP] [session 05ab6b93] destroyed: not in use
+2026/12/01 10:56:08 INF [WebRTC] [session ba038d0c] closed: terminated
+2026/12/01 10:57:18 INF [RTSP] [conn 127.0.0.1:53248] opened
+2026/12/01 10:57:18 INF [RTSP] [session e3a0366b] created by 127.0.0.1:53248
+2026/12/01 10:57:18 INF [path cam2] stream is available and online, 1 track (H264)
+2026/12/01 10:57:18 INF [RTSP] [session e3a0366b] is publishing to path 'cam2'
+2026/12/01 10:57:18 INF [path cam2] RTP packets are too big (1460 > 1440), remuxing them into smaller ones
+2026/12/01 10:57:20 INF [WebRTC] [session ad9cd105] created by [::1]:56719
+2026/12/01 10:57:20 INF [WebRTC] [session ad9cd105] peer connection established, local candidate: host/udp/127.0.0.1/8189, remote candidate: prflx/udp/192.168.1.20/61695
+2026/12/01 10:57:20 INF [WebRTC] [session ad9cd105] is reading from path 'cam2', 1 track (H264)
+2026/12/01 10:57:26 INF [RTSP] [conn 127.0.0.1:53248] closed: read tcp 127.0.0.1:8554->127.0.0.1:53248: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/01 10:57:26 INF [RTSP] [session e3a0366b] destroyed: not in use
+2026/12/01 10:57:26 INF [WebRTC] [session ad9cd105] closed: terminated
+2026/12/01 10:57:52 INF [RTSP] [conn 127.0.0.1:61301] opened
+2026/12/01 10:57:52 INF [RTSP] [session a217776a] created by 127.0.0.1:61301
+2026/12/01 10:57:52 INF [path cam2] stream is available and online, 1 track (H264)
+2026/12/01 10:57:52 INF [RTSP] [session a217776a] is publishing to path 'cam2'
+2026/12/01 10:57:52 INF [path cam2] RTP packets are too big (1460 > 1440), remuxing them into smaller ones
+2026/12/01 10:57:53 INF [WebRTC] [session 287e9238] created by [::1]:62774
+2026/12/01 10:57:53 INF [WebRTC] [session 287e9238] peer connection established, local candidate: host/udp/127.0.0.1/8189, remote candidate: prflx/udp/192.168.1.20/61071
+2026/12/01 10:57:53 INF [WebRTC] [session 287e9238] is reading from path 'cam2', 1 track (H264)
+2026/12/01 10:58:28 INF [WebRTC] [session 9ebcc06f] closed: peer connection closed
+2026/12/01 10:58:28 INF [WebRTC] [session 287e9238] closed: peer connection closed
+2026/12/01 10:58:28 INF [WebRTC] [session 0bd1d711] created by [::1]:53615
+2026/12/01 10:58:28 INF [WebRTC] [session 5c9ba156] created by [::1]:65427
+2026/12/01 10:58:28 INF [WebRTC] [session 0bd1d711] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/49247
+2026/12/01 10:58:28 INF [WebRTC] [session 0bd1d711] is reading from path 'cam1', 1 track (H264)
+2026/12/01 10:58:28 INF [WebRTC] [session 5c9ba156] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/49251
+2026/12/01 10:58:28 INF [WebRTC] [session 5c9ba156] is reading from path 'cam2', 1 track (H264)
+2026/12/01 11:12:48 INF [WebRTC] [session 0bd1d711] closed: peer connection closed
+2026/12/01 11:12:48 INF [WebRTC] [session 5c9ba156] closed: peer connection closed
+2026/12/01 11:12:48 INF [WebRTC] [session 1cc6782c] created by [::1]:58161
+2026/12/01 11:12:48 INF [WebRTC] [session 12d38888] created by [::1]:52707
+2026/12/01 11:12:48 INF [WebRTC] [session 1cc6782c] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/65229
+2026/12/01 11:12:48 INF [WebRTC] [session 1cc6782c] is reading from path 'cam1', 1 track (H264)
+2026/12/01 11:12:48 INF [WebRTC] [session 12d38888] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/65233
+2026/12/01 11:12:48 INF [WebRTC] [session 12d38888] is reading from path 'cam2', 1 track (H264)
+2026/12/01 11:35:33 INF [WebRTC] [session 1cc6782c] closed: peer connection closed
+2026/12/01 11:42:40 INF [RTSP] [conn 127.0.0.1:51681] closed: read tcp 127.0.0.1:8554->127.0.0.1:51681: i/o timeout
+2026/12/01 11:42:41 INF [RTSP] [conn 127.0.0.1:61301] closed: read tcp 127.0.0.1:8554->127.0.0.1:61301: i/o timeout
+2026/12/01 11:42:41 INF [RTSP] [session a217776a] destroyed: not in use
+2026/12/01 11:42:41 INF [RTSP] [session e3714ec6] destroyed: not in use
+2026/12/01 11:42:41 INF [WebRTC] [session 12d38888] closed: terminated
+2026/12/01 11:42:55 INF [RTSP] [conn 127.0.0.1:50342] opened
+2026/12/01 11:42:55 INF [RTSP] [session 21e6ea0d] created by 127.0.0.1:50342
+2026/12/01 11:42:55 INF [path cam2] stream is available and online, 1 track (H264)
+2026/12/01 11:42:55 INF [RTSP] [session 21e6ea0d] is publishing to path 'cam2'
+2026/12/01 11:42:55 INF [path cam2] RTP packets are too big (1460 > 1440), remuxing them into smaller ones
+2026/12/01 11:42:56 INF [RTSP] [conn 127.0.0.1:50346] opened
+2026/12/01 11:42:56 INF [RTSP] [session 2ebeb014] created by 127.0.0.1:50346
+2026/12/01 11:42:56 INF [path cam1] stream is available and online, 1 track (H264)
+2026/12/01 11:42:56 INF [RTSP] [session 2ebeb014] is publishing to path 'cam1'
+2026/12/01 11:42:56 INF [path cam1] RTP packets are too big (1460 > 1440), remuxing them into smaller ones
+2026/12/01 11:42:58 INF [WebRTC] [session bcbc4934] created by [::1]:52605
+2026/12/01 11:42:58 INF [WebRTC] [session 71f41034] created by [::1]:54228
+2026/12/01 11:42:58 INF [WebRTC] [session bcbc4934] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/60095
+2026/12/01 11:42:58 INF [WebRTC] [session bcbc4934] is reading from path 'cam1', 1 track (H264)
+2026/12/01 11:42:58 INF [WebRTC] [session 71f41034] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/60099
+2026/12/01 11:42:58 INF [WebRTC] [session 71f41034] is reading from path 'cam2', 1 track (H264)
+2026/12/01 11:51:51 INF reloading configuration (file changed)
+2026/12/01 11:57:25 INF [WebRTC] [session bcbc4934] closed: peer connection closed
+2026/12/01 11:57:25 INF [WebRTC] [session 71f41034] closed: peer connection closed
+2026/12/01 11:57:25 INF [WebRTC] [session a915da08] created by [::1]:56826
+2026/12/01 11:57:25 INF [WebRTC] [session ab21f92f] created by [::1]:57023
+2026/12/01 11:57:25 INF [WebRTC] [session a915da08] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/56628
+2026/12/01 11:57:25 INF [WebRTC] [session a915da08] is reading from path 'cam1', 1 track (H264)
+2026/12/01 11:57:25 INF [WebRTC] [session ab21f92f] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/56632
+2026/12/01 11:57:25 INF [WebRTC] [session ab21f92f] is reading from path 'cam2', 1 track (H264)
+2026/12/01 11:57:26 INF [WebRTC] [session a915da08] closed: peer connection closed
+2026/12/01 11:57:26 INF [WebRTC] [session ab21f92f] closed: peer connection closed
+2026/12/01 11:57:27 INF [WebRTC] [session a69784f2] created by [::1]:57023
+2026/12/01 11:57:27 INF [WebRTC] [session 5b26f39a] created by [::1]:56826
+2026/12/01 11:57:27 INF [WebRTC] [session 5b26f39a] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/63809
+2026/12/01 11:57:27 INF [WebRTC] [session 5b26f39a] is reading from path 'cam2', 1 track (H264)
+2026/12/01 11:57:27 INF [WebRTC] [session a69784f2] peer connection established, local candidate: host/udp/127.0.0.1/8189, remote candidate: prflx/udp/192.168.1.20/63805
+2026/12/01 11:57:27 INF [WebRTC] [session a69784f2] is reading from path 'cam1', 1 track (H264)
+2026/12/01 11:59:14 INF [WebRTC] [session fe08c2fe] created by [::1]:61645
+2026/12/01 11:59:14 INF [WebRTC] [session 5da11df6] created by [::1]:60042
+2026/12/01 11:59:14 INF [WebRTC] [session fe08c2fe] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/55404
+2026/12/01 11:59:14 INF [WebRTC] [session fe08c2fe] is reading from path 'cam1', 1 track (H264)
+2026/12/01 11:59:14 INF [WebRTC] [session 5da11df6] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/55408
+2026/12/01 11:59:14 INF [WebRTC] [session 5da11df6] is reading from path 'cam2', 1 track (H264)
