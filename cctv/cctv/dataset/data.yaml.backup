@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 4
+names: ['EMPTY', 'OCCUPIED', 'PERSON', 'UNCERTAIN']
+
+roboflow:
+  workspace: royals-workspace-oadp3
+  project: cctv-seat-occupancy-detection
+  version: 13
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/royals-workspace-oadp3/cctv-seat-occupancy-detection/dataset/13

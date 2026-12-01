@@ -1,0 +1,7 @@
+path: C:/Users/TTS/Desktop/cctv/dataset
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 4
+names: ['EMPTY', 'OCCUPIED', 'PERSON', 'UNCERTAIN']
