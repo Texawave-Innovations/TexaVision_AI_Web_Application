@@ -1,0 +1,42 @@
+# secrets / credentials
+.env
+*.env
+!.env.example
+*.key
+*.crt
+*.pem
+cctv/backend/config/cameras.yaml
+# environments & deps
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+camera-live/ai-runtime/
+camera-live/ai-runtime-repaired/
+camera-live/vendor/
+camera-live/media-runtime/
+camera-live/output/
+cctv/tools/
+cctv/frontend/dist/
+# captures, logs, recordings, datasets, generated output
+*.pcap
+*.pcapng
+*.tsv
+*.log
+logs/
+*.mp4
+*.avi
+*.mkv
+cctv/dataset/
+cctv/runs/
+cctv/cctv/
+camera-live/electrical-*
+camera-live/mech-payload-sample.txt
+# model weights (download separately)
+*.pt
+*.onnx
+*.exe
+# editor / tooling
+.vscode/
+.claude/

@@ -1,0 +1,33 @@
+# MediaMTX configuration for the CCTV dashboard.
+# Only WebRTC (browser playback), a local RTSP port (for FFmpeg publishers) and a local API are enabled.
+logLevel: info
+
+api: yes
+apiAddress: 127.0.0.1:9997
+
+rtsp: yes
+rtspAddress: 127.0.0.1:8554
+rtspTransports: [tcp]
+
+rtmp: no
+hls: no
+srt: no
+moq: no
+playback: no
+metrics: no
+pprof: no
+
+webrtc: yes
+webrtcAddress: :8889
+# The dashboard (port 8000) calls WHEP on this port from another origin.
+webrtcAllowOrigins: ['*']
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189
+# For viewing from other devices on the LAN, add the laptop's LAN IP here, e.g.
+# webrtcAdditionalHosts: [192.0.2.34]
+
+# One path per camera. Real sources are attached by the backend adapters; a path with no
+# publisher simply has no video (the dashboard then shows OFFLINE/ERROR, never fake footage).
+paths:
+  cam1:
+  cam2:

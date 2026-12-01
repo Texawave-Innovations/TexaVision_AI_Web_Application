@@ -1,0 +1,62 @@
+# CCTV Stream — Mech Room (two cameras)
+
+One dashboard for both cameras: live grid, per-camera status, reconnect, full-screen.
+Browser playback uses **WebRTC (WHEP)** from **MediaMTX**; a **FastAPI** backend manages each camera independently.
+
+> **Status: dashboard, discovery, state machine, MediaMTX and RTSP adapter work. Live footage from the
+> actual cameras does NOT work yet**, because the cameras expose only the proprietary KP2P port
+> (TCP 10000) and no RTSP/ONVIF. See [docs/KP2P-CAPTURE.md](docs/KP2P-CAPTURE.md).
+> Until then both cameras honestly show `ERROR`; no fake video is ever shown.
+
+## Layout
+```
+backend/app/        FastAPI: config, camera_discovery (MAC->IP), camera_manager (state + backoff),
+                    adapters/ (kp2p, rtsp), services/mediamtx, api/routes, main
+backend/config/     cameras.yaml  (camera registry, no secrets)
+backend/.env        credentials (git-ignored; copy .env.example)
+frontend/           React + Vite dashboard (built to frontend/dist, served by the backend)
+mediamtx/           mediamtx.yml (paths cam1, cam2; WebRTC/WHEP)
+scripts/            start.ps1, stop.ps1, diagnose.py
+tools/              portable Node.js + MediaMTX (git-ignored)
+logs/               backend.log (credentials redacted), process logs
+```
+
+## Run
+- Start: double-click `START-CCTV.cmd` (opens http://localhost:8000). Stop: `STOP-CCTV.cmd`.
+- Other devices on the LAN: open `http://<laptop-ip>:8000`; also set `webrtcAdditionalHosts` in
+  `mediamtx/mediamtx.yml` to the laptop IP and allow ports 8000, 8889, 8189 in Windows Firewall.
+
+## Setup from scratch
+1. Python venv: `python -m venv .venv` then `.venv\Scripts\pip install -r backend\requirements.txt`
+2. Frontend: with Node 22+ on PATH: `cd frontend`, `npm install`, `npm run build`
+   (this project used the portable Node in `tools\`).
+3. MediaMTX binary in `tools\mediamtx\` (https://github.com/bluenviron/mediamtx/releases).
+4. FFmpeg (installed via winget, `Gyan.FFmpeg`) is needed only when a future KP2P adapter must transcode.
+5. `copy backend\.env.example backend\.env` and fill in camera credentials if/when RTSP is available.
+
+## API
+`GET /api/health` · `GET /api/cameras` · `GET /api/cameras/{id}` · `POST /api/cameras/{id}/reconnect` ·
+`GET /api/cameras/{id}/stream` (returns the WHEP URL only while the camera is LIVE).
+
+## Adding a camera
+Append an entry to `backend/config/cameras.yaml` (id, name, MAC, protocol) and a matching path to
+`mediamtx/mediamtx.yml`. New protocols: add an adapter in `backend/app/adapters/` and register it in `adapters/__init__.py`.
+
+## DHCP / IP changes
+Cameras are found by **MAC address** (ARP cache, then a /24 ping sweep) every connection attempt; the IPs
+in `cameras.yaml` are only hints. Still, **reserve fixed IPs in your router's DHCP settings** (bind
+each camera's MAC address to fixed addresses) so addresses stop moving.
+Check current IPs any time: `.venv\Scripts\python.exe scripts\diagnose.py`.
+
+## States
+`CONNECTING`, `LIVE`, `OFFLINE` (not on LAN / port closed), `ERROR` (reachable but cannot stream),
+`NOT_CONFIGURED`. Each camera retries on its own with exponential backoff (2 s doubling to ~60 s);
+the Reconnect button retries immediately. One camera failing never affects the other.
+
+## Troubleshooting
+- **Both cameras ERROR "KP2P ... not implemented"**: expected today. Enable RTSP/ONVIF in the app or provide a packet capture.
+- **OFFLINE "MAC not found"**: camera off, on another network, or router Wi-Fi/AP isolation is on. Ping it; run `diagnose.py`.
+- **Dashboard blank / "Backend unreachable"**: run `START-CCTV.cmd`; see `logs\uvicorn.err.log`.
+- **"MediaMTX down" badge**: see `logs\mediamtx.err.log`. Port conflicts on 8889/8189/8554 are the usual cause.
+- **LIVE but black video in a browser on another PC**: set `webrtcAdditionalHosts` and open UDP/TCP 8189.
+- **Windows Firewall prompt**: allow on Private networks only. Set the Wi-Fi profile to Private if devices cannot reach the laptop.

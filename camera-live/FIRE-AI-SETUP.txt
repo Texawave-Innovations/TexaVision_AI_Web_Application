@@ -1,0 +1,46 @@
+FIRE / SMOKE IMAGE PROCESSING
+
+The WebRTC server includes a local ONNX fire/smoke model and an image-processing path:
+
+Camera N1 video -> FFmpeg JPEG frames -> ONNX Runtime + OpenCV -> fire/smoke
+boxes -> short-term IoU tracking IDs -> browser overlay and audible browser alarm.
+
+The included model is fire-smoke.onnx. Inference frames are sampled at 2 FPS
+and resized/letterboxed to the model's 320x320 input. Browser WebRTC video runs
+on its independent path. Alerts use stricter defaults to reduce false positives:
+fire confidence >= 0.90, smoke confidence >= 0.88, and the same tracked target
+must be detected in at least 4 of the last 5 inference frames. Fire alerts also
+need meaningful internal image changes in at least 3 samples, helping reject a
+stationary orange chair or static bright object. Its image region must change
+by at least 6% after per-frame normalization. These checks reduce alerts from
+static bright background regions. Extra image checks reject smoke boxes
+dominated by vivid color or a tall, narrow person-like shape, and fire boxes
+dominated by near-white glare or flat clipped brightness. These heuristics
+reduce some human/glare false alerts but do not guarantee rejection of every
+scene. They can suppress real smoke or fire with similar
+appearance. A real event can also be missed, especially if small, brief, slow,
+distant, or partly obscured. Thresholds can be set with CAMERA_FIRE_CONFIDENCE,
+CAMERA_SMOKE_CONFIDENCE, CAMERA_FIRE_TRACK_WINDOW, CAMERA_FIRE_TRACK_HITS,
+and CAMERA_FIRE_MIN_ACTIVITY environment variables. Tracking IDs are
+associated by bounding-box overlap.
+
+The required libraries are installed into ai-runtime-repaired. To reinstall them, run
+INSTALL-FIRE-AI.cmd. Restart START-MECH-WEBRTC.cmd after installation or code changes.
+
+The checkpoint came from fiacecson20/cctv-ai-fire-smoke on Hugging Face. Its
+model card reports validation mAP50 of 0.743 overall (fire 0.912, smoke 0.573),
+precision 0.781/0.706 and recall 0.893/0.517 for fire/smoke respectively.
+These are upstream validation figures, not independent results on this camera.
+Smoke may be missed, and glare, steam, people in low-chroma clothing, and other
+scenes can still cause false alerts. Camera-specific reliability needs examples
+from both real fire/smoke and normal scenes at this camera.
+
+License note: the Hugging Face repository labels the model MIT, while the
+downloaded ONNX metadata says AGPL-3.0. Treat this model as AGPL-3.0 unless the
+upstream author clarifies the discrepancy. Do not redistribute it without
+reviewing the applicable terms.
+
+The browser alarm is a sound and on-page warning only. It requires this page to
+remain open and audible; it does not activate the camera's built-in siren/light.
+This model is not a certified warning system. Keep certified smoke/fire alarms
+in service and test this detector only with safe footage.
