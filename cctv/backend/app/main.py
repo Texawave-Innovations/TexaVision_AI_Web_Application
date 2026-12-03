@@ -29,14 +29,44 @@ async def lifespan(app: FastAPI):
     app.state.manager = manager
     DETECTOR.start()
     manager.start()
+    saas_rt = None
+    try:  # Phase 4: DB-backed cameras run beside (never instead of) the cameras.yaml manager
+        from .camera_integration.runtime import MediaMTXEx, SaasCameraRuntime
+        from .core.database import AsyncSessionLocal
+        saas_rt = SaasCameraRuntime(MediaMTXEx(settings.mediamtx_api), AsyncSessionLocal, settings.rtsp_port)
+        app.state.saas_runtime = saas_rt
+        saas_rt.start()
+    except Exception:  # pragma: no cover
+        log.exception("SaaS camera runtime not started")
+    occ = None
+    if saas_rt is not None:
+        try:  # Phase 5: seat-occupancy engine consumes the existing detector's results (additive; DB failures are contained)
+            from .occupancy.engine import OccupancyEngine
+            occ = OccupancyEngine(AsyncSessionLocal, saas_rt)
+            app.state.occupancy_engine = occ
+            await occ.start()
+        except Exception:  # pragma: no cover
+            log.exception("Occupancy engine not started")
+            occ = None
     log.info("Started with %d camera(s): %s", len(cams), ", ".join(c.id for c in cams))
     yield
+    if occ is not None:
+        await occ.stop()
+    if saas_rt is not None:
+        await saas_rt.stop()
+        await saas_rt.mtx.close()
     await manager.stop()
     await mtx.close()
 
 
 app = FastAPI(title="CCTV Stream", lifespan=lifespan)
 app.include_router(router)
+
+try:  # SaaS API is additive; the original CCTV app must keep working if its DB deps are absent
+    from .api.v1.router import api_v1
+    app.include_router(api_v1)
+except Exception:  # pragma: no cover
+    log.exception("SaaS v1 API not loaded")
 
 if DIST.is_dir():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")

@@ -38,6 +38,17 @@ class Detector:
         self._results: dict[str, dict] = {}
         self._cv = threading.Condition()
         self._thread: threading.Thread | None = None
+        self._listeners: list = []  # Phase 5: callbacks (cam_id, boxes, monotonic_ts, jpeg) per inference result
+
+    def add_listener(self, cb) -> None:
+        """Additive hook (Phase 5): get every inference result. cb runs on the detector thread; it must be fast and
+        must hand work to another thread/loop. Exceptions in a listener never affect detection."""
+        if cb not in self._listeners:
+            self._listeners.append(cb)
+
+    def remove_listener(self, cb) -> None:
+        if cb in self._listeners:
+            self._listeners.remove(cb)
 
     def start(self) -> None:
         if not self.enabled:
@@ -121,7 +132,13 @@ class Detector:
                         boxes.append({"name": name, "color": color, "conf": round(float(b.conf), 3),
                                       "box": [x1 / w, y1 / h, x2 / w, y2 / h]})
                         counts[name] = counts.get(name, 0) + 1
-                    self._results[cam_id] = {"boxes": boxes, "counts": counts, "_t": time.monotonic()}
+                    ts = time.monotonic()
+                    self._results[cam_id] = {"boxes": boxes, "counts": counts, "_t": ts}
+                    for cb in list(self._listeners):
+                        try:
+                            cb(cam_id, boxes, ts, jpeg)
+                        except Exception:  # a listener must never break detection
+                            log.exception("detector listener failed")
                 except Exception as e:
                     self.status = f"inference error: {type(e).__name__}: {str(e)[:120]}"
                     log.exception("inference failed")

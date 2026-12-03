@@ -1,0 +1,20 @@
+/* Additive styles for the platform tab; the original styles.css is untouched. */
+.shell-tabs { display: flex; gap: 8px; align-items: center; padding: 10px 16px 0; max-width: 1500px; margin: 0 auto; }
+.shell-tabs button { border-radius: 8px 8px 0 0; }
+.shell-tabs button.active { background: var(--panel); border-bottom-color: var(--panel); color: #fff; }
+.shell-tabs .who { margin-left: auto; color: var(--muted); font-size: .85rem; display: flex; gap: 10px; align-items: center; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.panel h2, .panel h3 { margin: 0 0 10px; }
+.auth { max-width: 420px; margin: 24px auto; display: flex; flex-direction: column; gap: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
+input, select { background: #0e1116; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; }
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+label.check { flex-direction: row; align-items: center; gap: 8px; align-self: end; padding-bottom: 8px; }
+.toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+button.link { background: none; border: none; color: #7aa2ff; padding: 2px 4px; text-decoration: underline; }
+button.danger { border-color: #7a2a2d; color: #ff8d90; }
+.result { border-radius: 8px; padding: 10px 12px; margin: 10px 0; border: 1px solid var(--line); }
+.result.good { border-color: var(--live); } .result.bad { border-color: var(--error); }
+.warn { color: var(--connecting); }
+.form .actions { margin-top: 8px; }
