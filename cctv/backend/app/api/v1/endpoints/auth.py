@@ -74,6 +74,7 @@ async def register(body: RegisterRequest, request: Request, db: DbSession):
     audit.record(db, action="auth.register", user=user, org_id=org.id, resource_type="organization",
                  resource_id=org.id, request=request)
     tokens = _issue_tokens(db, user)
+    await db.commit()  # commit BEFORE responding: the client uses the token immediately (the get_db commit can run after the response is sent)
     return AuthResponse(**tokens.model_dump(), user=UserRead.model_validate(user), organization_id=org.id)
 
 

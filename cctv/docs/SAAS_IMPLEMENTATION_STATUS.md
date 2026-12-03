@@ -16,7 +16,7 @@
 | Phase 2.5 | ✅ Verified on real PostgreSQL 16 | Migration 0001 bug fixed; upgrade/downgrade/upgrade, drift, tenant isolation, health endpoint all pass |
 | Phase 3 | ✅ Implemented (SQLite-tested; PG pending) | Authentication, RBAC & organization management |
 | Phase 4 | ✅ Implemented; verified with SIMULATED devices (no brand-hardware claims) | Universal camera integration & live monitoring (see Phase 4 section) |
-| Phase 5 | ✅ Backend implemented; verified with a SIMULATED camera + real PostgreSQL (no frontend yet; cam1/cam2 not mapped) | YOLO integration & occupancy workflow (see Phase 5 section) |
+| Phase 5 | ✅ Backend implemented; verified with a SIMULATED camera + real PostgreSQL (frontend done; cam1/cam2 not mapped) | YOLO integration & occupancy workflow (see Phase 5 section) |
 | Phase 6 | ⬜ Pending | Notifications & analytics |
 | Phase 7 | ⬜ Pending | Complete frontend & UI integration |
 | Phase 8 | ⬜ Pending | Subscription management & Super Admin |
@@ -231,7 +231,7 @@ Plan, reuse map and blockers: `docs/PHASE4_PLAN.md`. Branch: `feature/saas-phase
 
 ---
 
-## Phase 5 — YOLO seat-occupancy workflow ✅ backend (simulator-verified; frontend NOT started)
+## Phase 5 — YOLO seat-occupancy workflow ✅ backend + frontend (simulator-verified; see the frontend subsection below)
 
 Branch: `feature/saas-phase4` (Phase 5 work is also uncommitted). **Nothing committed or pushed.** Per the instruction "do not implement the frontend until the backend workflow is tested and verified", **no Phase 5 UI exists yet**; everything below is backend + API.
 
@@ -267,7 +267,7 @@ Branch: `feature/saas-phase4` (Phase 5 work is also uncommitted). **Nothing comm
 ### NOT verified / NOT claimed
 - **YOLO accuracy on real seats is not evaluated.** The logic is verified; whether the model labels your seats correctly needs ground-truth footage. In the simulator, the model sometimes emits EMPTY and OCCUPIED/PERSON boxes for overlapping areas, and the scene is a looping clip, so the event pattern in the live run is not a measure of real behaviour. Thresholds (`min_conf_empty` 0.5, `min_conf_occupied` 0.35, IoU 0.3) are defaults, not tuned.
 - **No real-hardware run** of Phase 5 (simulator + the legacy detector sanity check only).
-- **No frontend** (ROI editor, seat overlays, events list are not built).
+- ~~No frontend~~ (built afterwards; see the frontend subsection below).
 - **Notifications are in-app only**; no e-mail, no per-team routing (Phase 6).
 - **Single process**: the engine assumes one uvicorn worker (no leader election; Phase 9 with Celery/Valkey). One GPU thread is shared by all cameras (~4 fps each).
 - **No retention**: `occupancy_records`, events and snapshot files grow without a cleanup job; deleting a workstation/seat removes the database rows but **not** the snapshot files (orphans). A retention job is Phase 6/9.
@@ -277,6 +277,40 @@ Branch: `feature/saas-phase4` (Phase 5 work is also uncommitted). **Nothing comm
 - The live runs created two more test organizations in the real `texavision` database (`P5 <tag>` and `P5 other <tag>`), 1 user each, plus audit rows. The test workstation, seats, events, records, notifications and camera were deleted through the API; the organizations were not (destructive; tell me if you want them removed). Total test organizations now: 7.
 - My simulator processes were stopped. `backend/data/snapshots/` is a new (empty) runtime folder: add `backend/data/` to `.gitignore` when you approve commits.
 - Running the pytest suite writes to `logs/backend.log` through the app's file logger (including expected "write failed" lines from the deliberate DB-outage test); these are not runtime errors.
+
+---
+
+### Phase 5 frontend ✅ (real-browser verified; `frontend/dist` NOT rebuilt)
+Built as additive JSX inside the Platform tab (the original dashboard is still the default tab and its files are untouched; `LiveTile.jsx` got two optional slots and now uses the shared coordinate helper).
+- **Seat regions on the existing video**: `SeatLayer.jsx` is a canvas layered over the SAME `<video>` of `LiveTile` (no second stream). Coordinates are normalized to the video frame and mapped by `lib/videoRect.js`, the same function the AI detection boxes now use, so both overlays share one coordinate system. Draw by dragging; click a region to select; move it; resize with corner handles (opposite corner stays fixed); rename; activate/deactivate; delete. Several seats per workstation; workstations are created per camera in the UI.
+- **Live states** (`lib/seatState.js`, from `GET /occupancy/live`): OCCUPIED, EMPTY (confirmed only), EMPTY? (pending, with the `x / 5 s` verification timer and a progress bar on the region), UNKNOWN (with the reason: camera offline, AI detection off, detector unavailable, stale observations, or uncertain), NOT MONITORED. A seat is never shown as EMPTY unless the backend says the vacancy is confirmed AND the camera is delivering analysed frames.
+- **Occupancy tab**: live seat board + vacancy events table (seat, vacancy started, confirmed = timer start, ended, duration (ongoing events tick live), end reason, snapshot viewer via authenticated fetch) with seat/camera/status/date filters and 20-per-page pagination.
+- **Permissions**: `occupancy.read` shows regions, states and the Occupancy tab; `occupancy.manage` adds the edit controls; users without either see nothing (API enforces the same rules; tenant scoping is by the bearer token, the browser never sends an organization id).
+- **Backend changes made for the UI (additive, reported)**: `GET /occupancy/live` gained `pending_for_seconds`, `confirm_seconds`, `stale_seconds`, `blind`, `seconds_since_valid_observation`, `camera_reason` (ok | detector_down | detection_off | camera_offline), because the first version of the endpoint could not tell the UI how long a candidate had been pending or why a seat was unknown. No endpoint was invented.
+- **Real bug found and fixed (Phase 3)**: `POST /auth/register` returned its tokens before the database commit finished (the `get_db` commit can run after the response is sent), so an immediate follow-up call could fail with "User not found or inactive". Fixed with an explicit commit before responding.
+
+Evidence (2026-12-03; Chrome via Playwright against the running backend + simulated camera; frontend served by the Vite dev server so `frontend/dist` was not touched):
+| Test | Result |
+|---|---|
+| Original dashboard default, cam1+cam2 LIVE; Platform tab; WebRTC plays on one video element | PASS |
+| Draw 2 seats on one workstation; saved ROI equals the drawn region (±0.01); outline painted on the frame edge (pixel check); detection switched on by saving a seat | PASS |
+| Select, resize by corner, rename, save (PATCH); persists across reload (session restored) | PASS |
+| Live states from the real engine/YOLO: EMPTY, EMPTY?, OCCUPIED, UNKNOWN; verification timer shown | PASS |
+| Camera outage (feed killed): "Camera offline" within 2.4 s, no seat ever shown EMPTY while offline; clears on recovery | PASS |
+| Events: real events listed, snapshot opens; 46-event table: totals, page 1/2/3, Previous/Next states, seat/status/camera/date filters match the API, empty state, columns | PASS |
+| Permissions: viewer (no edit controls, API 403), manager (edit control), employee (access message), viewer with `occupancy.read` revoked (Cameras only, no seat panel/Occupancy tab) | PASS |
+| Tenant isolation: org B sees no cameras/seats/events; API 0 events, foreign event 404 | PASS |
+| No uncaught browser errors | PASS (37/37 checks) |
+| Pure-logic checks of the state mapping and letterbox math (`node`) | PASS |
+| Backend suite after the backend changes | 117 passed (incl. 8 live PostgreSQL) |
+| Existing system | cam1/cam2 LIVE, legacy YOLO returns boxes for both (detection switched back OFF), site 200, no tracebacks |
+
+NOT verified / limits (frontend):
+- **`frontend/dist` has not been rebuilt**, per instruction. The :8000 site still serves the Phase 4 build; to get the new UI there run `npm run build -- --emptyOutDir false` in `frontend/` (the previous build is backed up in `frontend/dist.bak-before-phase4/`). The build itself was verified to compile (to a scratch folder).
+- Only Chrome (desktop, headless) was tested; no mobile/touch layout test; no automated frontend unit-test framework exists in the project (the E2E script and node checks live outside the repo).
+- The events list cannot be filtered by end reason or workstation because the API has no such filters (not invented). While a new page is loading, the previous rows stay visible for a moment.
+- The occupancy policy form (5-second window, notification roles) has no UI yet; the API exists.
+- Test data: the E2E runs left test organizations in the real `texavision` database (20 in total across all Phase 3–5 test runs, all named E2E/Other/Browser Co/P5/UI A/UI B + a random tag; none has cameras, seats or events; not deleted) (users, audit rows); their cameras, workstations, seats and events were removed through the API, and test snapshot files were deleted.
 
 ---
 

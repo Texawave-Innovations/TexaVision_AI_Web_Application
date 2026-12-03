@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import * as api from '../../lib/saasApi.js'
-import LiveTile from './LiveTile.jsx'
+import PlatformTile from './PlatformTile.jsx'
 
 const EMPTY = {
   name: '', host: '', protocol: 'rtsp', manufacturer: '', device_type: 'camera', channel: 1, rtsp_port: 554,
@@ -26,7 +26,7 @@ function ResultBox({ r }) {
   )
 }
 
-export default function CamerasPage() {
+export default function CamerasPage({ occ, canRead = false, canManage = false }) {
   const [cams, setCams] = useState([])
   const [err, setErr] = useState(null)
   const [catalog, setCatalog] = useState(null)
@@ -118,7 +118,7 @@ export default function CamerasPage() {
       )}
 
       <main className="grid">
-        {cams.map((c) => <LiveTile key={c.id} cam={c} onDelete={onDelete} onTest={onTileTest} />)}
+        {cams.map((c) => <PlatformTile key={c.id} cam={c} occ={occ} canRead={canRead} canManage={canManage} onDelete={onDelete} onTest={onTileTest} />)}
         {cams.length === 0 && <p className="sub">No platform cameras yet. Add one above.</p>}
       </main>
     </div>

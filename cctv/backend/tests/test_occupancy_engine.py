@@ -310,3 +310,30 @@ async def test_db_outage_keeps_state_and_reconcile_repairs(env):
     await env.drain()
     evs = await events(env)
     assert len(evs) == 1 and evs[0].is_open and seat.event_id == evs[0].id
+
+
+async def test_live_state_exposes_verification_timer_camera_reason_and_staleness(env):
+    org, key = env.ids["org"], str(env.ids["cam"])
+
+    def seat():
+        return env.engine.live_state(org)[0]
+    await env.feed("EMPTY", 1000, 1002.0)
+    s = seat()
+    assert s["state"] == "pending" and s["status"] != "empty" and s["confirm_seconds"] == 5.0
+    assert s["pending_for_seconds"] == pytest.approx(2.0, abs=0.01) and s["camera_reason"] == "ok" and s["blind"] is False
+    await env.feed("EMPTY", 1002.25, 1005.0)
+    s = seat()
+    assert s["status"] == "empty" and s["pending_for_seconds"] is None and s["vacant_for_seconds"] == pytest.approx(0.0, abs=0.01)
+    env.clk.t = 1009.0                                    # camera fine, but no valid observation for 4 s > stale_seconds
+    env.engine.tick()
+    s = seat()
+    assert s["camera_reason"] == "ok" and s["blind"] is True and s["status"] == "unknown"
+    assert s["seconds_since_valid_observation"] == pytest.approx(4.0, abs=0.01) and s["stale_seconds"] == 3.0
+    env.rt.state = "OFFLINE"
+    assert seat()["camera_reason"] == "camera_offline" and seat()["camera_ok"] is False
+    env.rt.state = "LIVE"
+    env.det.on.clear()
+    assert seat()["camera_reason"] == "detection_off"
+    env.det.on.add(key)
+    env.det.status = "inference error: x"
+    assert seat()["camera_reason"] == "detector_down"

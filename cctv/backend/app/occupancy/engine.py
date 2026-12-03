@@ -26,7 +26,7 @@ from ..models.occupancy import (EventType, OccupancyEvent, OccupancyPolicy, Occu
 from ..services.detector import DETECTOR
 from .matcher import MatchConfig, classify_seat
 from .notifier import notify_vacancy
-from .statemachine import Action, Policy, SeatMachine
+from .statemachine import Action, Policy, SeatMachine, St
 
 log = logging.getLogger("occupancy")
 DEFAULT_SNAPSHOT_DIR = BACKEND_DIR / "data" / "snapshots"
@@ -177,16 +177,19 @@ class OccupancyEngine:
             except Exception:
                 log.exception("seat %s processing failed", str(seat.seat_id)[:8])
 
+    def camera_reason(self, cam: CamCtx) -> str:
+        """ok | detector_down | detection_off | camera_offline. Anything but 'ok' means frames are NOT being analysed."""
+        if not str(getattr(self.detector, "status", "")).startswith("running"):
+            return "detector_down"
+        if not self.detector.is_enabled(cam.key):
+            return "detection_off"
+        if self.runtime is not None and self.runtime.info(cam.camera_id).get("state") != "LIVE":
+            return "camera_offline"
+        return "ok"
+
     def camera_ok(self, cam: CamCtx) -> bool:
         """False whenever we cannot trust that fresh frames are being analysed. Never means 'empty'."""
-        if not str(getattr(self.detector, "status", "")).startswith("running"):
-            return False
-        if not self.detector.is_enabled(cam.key):
-            return False
-        if self.runtime is not None:
-            if self.runtime.info(cam.camera_id).get("state") != "LIVE":
-                return False
-        return True
+        return self.camera_reason(cam) == "ok"
 
     def tick(self, now: float | None = None) -> None:
         t = self.mono() if now is None else now
@@ -200,17 +203,25 @@ class OccupancyEngine:
                     log.exception("seat %s tick failed", str(seat.seat_id)[:8])
 
     def live_state(self, org_id: uuid.UUID) -> list[dict]:
-        out = []
+        out, now = [], self.mono()
         for cam in self.cams.values():
             if cam.org_id != org_id:
                 continue
+            reason = self.camera_reason(cam)
             for s in cam.seats.values():
                 m = s.machine
                 out.append({"seat_id": s.seat_id, "camera_id": cam.camera_id, "label": s.label, "workstation": s.ws_name,
                             "status": m.status, "state": m.state.value, "open_event_id": s.event_id,
-                            "vacant_for_seconds": (round(self.mono() - m.confirmed_t, 1)
+                            "vacant_for_seconds": (round(now - m.confirmed_t, 1)
                                                    if m.has_open_event and m.confirmed_t is not None else None),
-                            "camera_ok": self.camera_ok(cam)})
+                            "camera_ok": reason == "ok", "camera_reason": reason,
+                            # verification timer + staleness, so the UI never has to guess (additive fields)
+                            "pending_for_seconds": round(now - m.t0, 1) if m.state is St.PENDING and m.t0 is not None else None,
+                            "confirm_seconds": cam.policy.confirm_seconds,
+                            "stale_seconds": cam.policy.stale_seconds,
+                            "blind": m.blind,
+                            "seconds_since_valid_observation": (round(now - m.last_valid_t, 1)
+                                                                if m.last_valid_t is not None else None)})
         return out
 
     # ------------------------------------------------------------------ action -> write job

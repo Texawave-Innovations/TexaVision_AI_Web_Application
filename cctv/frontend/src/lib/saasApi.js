@@ -73,3 +73,23 @@ export const reconnectCamera = (id) => call(`/cameras/${id}/reconnect`, { method
 export const streamInfo = (id) => call(`/cameras/${id}/stream`)
 export const detections = (id) => call(`/cameras/${id}/detections`)
 export const setCameraDetection = (id, on) => call(`/cameras/${id}/detection?enabled=${on}`, { method: 'POST' })
+
+// ---- Phase 5: seat occupancy (all calls are tenant-scoped server-side by the bearer token) ----
+const qs = (o) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(o)) if (v !== '' && v != null) p.set(k, v); const s = p.toString(); return s ? `?${s}` : '' }
+export const listWorkstations = () => call('/workstations?limit=500')
+export const createWorkstation = (w) => call('/workstations', { method: 'POST', ...body(w) })
+export const listSeats = () => call('/seats?limit=1000')
+export const createSeat = (s) => call('/seats', { method: 'POST', ...body(s) })
+export const updateSeat = (id, patch) => call(`/seats/${id}`, { method: 'PATCH', ...body(patch) })
+export const deleteSeat = (id) => call(`/seats/${id}`, { method: 'DELETE' })
+export const occupancyLive = () => call('/occupancy/live')
+export const listEvents = (params) => call(`/occupancy/events${qs(params)}`)
+
+// Snapshot images need the bearer token, so they are fetched (with the same refresh logic) and shown from a blob URL.
+export async function eventSnapshotUrl(id) {
+  const path = `/occupancy/events/${id}/snapshot`
+  let r = await raw(path)
+  if (r.status === 401 && sessionStorage.getItem(RK)) { await refresh(); r = await raw(path) }
+  if (!r.ok) throw new Error(r.status === 404 ? 'No snapshot for this event' : `${r.status} ${r.statusText}`)
+  return URL.createObjectURL(await r.blob())
+}

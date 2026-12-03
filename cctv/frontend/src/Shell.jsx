@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import App from './App.jsx'
 import { clearSession, hasSession, logout, me } from './lib/saasApi.js'
 import LoginPage from './pages/auth/LoginPage.jsx'
-import CamerasPage from './pages/cameras/CamerasPage.jsx'
+import PlatformPage from './pages/PlatformPage.jsx'
 import './saas.css'
 
 // Two tabs: the ORIGINAL local CCTV dashboard (unchanged, default) and the multi-tenant platform.
@@ -29,7 +29,7 @@ export default function Shell() {
         <div className="app">
           {checking ? <p className="sub">Loading…</p>
             : !user ? <LoginPage onDone={loadMe} />
-            : user.permissions.includes('cameras.read') ? <CamerasPage />
+            : (user.permissions.includes('cameras.read') || user.permissions.includes('occupancy.read')) ? <PlatformPage permissions={user.permissions} />
             : <div className="banner">Your role does not have access to cameras.</div>}
         </div>
       )}

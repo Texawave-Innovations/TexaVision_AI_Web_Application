@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { detections, reconnectCamera, setCameraDetection, streamInfo } from '../../lib/saasApi.js'
 import { startWhep } from '../../whep.js'
+import { videoContentRect } from '../../lib/videoRect.js'
 
 // Live view for a platform (database) camera. Mirrors the original CameraTile behaviour (WHEP video + AI boxes)
 // but talks to the tenant-scoped /api/v1 endpoints. The original CameraTile is left untouched.
-export default function LiveTile({ cam, onDelete, onTest }) {
+export default function LiveTile({ cam, onDelete, onTest, overlay = null, extra = null }) {
   const state = cam.runtime?.state ?? 'OFFLINE'
   const live = state === 'LIVE'
   const videoRef = useRef(null)
@@ -37,8 +38,7 @@ export default function LiveTile({ cam, onDelete, onTest }) {
       const W = c.clientWidth, H = c.clientHeight, dpr = window.devicePixelRatio || 1
       if (c.width !== W * dpr || c.height !== H * dpr) { c.width = W * dpr; c.height = H * dpr }
       const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H)
-      const vw = v.videoWidth || 16, vh = v.videoHeight || 9
-      const s = Math.min(W / vw, H / vh), dw = vw * s, dh = vh * s, ox = (W - dw) / 2, oy = (H - dh) / 2
+      const { ox, oy, dw, dh } = videoContentRect(W, H, v.videoWidth, v.videoHeight)  // same mapping as the seat regions
       g.font = '12px sans-serif'; g.textBaseline = 'top'; g.lineWidth = 2
       for (const b of boxes) {
         const [x1, y1, x2, y2] = b.box
@@ -82,6 +82,7 @@ export default function LiveTile({ cam, onDelete, onTest }) {
       <div className="viewport">
         <video ref={videoRef} autoPlay muted playsInline className={live && !playerError ? '' : 'hidden'} />
         <canvas ref={canvasRef} className="detections" />
+        {overlay}
         {(!live || playerError) && (
           <div className="overlay">
             <strong>{live ? 'Stream error' : state}</strong>
@@ -105,6 +106,7 @@ export default function LiveTile({ cam, onDelete, onTest }) {
           <button className="danger" onClick={() => onDelete(cam)}>Delete</button>
         </div>
       </footer>
+      {extra}
     </article>
   )
 }
