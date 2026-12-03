@@ -23,6 +23,9 @@ ORG_PERMISSIONS: dict[str, str] = {
     "cameras.manage": "Register, edit, test and remove cameras; run discovery",
     "occupancy.read": "View workstations, seats, live occupancy and vacancy history",
     "occupancy.manage": "Manage workstations, seat regions and occupancy policy",
+    "notifications.manage": "Manage alert rules, notification templates and delivery settings",
+    "analytics.read": "View occupancy analytics",
+    "reports.export": "Export occupancy reports (CSV/PDF)",
 }
 PLATFORM_PERMISSIONS: dict[str, str] = {"platform.manage": "Manage all organizations on the platform"}
 ALL_PERMISSIONS = {**ORG_PERMISSIONS, **PLATFORM_PERMISSIONS}
@@ -32,8 +35,10 @@ DEFAULT_ROLE_PERMISSIONS: dict[Role, frozenset[str]] = {
     Role.SUPER_ADMIN: frozenset(ALL_PERMISSIONS),
     Role.COMPANY_ADMIN: _ALL_ORG,
     Role.MANAGER: frozenset({"org.read", "users.read", "employees.read", "employees.manage", "structure.read", "structure.manage",
-                           "cameras.read", "cameras.manage", "occupancy.read", "occupancy.manage"}),
-    Role.TEAM_LEAD: frozenset({"org.read", "employees.read", "structure.read", "cameras.read", "occupancy.read"}),
+                           "cameras.read", "cameras.manage", "occupancy.read", "occupancy.manage",
+                           "notifications.manage", "analytics.read", "reports.export"}),
+    Role.TEAM_LEAD: frozenset({"org.read", "employees.read", "structure.read", "cameras.read", "occupancy.read",
+                               "analytics.read"}),
     Role.EMPLOYEE: frozenset({"org.read"}),
     Role.VIEWER: frozenset({"org.read", "employees.read", "structure.read", "cameras.read", "occupancy.read"}),
 }

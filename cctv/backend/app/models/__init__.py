@@ -5,7 +5,7 @@ from .organization import Organization, Branch, Department, Team, Employee
 from .platform import SubscriptionPlan, Subscription, Payment
 from .cameras import CameraRegistry, CameraCredential
 from .occupancy import Workstation, Seat, OccupancyRecord, OccupancyEvent, OccupancyPolicy
-from .notifications import NotificationTemplate, Notification
+from .notifications import NotificationTemplate, Notification, NotificationPreference, AlertRule
 
 __all__ = [
     "TimestampMixin", "UUIDMixin",
@@ -14,5 +14,5 @@ __all__ = [
     "SubscriptionPlan", "Subscription", "Payment",
     "CameraRegistry", "CameraCredential",
     "Workstation", "Seat", "OccupancyRecord", "OccupancyEvent", "OccupancyPolicy",
-    "NotificationTemplate", "Notification",
+    "NotificationTemplate", "Notification", "NotificationPreference", "AlertRule",
 ]

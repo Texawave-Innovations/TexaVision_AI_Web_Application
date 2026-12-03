@@ -25,6 +25,8 @@ class Organization(UUIDMixin, TimestampMixin, Base):
     domain: Mapped[str | None] = mapped_column(String(255), nullable=True)
     logo_url: Mapped[str | None] = mapped_column(String(512), nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    # Phase 6: IANA timezone used for day/week/month boundaries in analytics and reports (a request may override it).
+    timezone: Mapped[str] = mapped_column(String(64), default="UTC", server_default="UTC", nullable=False)
 
     # Limits enforced by subscription
     max_cameras: Mapped[int] = mapped_column(Integer, default=5, nullable=False)
