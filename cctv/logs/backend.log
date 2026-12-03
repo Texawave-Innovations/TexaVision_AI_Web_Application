@@ -1409,3 +1409,753 @@ ProcessLookupError
 2026-12-01 11:42:55,644 INFO manager cam2 -> LIVE: Streaming
 2026-12-01 11:42:56,548 INFO adapter.kp2p cam1 KP2P stream is ready
 2026-12-01 11:42:56,548 INFO manager cam1 -> LIVE: Streaming
+2026-12-02 12:01:38,744 INFO app Camera manager started with 2 camera(s)
+2026-12-02 12:01:43,224 ERROR manager cam1 unexpected failure
+Traceback (most recent call last):
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\tasks.py", line 500, in wait_for
+    return fut.result()
+           ^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\subprocess.py", line 200, in communicate
+    stdin, stdout, stderr = await tasks.gather(stdin, stdout, stderr)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\subprocess.py", line 180, in _read_stream
+    output = await stream.read()
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\streams.py", line 704, in read
+    block = await self.read(self._limit)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\streams.py", line 711, in read
+    await self._wait_for_data('read')
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\streams.py", line 543, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_discovery.py", line 23, in _run
+    out, _ = await asyncio.wait_for(proc.communicate(), timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\tasks.py", line 502, in wait_for
+    raise exceptions.TimeoutError() from exc
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_manager.py", line 95, in _supervise
+    rt.ip = await resolve_mac(cfg.mac, cfg.last_known_ip, self.settings.scan_subnet)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_discovery.py", line 72, in resolve_mac
+    await _ping(hint_ip, asyncio.Semaphore(1))
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_discovery.py", line 49, in _ping
+    await _run("ping", "-n", "1", "-w", "400", ip, timeout=3)
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_discovery.py", line 25, in _run
+    proc.kill()
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\subprocess.py", line 146, in kill
+    self._transport.kill()
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_subprocess.py", line 153, in kill
+    self._check_proc()
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_subprocess.py", line 142, in _check_proc
+    raise ProcessLookupError()
+ProcessLookupError
+2026-12-02 12:01:43,268 INFO manager cam1 -> ERROR: Unexpected error: ProcessLookupError
+2026-12-02 12:01:46,494 INFO manager cam1 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:01:48,579 INFO discovery Subnet sweep 192.168.1.0/24 (254 hosts)
+2026-12-02 12:01:58,112 ERROR manager cam1 unexpected failure
+Traceback (most recent call last):
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\tasks.py", line 500, in wait_for
+    return fut.result()
+           ^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\subprocess.py", line 200, in communicate
+    stdin, stdout, stderr = await tasks.gather(stdin, stdout, stderr)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\subprocess.py", line 180, in _read_stream
+    output = await stream.read()
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\streams.py", line 704, in read
+    block = await self.read(self._limit)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\streams.py", line 711, in read
+    await self._wait_for_data('read')
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\streams.py", line 543, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_discovery.py", line 23, in _run
+    out, _ = await asyncio.wait_for(proc.communicate(), timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\tasks.py", line 502, in wait_for
+    raise exceptions.TimeoutError() from exc
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_manager.py", line 95, in _supervise
+    rt.ip = await resolve_mac(cfg.mac, cfg.last_known_ip, self.settings.scan_subnet)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_discovery.py", line 77, in resolve_mac
+    await sweep(subnet)
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_discovery.py", line 62, in sweep
+    await asyncio.gather(*[_ping(h, sem) for h in hosts])
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_discovery.py", line 49, in _ping
+    await _run("ping", "-n", "1", "-w", "400", ip, timeout=3)
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_discovery.py", line 25, in _run
+    proc.kill()
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\subprocess.py", line 146, in kill
+    self._transport.kill()
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_subprocess.py", line 153, in kill
+    self._check_proc()
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_subprocess.py", line 142, in _check_proc
+    raise ProcessLookupError()
+ProcessLookupError
+2026-12-02 12:01:58,127 INFO manager cam1 -> ERROR: Unexpected error: ProcessLookupError
+2026-12-02 12:02:06,097 INFO manager cam1 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:04:59,971 ERROR app Unhandled exception: Traceback (most recent call last):
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\asyncpg\connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\asyncpg\connect_utils.py", line 996, in _create_ssl_connection
+    tr, pr = await loop.create_connection(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_events.py", line 1046, in create_connection
+    infos = await self._ensure_resolved(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_events.py", line 1420, in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_events.py", line 868, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\middleware\cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 1930, in _handle_selected
+    await route.handle(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 381, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\api\v1\endpoints\auth.py", line 183, in login
+    result = await db.execute(
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 652, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 214, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2555, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2432, in _execute_internal
+    conn = self._connection_for_bind(bind)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2255, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._connection_for_bind>", line 2, in _connection_for_bind
+    return target(fn, self, bind, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1282, in _connection_for_bind
+    conn = bind.connect()
+           ^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3279, in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 982, in connect
+    return await_(
+           ^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 171, in await_
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 209, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 378, in create
+    cls._handle_exception_no_connection(dbapi, error)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 856, in _handle_exception_no_connection
+    super()._handle_exception_no_connection(dbapi, error)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 409, in _handle_exception_no_connection
+    raise error.with_traceback(exc_info[2])
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 376, in create
+    connection = await connection_awaitable
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\asyncpg\connection.py", line 2497, in connect
+    async with compat.timeout(timeout):
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+2026-12-02 12:05:01,054 INFO manager cam2 -> ERROR: Camera logged in but sent no video / stopped responding.
+2026-12-02 12:05:02,762 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:06:25,470 INFO manager cam1 -> ERROR: ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-12-02 12:06:31,952 INFO manager cam1 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:06:45,818 ERROR app Unhandled exception: Traceback (most recent call last):
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 376, in create
+    connection = await connection_awaitable
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\asyncpg\connect_utils.py", line 1173, in __connect_addr
+    await connected
+asyncpg.exceptions.InvalidPasswordError: password authentication failed for user "texavision"
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 982, in connect
+    return await_(
+           ^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 171, in await_
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 209, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 378, in create
+    cls._handle_exception_no_connection(dbapi, error)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 855, in _handle_exception_no_connection
+    raise translated_error from error
+sqlalchemy.dialects.postgresql.asyncpg.AsyncAdapt_asyncpg_dbapi.Error: password authentication failed for user "texavision"
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\middleware\cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 1930, in _handle_selected
+    await route.handle(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\fastapi\routing.py", line 381, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\api\v1\endpoints\subscriptions.py", line 24, in list_plans
+    result = await db.execute(
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 652, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 214, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2555, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2432, in _execute_internal
+    conn = self._connection_for_bind(bind)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2255, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._connection_for_bind>", line 2, in _connection_for_bind
+    return target(fn, self, bind, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1282, in _connection_for_bind
+    conn = bind.connect()
+           ^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3279, in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 156, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2436, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 982, in connect
+    return await_(
+           ^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 171, in await_
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 209, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 378, in create
+    cls._handle_exception_no_connection(dbapi, error)
+  File "C:\Users\TTS\Desktop\New folder\cctv\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 855, in _handle_exception_no_connection
+    raise translated_error from error
+sqlalchemy.exc.DBAPIError: (sqlalchemy.dialects.postgresql.asyncpg.Error) password authentication failed for user "texavision"
+(Background on this error at: https://sqlalche.me/e/21/dbapi)
+
+2026-12-02 12:07:44,438 INFO manager cam2 -> ERROR: Camera logged in but sent no video / stopped responding.
+2026-12-02 12:07:48,790 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:10:54,022 INFO manager cam1 -> ERROR: Camera connected but no video reached MediaMTX within 60 s.
+2026-12-02 12:11:11,693 INFO manager cam1 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:11:26,679 INFO detector Model best.pt loaded; running on GPU
+2026-12-02 12:11:57,974 INFO manager cam2 -> ERROR: Camera connected but no video reached MediaMTX within 60 s.
+2026-12-02 12:12:07,473 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:14:15,262 INFO manager cam1 -> ERROR: Camera connected but no video reached MediaMTX within 60 s.
+2026-12-02 12:14:43,258 INFO manager cam1 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:15:10,683 INFO manager cam2 -> ERROR: Camera connected but no video reached MediaMTX within 60 s.
+2026-12-02 12:15:28,594 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:17:46,041 INFO manager cam1 -> ERROR: Camera connected but no video reached MediaMTX within 60 s.
+2026-12-02 12:18:31,286 INFO manager cam2 -> ERROR: Camera connected but no video reached MediaMTX within 60 s.
+2026-12-02 12:18:38,706 INFO manager cam1 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:19:07,626 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:21:41,339 INFO manager cam1 -> ERROR: Camera connected but no video reached MediaMTX within 60 s.
+2026-12-02 12:22:09,935 INFO manager cam2 -> ERROR: Camera connected but no video reached MediaMTX within 60 s.
+2026-12-02 12:22:24,450 INFO app Started with 2 camera(s): cam1, cam2
+2026-12-02 12:22:42,817 INFO manager cam1 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:23:16,561 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:25:45,643 INFO manager cam1 -> ERROR: Camera connected but no video reached MediaMTX within 60 s.
+2026-12-02 12:26:19,340 INFO manager cam2 -> ERROR: RuntimeError: FFmpeg stopped
+2026-12-02 12:26:32,914 INFO app Started with 2 camera(s): cam1, cam2
+2026-12-02 12:26:53,369 INFO manager cam1 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:27:05,501 INFO adapter.kp2p cam1 KP2P stream is ready
+2026-12-02 12:27:05,501 INFO manager cam1 -> LIVE: Streaming
+2026-12-02 12:27:18,832 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 12:27:30,910 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-02 12:27:30,910 INFO manager cam2 -> LIVE: Streaming
+2026-12-02 13:12:33,639 INFO manager cam1 -> OFFLINE: Stream lost
+2026-12-02 13:12:34,141 INFO manager cam2 -> OFFLINE: Stream lost
+2026-12-02 13:12:35,920 INFO manager cam1 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 13:12:36,385 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 13:12:49,039 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-02 13:12:49,039 INFO manager cam2 -> LIVE: Streaming
+2026-12-02 13:13:51,095 INFO manager cam1 -> ERROR: Camera connected but no video reached MediaMTX within 60 s.
+2026-12-02 13:13:55,035 INFO manager cam1 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 13:14:07,255 INFO manager cam2 -> OFFLINE: Stream lost
+2026-12-02 13:14:09,350 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 13:15:29,978 INFO manager cam1 -> ERROR: Camera connected but no video reached MediaMTX within 60 s.
+2026-12-02 13:15:37,064 INFO manager cam1 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 13:15:42,335 INFO manager cam2 -> ERROR: Camera connected but no video reached MediaMTX within 60 s.
+2026-12-02 13:15:46,560 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-02 13:15:48,196 INFO adapter.kp2p cam1 KP2P stream is ready
+2026-12-02 13:15:48,196 INFO manager cam1 -> LIVE: Streaming
+2026-12-02 13:15:58,814 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-02 13:15:58,814 INFO manager cam2 -> LIVE: Streaming
+2026-12-03 11:02:20,025 INFO app Started with 2 camera(s): cam1, cam2
+2026-12-03 11:02:20,314 INFO discovery Subnet sweep 192.168.1.0/24 (254 hosts)
+2026-12-03 11:02:22,304 INFO discovery Subnet sweep 192.168.1.0/24 (254 hosts)
+2026-12-03 11:02:29,953 ERROR manager cam1 unexpected failure
+Traceback (most recent call last):
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\tasks.py", line 500, in wait_for
+    return fut.result()
+           ^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\subprocess.py", line 200, in communicate
+    stdin, stdout, stderr = await tasks.gather(stdin, stdout, stderr)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_discovery.py", line 23, in _run
+    out, _ = await asyncio.wait_for(proc.communicate(), timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\tasks.py", line 502, in wait_for
+    raise exceptions.TimeoutError() from exc
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_manager.py", line 95, in _supervise
+    rt.ip = await resolve_mac(cfg.mac, cfg.last_known_ip, self.settings.scan_subnet)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_discovery.py", line 77, in resolve_mac
+    await sweep(subnet)
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_discovery.py", line 62, in sweep
+    await asyncio.gather(*[_ping(h, sem) for h in hosts])
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_discovery.py", line 49, in _ping
+    await _run("ping", "-n", "1", "-w", "400", ip, timeout=3)
+  File "C:\Users\TTS\Desktop\New folder\cctv\backend\app\camera_discovery.py", line 25, in _run
+    proc.kill()
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\subprocess.py", line 146, in kill
+    self._transport.kill()
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_subprocess.py", line 153, in kill
+    self._check_proc()
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_subprocess.py", line 142, in _check_proc
+    raise ProcessLookupError()
+ProcessLookupError
+2026-12-03 11:02:29,976 INFO manager cam1 -> ERROR: Unexpected error: ProcessLookupError
+2026-12-03 11:02:33,322 INFO manager cam1 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-03 11:02:33,537 INFO manager cam2 -> OFFLINE: Camera MAC not found on the LAN (powered off, other network, or Wi-Fi isolation).
+2026-12-03 11:02:35,729 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-03 11:02:36,362 INFO discovery Subnet sweep 192.168.1.0/24 (254 hosts)
+2026-12-03 11:02:41,341 INFO detector Model best.pt loaded; running on GPU
+2026-12-03 11:02:42,889 INFO manager cam2 -> OFFLINE: Camera MAC not found on the LAN (powered off, other network, or Wi-Fi isolation).
+2026-12-03 11:02:46,355 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-03 11:02:46,791 INFO adapter.kp2p cam1 KP2P stream is ready
+2026-12-03 11:02:46,792 INFO manager cam1 -> LIVE: Streaming
+2026-12-03 11:02:52,336 ERROR database Database health check failed: (sqlalchemy.dialects.postgresql.asyncpg.Error) password authentication failed for user "texavision"
+(Background on this error at: https://sqlalche.me/e/21/dbapi)
+2026-12-03 11:02:58,889 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-03 11:02:58,890 INFO manager cam2 -> LIVE: Streaming
+2026-12-03 11:08:58,235 INFO app Started with 2 camera(s): cam1, cam2
+2026-12-03 11:09:10,188 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-03 11:09:10,188 INFO manager cam2 -> LIVE: Streaming
+2026-12-03 11:09:10,900 INFO adapter.kp2p cam1 KP2P stream is ready
+2026-12-03 11:09:10,900 INFO manager cam1 -> LIVE: Streaming
+2026-12-03 11:09:12,173 ERROR database Database health check failed: (sqlalchemy.dialects.postgresql.asyncpg.Error) password authentication failed for user "texavision"
+(Background on this error at: https://sqlalche.me/e/21/dbapi)
+2026-12-03 11:09:12,225 INFO detector Model best.pt loaded; running on GPU
+2026-12-03 11:25:35,886 INFO manager cam2 -> OFFLINE: Stream lost
+2026-12-03 11:25:38,156 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-03 11:25:47,468 INFO manager cam2 -> ERROR: Camera logged in but sent no video / stopped responding.
+2026-12-03 11:25:50,786 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-03 11:26:02,067 INFO manager cam2 -> ERROR: Camera logged in but sent no video / stopped responding.
+2026-12-03 11:26:11,391 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-03 11:26:21,707 INFO manager cam2 -> ERROR: Camera logged in but sent no video / stopped responding.
+2026-12-03 11:26:37,594 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-03 11:26:49,914 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-03 11:26:49,917 INFO manager cam2 -> LIVE: Streaming
+2026-12-03 13:22:23,964 INFO app Started with 2 camera(s): cam1, cam2
+2026-12-03 13:22:24,146 INFO saas-cams SaaS camera runtime started 0 camera(s)
+2026-12-03 13:22:30,522 INFO detector Model best.pt loaded; running on GPU
+2026-12-03 13:22:36,317 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-03 13:22:36,317 INFO manager cam2 -> LIVE: Streaming
+2026-12-03 13:22:36,322 INFO adapter.kp2p cam1 KP2P stream is ready
+2026-12-03 13:22:36,322 INFO manager cam1 -> LIVE: Streaming
+2026-12-03 13:59:04,380 INFO manager cam2 -> OFFLINE: Stream lost
+2026-12-03 13:59:06,635 INFO manager cam2 -> CONNECTING: Locating camera on the LAN by MAC address
+2026-12-03 13:59:19,945 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-03 13:59:19,946 INFO manager cam2 -> LIVE: Streaming
+2026-12-03 14:49:55,603 INFO app Started with 2 camera(s): cam1, cam2
+2026-12-03 14:49:56,353 INFO saas-cams SaaS camera runtime started 0 camera(s)
+2026-12-03 14:50:01,591 INFO detector Model best.pt loaded; running on GPU
+2026-12-03 14:50:07,697 INFO adapter.kp2p cam1 KP2P stream is ready
+2026-12-03 14:50:07,697 INFO manager cam1 -> LIVE: Streaming
+2026-12-03 14:50:08,636 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-03 14:50:08,636 INFO manager cam2 -> LIVE: Streaming
+2026-12-03 15:22:40,607 WARNING occupancy occupancy write open failed (attempt 1): ConnectionError
+2026-12-03 15:22:40,608 WARNING occupancy occupancy write open failed (attempt 2): ConnectionError
+2026-12-03 15:22:40,608 ERROR occupancy occupancy write open abandoned; seat 25ea3137 will be reconciled
+2026-12-03 15:22:40,610 WARNING occupancy occupancy write status failed (attempt 1): ConnectionError
+2026-12-03 15:22:40,610 WARNING occupancy occupancy write status failed (attempt 2): ConnectionError
+2026-12-03 15:22:40,610 ERROR occupancy occupancy write status abandoned; seat 25ea3137 will be reconciled
+2026-12-03 15:24:09,386 INFO saas-cams SaaS camera runtime started 0 camera(s)
+2026-12-03 15:24:09,416 INFO occupancy Occupancy engine started: 0 camera(s), 0 seat(s)
+2026-12-03 15:24:09,418 INFO app Started with 2 camera(s): cam1, cam2
+2026-12-03 15:24:20,665 INFO detector Model best.pt loaded; running on GPU
+2026-12-03 15:24:21,678 INFO adapter.kp2p cam1 KP2P stream is ready
+2026-12-03 15:24:21,680 INFO manager cam1 -> LIVE: Streaming
+2026-12-03 15:24:21,857 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-03 15:24:21,859 INFO manager cam2 -> LIVE: Streaming
+2026-12-03 15:34:55,549 INFO saas-cams SaaS camera runtime started 1 camera(s)
+2026-12-03 15:34:55,591 INFO occupancy Occupancy engine started: 1 camera(s), 2 seat(s)
+2026-12-03 15:34:55,591 INFO app Started with 2 camera(s): cam1, cam2
+2026-12-03 15:35:05,580 INFO detector Model best.pt loaded; running on GPU
+2026-12-03 15:35:07,565 INFO adapter.kp2p cam1 KP2P stream is ready
+2026-12-03 15:35:07,565 INFO manager cam1 -> LIVE: Streaming
+2026-12-03 15:35:07,662 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-03 15:35:07,664 INFO manager cam2 -> LIVE: Streaming
+2026-12-03 15:39:48,019 INFO saas-cams SaaS camera runtime started 1 camera(s)
+2026-12-03 15:39:48,067 INFO occupancy Occupancy engine started: 1 camera(s), 2 seat(s)
+2026-12-03 15:39:48,067 INFO app Started with 2 camera(s): cam1, cam2
+2026-12-03 15:39:59,411 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-03 15:39:59,411 INFO manager cam2 -> LIVE: Streaming
+2026-12-03 15:40:00,269 INFO adapter.kp2p cam1 KP2P stream is ready
+2026-12-03 15:40:00,269 INFO manager cam1 -> LIVE: Streaming
+2026-12-03 15:40:00,433 INFO detector Model best.pt loaded; running on GPU
+2026-12-03 15:56:22,088 INFO manager cam2 -> OFFLINE: Stream lost
+2026-12-03 15:56:34,754 INFO saas-cams SaaS camera runtime started 0 camera(s)
+2026-12-03 15:56:34,772 INFO occupancy Occupancy engine started: 0 camera(s), 0 seat(s)
+2026-12-03 15:56:34,773 INFO app Started with 2 camera(s): cam1, cam2
+2026-12-03 15:56:45,968 INFO detector Model best.pt loaded; running on GPU
+2026-12-03 15:56:46,104 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-03 15:56:46,111 INFO manager cam2 -> LIVE: Streaming
+2026-12-03 15:56:47,121 INFO adapter.kp2p cam1 KP2P stream is ready
+2026-12-03 15:56:47,121 INFO manager cam1 -> LIVE: Streaming
+2026-12-03 16:32:53,589 INFO saas-cams SaaS camera runtime started 0 camera(s)
+2026-12-03 16:32:53,589 INFO occupancy Occupancy engine started: 0 camera(s), 0 seat(s)
+2026-12-03 16:32:53,589 INFO app Started with 2 camera(s): cam1, cam2
+2026-12-03 16:32:59,118 INFO detector Model best.pt loaded; running on GPU
+2026-12-03 16:33:05,626 INFO adapter.kp2p cam1 KP2P stream is ready
+2026-12-03 16:33:05,626 INFO manager cam1 -> LIVE: Streaming
+2026-12-03 16:33:07,022 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-03 16:33:07,023 INFO manager cam2 -> LIVE: Streaming
+2026-12-03 16:39:32,756 WARNING occupancy occupancy write open failed (attempt 1): ConnectionError
+2026-12-03 16:39:32,756 WARNING occupancy occupancy write open failed (attempt 2): ConnectionError
+2026-12-03 16:39:32,756 ERROR occupancy occupancy write open abandoned; seat 872f0c60 will be reconciled
+2026-12-03 16:39:32,756 WARNING occupancy occupancy write status failed (attempt 1): ConnectionError
+2026-12-03 16:39:32,756 WARNING occupancy occupancy write status failed (attempt 2): ConnectionError
+2026-12-03 16:39:32,756 ERROR occupancy occupancy write status abandoned; seat 872f0c60 will be reconciled
+2026-12-03 16:50:31,764 WARNING occupancy occupancy write open failed (attempt 1): ConnectionError
+2026-12-03 16:50:31,765 WARNING occupancy occupancy write open failed (attempt 2): ConnectionError
+2026-12-03 16:50:31,765 ERROR occupancy occupancy write open abandoned; seat c37aa968 will be reconciled
+2026-12-03 16:50:31,765 WARNING occupancy occupancy write status failed (attempt 1): ConnectionError
+2026-12-03 16:50:31,765 WARNING occupancy occupancy write status failed (attempt 2): ConnectionError
+2026-12-03 16:50:31,765 ERROR occupancy occupancy write status abandoned; seat c37aa968 will be reconciled
+2026-12-03 17:04:40,195 INFO saas-cams SaaS camera runtime started 0 camera(s)
+2026-12-03 17:04:40,207 INFO occupancy Occupancy engine started: 0 camera(s), 0 seat(s)
+2026-12-03 17:04:40,207 INFO app Started with 2 camera(s): cam1, cam2
+2026-12-03 17:04:45,233 INFO detector Model best.pt loaded; running on GPU
+2026-12-03 17:04:51,270 INFO adapter.kp2p cam1 KP2P stream is ready
+2026-12-03 17:04:51,270 INFO manager cam1 -> LIVE: Streaming
+2026-12-03 17:04:52,199 INFO adapter.kp2p cam2 KP2P stream is ready
+2026-12-03 17:04:52,199 INFO manager cam2 -> LIVE: Streaming
+2026-12-03 17:06:58,397 WARNING occupancy occupancy write open failed (attempt 1): ConnectionError
+2026-12-03 17:06:58,397 WARNING occupancy occupancy write open failed (attempt 2): ConnectionError
+2026-12-03 17:06:58,405 ERROR occupancy occupancy write open abandoned; seat 33b1f324 will be reconciled
+2026-12-03 17:06:58,405 WARNING occupancy occupancy write status failed (attempt 1): ConnectionError
+2026-12-03 17:06:58,405 WARNING occupancy occupancy write status failed (attempt 2): ConnectionError
+2026-12-03 17:06:58,405 ERROR occupancy occupancy write status abandoned; seat 33b1f324 will be reconciled
+2026-12-03 17:40:10,795 WARNING occupancy occupancy write open failed (attempt 1): ConnectionError
+2026-12-03 17:40:10,798 WARNING occupancy occupancy write open failed (attempt 2): ConnectionError
+2026-12-03 17:40:10,798 ERROR occupancy occupancy write open abandoned; seat f366cfe0 will be reconciled
+2026-12-03 17:40:10,798 WARNING occupancy occupancy write status failed (attempt 1): ConnectionError
+2026-12-03 17:40:10,798 WARNING occupancy occupancy write status failed (attempt 2): ConnectionError
+2026-12-03 17:40:10,798 ERROR occupancy occupancy write status abandoned; seat f366cfe0 will be reconciled
+2026-12-03 17:48:46,612 ERROR asyncio Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\TTS\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-12-03 17:49:16,277 WARNING occupancy occupancy write open failed (attempt 1): ConnectionError
+2026-12-03 17:49:16,277 WARNING occupancy occupancy write open failed (attempt 2): ConnectionError
+2026-12-03 17:49:16,277 ERROR occupancy occupancy write open abandoned; seat 26d900a6 will be reconciled
+2026-12-03 17:49:16,277 WARNING occupancy occupancy write status failed (attempt 1): ConnectionError
+2026-12-03 17:49:16,277 WARNING occupancy occupancy write status failed (attempt 2): ConnectionError
+2026-12-03 17:49:16,277 ERROR occupancy occupancy write status abandoned; seat 26d900a6 will be reconciled
+2026-12-03 17:49:45,412 WARNING occupancy occupancy write open failed (attempt 1): ConnectionError
+2026-12-03 17:49:45,412 WARNING occupancy occupancy write open failed (attempt 2): ConnectionError
+2026-12-03 17:49:45,412 ERROR occupancy occupancy write open abandoned; seat 56012036 will be reconciled
+2026-12-03 17:49:45,412 WARNING occupancy occupancy write status failed (attempt 1): ConnectionError
+2026-12-03 17:49:45,412 WARNING occupancy occupancy write status failed (attempt 2): ConnectionError
+2026-12-03 17:49:45,412 ERROR occupancy occupancy write status abandoned; seat 56012036 will be reconciled
+2026-12-03 18:39:52,678 WARNING occupancy occupancy write open failed (attempt 1): ConnectionError
+2026-12-03 18:39:52,678 WARNING occupancy occupancy write open failed (attempt 2): ConnectionError
+2026-12-03 18:39:52,678 ERROR occupancy occupancy write open abandoned; seat 5bfbdabb will be reconciled
+2026-12-03 18:39:52,678 WARNING occupancy occupancy write status failed (attempt 1): ConnectionError
+2026-12-03 18:39:52,678 WARNING occupancy occupancy write status failed (attempt 2): ConnectionError
+2026-12-03 18:39:52,678 ERROR occupancy occupancy write status abandoned; seat 5bfbdabb will be reconciled

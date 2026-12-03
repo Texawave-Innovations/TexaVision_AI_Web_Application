@@ -1,104 +1,1597 @@
-2026/12/01 10:54:55 INF MediaMTX v1.21.4, windows, amd64
-2026/12/01 10:54:55 INF configuration loaded from C:\Users\TTS\Desktop\New folder\cctv\mediamtx\mediamtx.yml
-2026/12/01 10:54:55 INF [RTSP] started with listeners on 127.0.0.1:8554 (TCP/RTSP)
-2026/12/01 10:54:55 INF [WebRTC] started with listeners on :8889 (TCP/HTTP), :8189 (UDP/ICE), :8189 (TCP/ICE)
-2026/12/01 10:54:55 INF [API] started with listener on 127.0.0.1:9997 (TCP/HTTP)
-2026/12/01 10:55:56 INF [RTSP] [conn 127.0.0.1:51681] opened
-2026/12/01 10:55:56 INF [RTSP] [session e3714ec6] created by 127.0.0.1:51681
-2026/12/01 10:55:56 INF [path cam1] stream is available and online, 1 track (H264)
-2026/12/01 10:55:56 INF [RTSP] [session e3714ec6] is publishing to path 'cam1'
-2026/12/01 10:55:56 INF [path cam1] RTP packets are too big (1460 > 1440), remuxing them into smaller ones
-2026/12/01 10:55:56 INF [RTSP] [conn 127.0.0.1:51682] opened
-2026/12/01 10:55:56 INF [RTSP] [session 05ab6b93] created by 127.0.0.1:51682
-2026/12/01 10:55:56 INF [path cam2] stream is available and online, 1 track (H264)
-2026/12/01 10:55:56 INF [RTSP] [session 05ab6b93] is publishing to path 'cam2'
-2026/12/01 10:55:56 INF [path cam2] RTP packets are too big (1460 > 1440), remuxing them into smaller ones
-2026/12/01 10:55:59 INF [WebRTC] [session 9ebcc06f] created by [::1]:53961
-2026/12/01 10:55:59 INF [WebRTC] [session ba038d0c] created by [::1]:60749
-2026/12/01 10:56:04 INF [WebRTC] [session 9ebcc06f] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/127.0.0.1/53129
-2026/12/01 10:56:04 INF [WebRTC] [session 9ebcc06f] is reading from path 'cam1', 1 track (H264)
-2026/12/01 10:56:04 INF [WebRTC] [session ba038d0c] peer connection established, local candidate: host/udp/127.0.0.1/8189, remote candidate: prflx/udp/127.0.0.1/53133
-2026/12/01 10:56:04 INF [WebRTC] [session ba038d0c] is reading from path 'cam2', 1 track (H264)
-2026/12/01 10:56:08 INF [RTSP] [conn 127.0.0.1:51682] closed: read tcp 127.0.0.1:8554->127.0.0.1:51682: i/o timeout
-2026/12/01 10:56:08 INF [RTSP] [session 05ab6b93] destroyed: not in use
-2026/12/01 10:56:08 INF [WebRTC] [session ba038d0c] closed: terminated
-2026/12/01 10:57:18 INF [RTSP] [conn 127.0.0.1:53248] opened
-2026/12/01 10:57:18 INF [RTSP] [session e3a0366b] created by 127.0.0.1:53248
-2026/12/01 10:57:18 INF [path cam2] stream is available and online, 1 track (H264)
-2026/12/01 10:57:18 INF [RTSP] [session e3a0366b] is publishing to path 'cam2'
-2026/12/01 10:57:18 INF [path cam2] RTP packets are too big (1460 > 1440), remuxing them into smaller ones
-2026/12/01 10:57:20 INF [WebRTC] [session ad9cd105] created by [::1]:56719
-2026/12/01 10:57:20 INF [WebRTC] [session ad9cd105] peer connection established, local candidate: host/udp/127.0.0.1/8189, remote candidate: prflx/udp/192.168.1.20/61695
-2026/12/01 10:57:20 INF [WebRTC] [session ad9cd105] is reading from path 'cam2', 1 track (H264)
-2026/12/01 10:57:26 INF [RTSP] [conn 127.0.0.1:53248] closed: read tcp 127.0.0.1:8554->127.0.0.1:53248: wsarecv: An existing connection was forcibly closed by the remote host.
-2026/12/01 10:57:26 INF [RTSP] [session e3a0366b] destroyed: not in use
-2026/12/01 10:57:26 INF [WebRTC] [session ad9cd105] closed: terminated
-2026/12/01 10:57:52 INF [RTSP] [conn 127.0.0.1:61301] opened
-2026/12/01 10:57:52 INF [RTSP] [session a217776a] created by 127.0.0.1:61301
-2026/12/01 10:57:52 INF [path cam2] stream is available and online, 1 track (H264)
-2026/12/01 10:57:52 INF [RTSP] [session a217776a] is publishing to path 'cam2'
-2026/12/01 10:57:52 INF [path cam2] RTP packets are too big (1460 > 1440), remuxing them into smaller ones
-2026/12/01 10:57:53 INF [WebRTC] [session 287e9238] created by [::1]:62774
-2026/12/01 10:57:53 INF [WebRTC] [session 287e9238] peer connection established, local candidate: host/udp/127.0.0.1/8189, remote candidate: prflx/udp/192.168.1.20/61071
-2026/12/01 10:57:53 INF [WebRTC] [session 287e9238] is reading from path 'cam2', 1 track (H264)
-2026/12/01 10:58:28 INF [WebRTC] [session 9ebcc06f] closed: peer connection closed
-2026/12/01 10:58:28 INF [WebRTC] [session 287e9238] closed: peer connection closed
-2026/12/01 10:58:28 INF [WebRTC] [session 0bd1d711] created by [::1]:53615
-2026/12/01 10:58:28 INF [WebRTC] [session 5c9ba156] created by [::1]:65427
-2026/12/01 10:58:28 INF [WebRTC] [session 0bd1d711] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/49247
-2026/12/01 10:58:28 INF [WebRTC] [session 0bd1d711] is reading from path 'cam1', 1 track (H264)
-2026/12/01 10:58:28 INF [WebRTC] [session 5c9ba156] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/49251
-2026/12/01 10:58:28 INF [WebRTC] [session 5c9ba156] is reading from path 'cam2', 1 track (H264)
-2026/12/01 11:12:48 INF [WebRTC] [session 0bd1d711] closed: peer connection closed
-2026/12/01 11:12:48 INF [WebRTC] [session 5c9ba156] closed: peer connection closed
-2026/12/01 11:12:48 INF [WebRTC] [session 1cc6782c] created by [::1]:58161
-2026/12/01 11:12:48 INF [WebRTC] [session 12d38888] created by [::1]:52707
-2026/12/01 11:12:48 INF [WebRTC] [session 1cc6782c] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/65229
-2026/12/01 11:12:48 INF [WebRTC] [session 1cc6782c] is reading from path 'cam1', 1 track (H264)
-2026/12/01 11:12:48 INF [WebRTC] [session 12d38888] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/65233
-2026/12/01 11:12:48 INF [WebRTC] [session 12d38888] is reading from path 'cam2', 1 track (H264)
-2026/12/01 11:35:33 INF [WebRTC] [session 1cc6782c] closed: peer connection closed
-2026/12/01 11:42:40 INF [RTSP] [conn 127.0.0.1:51681] closed: read tcp 127.0.0.1:8554->127.0.0.1:51681: i/o timeout
-2026/12/01 11:42:41 INF [RTSP] [conn 127.0.0.1:61301] closed: read tcp 127.0.0.1:8554->127.0.0.1:61301: i/o timeout
-2026/12/01 11:42:41 INF [RTSP] [session a217776a] destroyed: not in use
-2026/12/01 11:42:41 INF [RTSP] [session e3714ec6] destroyed: not in use
-2026/12/01 11:42:41 INF [WebRTC] [session 12d38888] closed: terminated
-2026/12/01 11:42:55 INF [RTSP] [conn 127.0.0.1:50342] opened
-2026/12/01 11:42:55 INF [RTSP] [session 21e6ea0d] created by 127.0.0.1:50342
-2026/12/01 11:42:55 INF [path cam2] stream is available and online, 1 track (H264)
-2026/12/01 11:42:55 INF [RTSP] [session 21e6ea0d] is publishing to path 'cam2'
-2026/12/01 11:42:55 INF [path cam2] RTP packets are too big (1460 > 1440), remuxing them into smaller ones
-2026/12/01 11:42:56 INF [RTSP] [conn 127.0.0.1:50346] opened
-2026/12/01 11:42:56 INF [RTSP] [session 2ebeb014] created by 127.0.0.1:50346
-2026/12/01 11:42:56 INF [path cam1] stream is available and online, 1 track (H264)
-2026/12/01 11:42:56 INF [RTSP] [session 2ebeb014] is publishing to path 'cam1'
-2026/12/01 11:42:56 INF [path cam1] RTP packets are too big (1460 > 1440), remuxing them into smaller ones
-2026/12/01 11:42:58 INF [WebRTC] [session bcbc4934] created by [::1]:52605
-2026/12/01 11:42:58 INF [WebRTC] [session 71f41034] created by [::1]:54228
-2026/12/01 11:42:58 INF [WebRTC] [session bcbc4934] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/60095
-2026/12/01 11:42:58 INF [WebRTC] [session bcbc4934] is reading from path 'cam1', 1 track (H264)
-2026/12/01 11:42:58 INF [WebRTC] [session 71f41034] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/60099
-2026/12/01 11:42:58 INF [WebRTC] [session 71f41034] is reading from path 'cam2', 1 track (H264)
-2026/12/01 11:51:51 INF reloading configuration (file changed)
-2026/12/01 11:57:25 INF [WebRTC] [session bcbc4934] closed: peer connection closed
-2026/12/01 11:57:25 INF [WebRTC] [session 71f41034] closed: peer connection closed
-2026/12/01 11:57:25 INF [WebRTC] [session a915da08] created by [::1]:56826
-2026/12/01 11:57:25 INF [WebRTC] [session ab21f92f] created by [::1]:57023
-2026/12/01 11:57:25 INF [WebRTC] [session a915da08] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/56628
-2026/12/01 11:57:25 INF [WebRTC] [session a915da08] is reading from path 'cam1', 1 track (H264)
-2026/12/01 11:57:25 INF [WebRTC] [session ab21f92f] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/56632
-2026/12/01 11:57:25 INF [WebRTC] [session ab21f92f] is reading from path 'cam2', 1 track (H264)
-2026/12/01 11:57:26 INF [WebRTC] [session a915da08] closed: peer connection closed
-2026/12/01 11:57:26 INF [WebRTC] [session ab21f92f] closed: peer connection closed
-2026/12/01 11:57:27 INF [WebRTC] [session a69784f2] created by [::1]:57023
-2026/12/01 11:57:27 INF [WebRTC] [session 5b26f39a] created by [::1]:56826
-2026/12/01 11:57:27 INF [WebRTC] [session 5b26f39a] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/63809
-2026/12/01 11:57:27 INF [WebRTC] [session 5b26f39a] is reading from path 'cam2', 1 track (H264)
-2026/12/01 11:57:27 INF [WebRTC] [session a69784f2] peer connection established, local candidate: host/udp/127.0.0.1/8189, remote candidate: prflx/udp/192.168.1.20/63805
-2026/12/01 11:57:27 INF [WebRTC] [session a69784f2] is reading from path 'cam1', 1 track (H264)
-2026/12/01 11:59:14 INF [WebRTC] [session fe08c2fe] created by [::1]:61645
-2026/12/01 11:59:14 INF [WebRTC] [session 5da11df6] created by [::1]:60042
-2026/12/01 11:59:14 INF [WebRTC] [session fe08c2fe] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/55404
-2026/12/01 11:59:14 INF [WebRTC] [session fe08c2fe] is reading from path 'cam1', 1 track (H264)
-2026/12/01 11:59:14 INF [WebRTC] [session 5da11df6] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/55408
-2026/12/01 11:59:14 INF [WebRTC] [session 5da11df6] is reading from path 'cam2', 1 track (H264)
+2026/12/03 17:04:35 INF MediaMTX v1.21.4, windows, amd64
+2026/12/03 17:04:35 INF configuration loaded from C:\Users\TTS\Desktop\New folder\cctv\mediamtx\mediamtx.yml
+2026/12/03 17:04:35 INF [RTSP] started with listeners on 127.0.0.1:8554 (TCP/RTSP)
+2026/12/03 17:04:35 INF [WebRTC] started with listeners on :8889 (TCP/HTTP), :8189 (UDP/ICE), :8189 (TCP/ICE)
+2026/12/03 17:04:35 INF [API] started with listener on 127.0.0.1:9997 (TCP/HTTP)
+2026/12/03 17:04:50 INF [RTSP] [conn 127.0.0.1:60819] opened
+2026/12/03 17:04:50 INF [RTSP] [session 14d8d25b] created by 127.0.0.1:60819
+2026/12/03 17:04:50 INF [path cam1] stream is available and online, 1 track (H264)
+2026/12/03 17:04:50 INF [RTSP] [session 14d8d25b] is publishing to path 'cam1'
+2026/12/03 17:04:50 INF [path cam1] RTP packets are too big (1460 > 1440), remuxing them into smaller ones
+2026/12/03 17:04:51 INF [RTSP] [conn 127.0.0.1:60820] opened
+2026/12/03 17:04:51 INF [RTSP] [session 7ed473c9] created by 127.0.0.1:60820
+2026/12/03 17:04:51 INF [path cam2] stream is available and online, 1 track (H264)
+2026/12/03 17:04:51 INF [RTSP] [session 7ed473c9] is publishing to path 'cam2'
+2026/12/03 17:04:51 INF [path cam2] RTP packets are too big (1460 > 1440), remuxing them into smaller ones
+2026/12/03 17:36:31 INF [WebRTC] [session a7951c13] created by [::1]:53282
+2026/12/03 17:36:31 INF [WebRTC] [session 35b8de56] created by [::1]:56229
+2026/12/03 17:36:31 INF [WebRTC] [session 35b8de56] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/63333
+2026/12/03 17:36:31 INF [WebRTC] [session 35b8de56] is reading from path 'cam2', 1 track (H264)
+2026/12/03 17:36:31 INF [WebRTC] [session a7951c13] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/63329
+2026/12/03 17:36:31 INF [WebRTC] [session a7951c13] is reading from path 'cam1', 1 track (H264)
+2026/12/03 17:41:37 INF reloading configuration (API request)
+2026/12/03 17:41:37 INF [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] started
+2026/12/03 17:41:37 INF [path t-0d165c99deb04cf581d3e8f66fd8228f] stream is available and online, 1 track (H264)
+2026/12/03 17:41:42 INF [WebRTC] [session 8413178c] created by 127.0.0.1:49222
+2026/12/03 17:41:42 INF [WebRTC] [session 1b793e7f] created by 127.0.0.1:49225
+2026/12/03 17:41:42 INF [WebRTC] [session 8413178c] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/63649
+2026/12/03 17:41:42 INF [WebRTC] [session 8413178c] is reading from path 'cam1', 1 track (H264)
+2026/12/03 17:41:42 INF [WebRTC] [session 1b793e7f] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/63653
+2026/12/03 17:41:42 INF [WebRTC] [session 1b793e7f] is reading from path 'cam2', 1 track (H264)
+2026/12/03 17:41:42 INF [WebRTC] [session e0c32822] created by 127.0.0.1:49225
+2026/12/03 17:41:42 INF [WebRTC] [session e0c32822] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/53725
+2026/12/03 17:41:42 INF [WebRTC] [session e0c32822] is reading from path 't-0d165c99deb04cf581d3e8f66fd8228f', 1 track (H264)
+2026/12/03 17:41:44 INF [RTSP] [conn 127.0.0.1:49285] opened
+2026/12/03 17:41:44 INF [RTSP] [session f38404e8] created by 127.0.0.1:49285
+2026/12/03 17:41:45 INF [RTSP] [session f38404e8] is reading from path 't-0d165c99deb04cf581d3e8f66fd8228f', with TCP, 1 track (H264)
+2026/12/03 17:41:48 INF [WebRTC] [session 8413178c] closed: peer connection closed
+2026/12/03 17:41:48 INF [WebRTC] [session 1b793e7f] closed: peer connection closed
+2026/12/03 17:41:48 INF [WebRTC] [session e0c32822] closed: peer connection closed
+2026/12/03 17:41:48 INF [WebRTC] [session f55f90a6] created by 127.0.0.1:49225
+2026/12/03 17:41:48 INF [RTSP] [conn 127.0.0.1:49376] opened
+2026/12/03 17:41:48 INF [RTSP] [session dc1a0bc3] created by 127.0.0.1:49376
+2026/12/03 17:41:48 INF [RTSP] [session dc1a0bc3] is reading from path 't-0d165c99deb04cf581d3e8f66fd8228f', with TCP, 1 track (H264)
+2026/12/03 17:41:48 INF [RTSP] [session f38404e8] destroyed: torn down by 127.0.0.1:49285
+2026/12/03 17:41:48 INF [RTSP] [conn 127.0.0.1:49285] closed: read tcp 127.0.0.1:8554->127.0.0.1:49285: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/03 17:41:48 INF [WebRTC] [session f55f90a6] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/56569
+2026/12/03 17:41:48 INF [WebRTC] [session f55f90a6] is reading from path 't-0d165c99deb04cf581d3e8f66fd8228f', 1 track (H264)
+2026/12/03 17:41:50 INF [RTSP] [conn 127.0.0.1:57876] opened
+2026/12/03 17:41:50 INF [RTSP] [session 263b5a55] created by 127.0.0.1:57876
+2026/12/03 17:41:51 INF [RTSP] [session 263b5a55] is reading from path 't-0d165c99deb04cf581d3e8f66fd8228f', with TCP, 1 track (H264)
+2026/12/03 17:41:51 INF [RTSP] [session dc1a0bc3] destroyed: torn down by 127.0.0.1:49376
+2026/12/03 17:41:51 INF [RTSP] [conn 127.0.0.1:49376] closed: read tcp 127.0.0.1:8554->127.0.0.1:49376: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/03 17:42:11 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] EOF
+2026/12/03 17:42:11 INF [RTSP] [conn 127.0.0.1:57876] closed: terminated
+2026/12/03 17:42:11 INF [RTSP] [session 263b5a55] destroyed: terminated
+2026/12/03 17:42:11 INF [WebRTC] [session f55f90a6] closed: terminated
+2026/12/03 17:42:13 INF [RTSP] [conn 127.0.0.1:60244] opened
+2026/12/03 17:42:13 INF [RTSP] [conn 127.0.0.1:60244] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:13 INF [RTSP] [conn 127.0.0.1:60247] opened
+2026/12/03 17:42:13 INF [RTSP] [conn 127.0.0.1:60247] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:13 INF [RTSP] [conn 127.0.0.1:60248] opened
+2026/12/03 17:42:13 INF [RTSP] [conn 127.0.0.1:60248] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:13 INF [RTSP] [conn 127.0.0.1:60255] opened
+2026/12/03 17:42:13 INF [RTSP] [conn 127.0.0.1:60255] closed: invalid HTTP request
+2026/12/03 17:42:13 INF [RTSP] [conn 127.0.0.1:60256] opened
+2026/12/03 17:42:13 INF [RTSP] [conn 127.0.0.1:60256] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:13 INF [RTSP] [conn 127.0.0.1:60257] opened
+2026/12/03 17:42:13 INF [RTSP] [conn 127.0.0.1:60257] closed: invalid HTTP request
+2026/12/03 17:42:13 INF [RTSP] [conn 127.0.0.1:60258] opened
+2026/12/03 17:42:13 INF [RTSP] [conn 127.0.0.1:60258] closed: invalid HTTP request
+2026/12/03 17:42:15 INF [RTSP] [conn 127.0.0.1:60276] opened
+2026/12/03 17:42:15 INF [RTSP] [conn 127.0.0.1:60276] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:15 INF [RTSP] [conn 127.0.0.1:60278] opened
+2026/12/03 17:42:15 INF [RTSP] [conn 127.0.0.1:60278] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:15 INF [RTSP] [conn 127.0.0.1:60279] opened
+2026/12/03 17:42:15 INF [RTSP] [conn 127.0.0.1:60279] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:15 INF [RTSP] [conn 127.0.0.1:60280] opened
+2026/12/03 17:42:15 INF [RTSP] [conn 127.0.0.1:60280] closed: invalid HTTP request
+2026/12/03 17:42:15 INF [RTSP] [conn 127.0.0.1:60281] opened
+2026/12/03 17:42:15 INF [RTSP] [conn 127.0.0.1:60281] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:15 INF [RTSP] [conn 127.0.0.1:60282] opened
+2026/12/03 17:42:15 INF [RTSP] [conn 127.0.0.1:60282] closed: invalid HTTP request
+2026/12/03 17:42:15 INF [RTSP] [conn 127.0.0.1:60283] opened
+2026/12/03 17:42:15 INF [RTSP] [conn 127.0.0.1:60283] closed: invalid HTTP request
+2026/12/03 17:42:16 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] bad status code: 404 (Not Found)
+2026/12/03 17:42:17 INF [RTSP] [conn 127.0.0.1:60290] opened
+2026/12/03 17:42:17 INF [RTSP] [conn 127.0.0.1:60290] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:17 INF [RTSP] [conn 127.0.0.1:60291] opened
+2026/12/03 17:42:17 INF [RTSP] [conn 127.0.0.1:60291] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:17 INF [RTSP] [conn 127.0.0.1:60292] opened
+2026/12/03 17:42:17 INF [RTSP] [conn 127.0.0.1:60292] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:18 INF [RTSP] [conn 127.0.0.1:60293] opened
+2026/12/03 17:42:18 INF [RTSP] [conn 127.0.0.1:60293] closed: invalid HTTP request
+2026/12/03 17:42:18 INF [RTSP] [conn 127.0.0.1:60294] opened
+2026/12/03 17:42:18 INF [RTSP] [conn 127.0.0.1:60294] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:18 INF [RTSP] [conn 127.0.0.1:60295] opened
+2026/12/03 17:42:18 INF [RTSP] [conn 127.0.0.1:60295] closed: invalid HTTP request
+2026/12/03 17:42:18 INF [RTSP] [conn 127.0.0.1:60296] opened
+2026/12/03 17:42:18 INF [RTSP] [conn 127.0.0.1:60296] closed: invalid HTTP request
+2026/12/03 17:42:20 INF [RTSP] [conn 127.0.0.1:60309] opened
+2026/12/03 17:42:20 INF [RTSP] [conn 127.0.0.1:60309] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:20 INF [RTSP] [conn 127.0.0.1:60310] opened
+2026/12/03 17:42:20 INF [RTSP] [conn 127.0.0.1:60310] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:20 INF [RTSP] [conn 127.0.0.1:60311] opened
+2026/12/03 17:42:20 INF [RTSP] [conn 127.0.0.1:60311] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:20 INF [RTSP] [conn 127.0.0.1:60312] opened
+2026/12/03 17:42:20 INF [RTSP] [conn 127.0.0.1:60312] closed: invalid HTTP request
+2026/12/03 17:42:20 INF [RTSP] [conn 127.0.0.1:60313] opened
+2026/12/03 17:42:20 INF [RTSP] [conn 127.0.0.1:60313] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:20 INF [RTSP] [conn 127.0.0.1:60314] opened
+2026/12/03 17:42:20 INF [RTSP] [conn 127.0.0.1:60314] closed: invalid HTTP request
+2026/12/03 17:42:20 INF [RTSP] [conn 127.0.0.1:60315] opened
+2026/12/03 17:42:20 INF [RTSP] [conn 127.0.0.1:60315] closed: invalid HTTP request
+2026/12/03 17:42:21 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] bad status code: 404 (Not Found)
+2026/12/03 17:42:22 INF [RTSP] [conn 127.0.0.1:60324] opened
+2026/12/03 17:42:22 INF [RTSP] [conn 127.0.0.1:60324] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:22 INF [RTSP] [conn 127.0.0.1:60325] opened
+2026/12/03 17:42:22 INF [RTSP] [conn 127.0.0.1:60325] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:22 INF [RTSP] [conn 127.0.0.1:60326] opened
+2026/12/03 17:42:22 INF [RTSP] [conn 127.0.0.1:60326] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:22 INF [RTSP] [conn 127.0.0.1:60327] opened
+2026/12/03 17:42:22 INF [RTSP] [conn 127.0.0.1:60327] closed: invalid HTTP request
+2026/12/03 17:42:22 INF [RTSP] [conn 127.0.0.1:60328] opened
+2026/12/03 17:42:22 INF [RTSP] [conn 127.0.0.1:60328] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:22 INF [RTSP] [conn 127.0.0.1:60329] opened
+2026/12/03 17:42:22 INF [RTSP] [conn 127.0.0.1:60329] closed: invalid HTTP request
+2026/12/03 17:42:22 INF [RTSP] [conn 127.0.0.1:60330] opened
+2026/12/03 17:42:22 INF [RTSP] [conn 127.0.0.1:60330] closed: invalid HTTP request
+2026/12/03 17:42:24 INF [RTSP] [conn 127.0.0.1:60342] opened
+2026/12/03 17:42:24 INF [RTSP] [conn 127.0.0.1:60342] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:24 INF [RTSP] [conn 127.0.0.1:60347] opened
+2026/12/03 17:42:24 INF [RTSP] [conn 127.0.0.1:60347] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:24 INF [RTSP] [conn 127.0.0.1:60348] opened
+2026/12/03 17:42:24 INF [RTSP] [conn 127.0.0.1:60348] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:24 INF [RTSP] [conn 127.0.0.1:60349] opened
+2026/12/03 17:42:24 INF [RTSP] [conn 127.0.0.1:60349] closed: invalid HTTP request
+2026/12/03 17:42:24 INF [RTSP] [conn 127.0.0.1:60350] opened
+2026/12/03 17:42:24 INF [RTSP] [conn 127.0.0.1:60350] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:42:24 INF [RTSP] [conn 127.0.0.1:60351] opened
+2026/12/03 17:42:24 INF [RTSP] [conn 127.0.0.1:60351] closed: invalid HTTP request
+2026/12/03 17:42:24 INF [RTSP] [conn 127.0.0.1:60352] opened
+2026/12/03 17:42:24 INF [RTSP] [conn 127.0.0.1:60352] closed: invalid HTTP request
+2026/12/03 17:42:26 INF [path t-0d165c99deb04cf581d3e8f66fd8228f] stream is available and online, 1 track (H264)
+2026/12/03 17:42:26 INF [RTSP] [conn 127.0.0.1:60358] opened
+2026/12/03 17:42:26 INF [RTSP] [session 0acc83dc] created by 127.0.0.1:60358
+2026/12/03 17:42:26 INF [RTSP] [session 0acc83dc] is reading from path 't-0d165c99deb04cf581d3e8f66fd8228f', with TCP, 1 track (H264)
+2026/12/03 17:42:27 INF reloading configuration (API request)
+2026/12/03 17:42:29 INF [RTSP] [conn 127.0.0.1:60376] opened
+2026/12/03 17:42:29 INF [RTSP] [session a79a606e] created by 127.0.0.1:60376
+2026/12/03 17:42:29 INF [RTSP] [session 0acc83dc] destroyed: torn down by 127.0.0.1:60358
+2026/12/03 17:42:29 INF [RTSP] [conn 127.0.0.1:60358] closed: read tcp 127.0.0.1:8554->127.0.0.1:60358: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/03 17:42:29 INF [RTSP] [session a79a606e] is reading from path 't-0d165c99deb04cf581d3e8f66fd8228f', with TCP, 1 track (H264)
+2026/12/03 17:42:32 INF [WebRTC] [session 507b77a4] created by 127.0.0.1:60703
+2026/12/03 17:42:32 INF [WebRTC] [session 81bdd557] created by 127.0.0.1:60702
+2026/12/03 17:42:32 INF [WebRTC] [session 507b77a4] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/56364
+2026/12/03 17:42:32 INF [WebRTC] [session 507b77a4] is reading from path 'cam1', 1 track (H264)
+2026/12/03 17:42:32 INF [WebRTC] [session 81bdd557] peer connection established, local candidate: host/udp/127.0.0.1/8189, remote candidate: prflx/udp/192.168.1.20/56368
+2026/12/03 17:42:32 INF [WebRTC] [session 81bdd557] is reading from path 'cam2', 1 track (H264)
+2026/12/03 17:42:39 INF [WebRTC] [session 12215eb9] created by 127.0.0.1:60773
+2026/12/03 17:42:39 INF [WebRTC] [session bfd9d463] created by 127.0.0.1:60774
+2026/12/03 17:42:39 INF [WebRTC] [session 12215eb9] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/63893
+2026/12/03 17:42:39 INF [WebRTC] [session 12215eb9] is reading from path 'cam1', 1 track (H264)
+2026/12/03 17:42:39 INF [WebRTC] [session bfd9d463] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/63897
+2026/12/03 17:42:39 INF [WebRTC] [session bfd9d463] is reading from path 'cam2', 1 track (H264)
+2026/12/03 17:42:40 INF [WebRTC] [session 027d8252] created by 127.0.0.1:60814
+2026/12/03 17:42:40 INF [WebRTC] [session 0b54c664] created by 127.0.0.1:60813
+2026/12/03 17:42:40 INF [WebRTC] [session 027d8252] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/56530
+2026/12/03 17:42:40 INF [WebRTC] [session 027d8252] is reading from path 'cam1', 1 track (H264)
+2026/12/03 17:42:40 INF [WebRTC] [session 0b54c664] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/56534
+2026/12/03 17:42:40 INF [WebRTC] [session 0b54c664] is reading from path 'cam2', 1 track (H264)
+2026/12/03 17:42:41 INF [WebRTC] [session 14c8f4d5] created by 127.0.0.1:60858
+2026/12/03 17:42:41 INF [WebRTC] [session c4e7aa5d] created by 127.0.0.1:60857
+2026/12/03 17:42:41 INF [WebRTC] [session c4e7aa5d] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/64937
+2026/12/03 17:42:41 INF [WebRTC] [session c4e7aa5d] is reading from path 'cam2', 1 track (H264)
+2026/12/03 17:42:41 INF [WebRTC] [session 14c8f4d5] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/64933
+2026/12/03 17:42:41 INF [WebRTC] [session 14c8f4d5] is reading from path 'cam1', 1 track (H264)
+2026/12/03 17:42:42 INF [WebRTC] [session 40f201c5] created by 127.0.0.1:60883
+2026/12/03 17:42:42 INF [WebRTC] [session 510d07c7] created by 127.0.0.1:60882
+2026/12/03 17:42:42 INF [WebRTC] [session 510d07c7] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/62547
+2026/12/03 17:42:42 INF [WebRTC] [session 510d07c7] is reading from path 'cam2', 1 track (H264)
+2026/12/03 17:42:42 INF [WebRTC] [session 40f201c5] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/62543
+2026/12/03 17:42:42 INF [WebRTC] [session 40f201c5] is reading from path 'cam1', 1 track (H264)
+2026/12/03 17:42:43 INF [WebRTC] [session e20f0e4d] created by 127.0.0.1:60924
+2026/12/03 17:42:43 INF [WebRTC] [session 87f31e85] created by 127.0.0.1:60923
+2026/12/03 17:42:43 INF [WebRTC] [session e20f0e4d] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/52753
+2026/12/03 17:42:43 INF [WebRTC] [session e20f0e4d] is reading from path 'cam1', 1 track (H264)
+2026/12/03 17:42:43 INF [WebRTC] [session 87f31e85] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/52757
+2026/12/03 17:42:43 INF [WebRTC] [session 87f31e85] is reading from path 'cam2', 1 track (H264)
+2026/12/03 17:43:10 INF [WebRTC] [session 12215eb9] closed: peer connection closed
+2026/12/03 17:43:10 INF [WebRTC] [session bfd9d463] closed: peer connection closed
+2026/12/03 17:43:11 INF [WebRTC] [session 027d8252] closed: peer connection closed
+2026/12/03 17:43:11 INF [WebRTC] [session 0b54c664] closed: peer connection closed
+2026/12/03 17:43:11 INF [WebRTC] [session c4e7aa5d] closed: peer connection closed
+2026/12/03 17:43:11 INF [WebRTC] [session 14c8f4d5] closed: peer connection closed
+2026/12/03 17:43:12 INF [WebRTC] [session 510d07c7] closed: peer connection closed
+2026/12/03 17:43:12 INF [WebRTC] [session 40f201c5] closed: peer connection closed
+2026/12/03 17:43:13 INF [WebRTC] [session e20f0e4d] closed: peer connection closed
+2026/12/03 17:43:13 INF [WebRTC] [session 87f31e85] closed: peer connection closed
+2026/12/03 17:43:14 INF [WebRTC] [session 507b77a4] closed: peer connection closed
+2026/12/03 17:43:14 INF [WebRTC] [session 81bdd557] closed: peer connection closed
+2026/12/03 17:45:15 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] read tcp 192.168.1.20:60355->192.168.1.20:8654: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/03 17:45:15 INF [RTSP] [conn 127.0.0.1:60376] closed: terminated
+2026/12/03 17:45:15 INF [RTSP] [session a79a606e] destroyed: terminated
+2026/12/03 17:45:17 INF [RTSP] [conn 127.0.0.1:63573] opened
+2026/12/03 17:45:17 INF [RTSP] [conn 127.0.0.1:63573] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:17 INF [RTSP] [conn 127.0.0.1:63574] opened
+2026/12/03 17:45:17 INF [RTSP] [conn 127.0.0.1:63574] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:17 INF [RTSP] [conn 127.0.0.1:63575] opened
+2026/12/03 17:45:17 INF [RTSP] [conn 127.0.0.1:63575] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:17 INF [RTSP] [conn 127.0.0.1:63576] opened
+2026/12/03 17:45:17 INF [RTSP] [conn 127.0.0.1:63576] closed: invalid HTTP request
+2026/12/03 17:45:17 INF [RTSP] [conn 127.0.0.1:63577] opened
+2026/12/03 17:45:17 INF [RTSP] [conn 127.0.0.1:63577] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:17 INF [RTSP] [conn 127.0.0.1:63578] opened
+2026/12/03 17:45:17 INF [RTSP] [conn 127.0.0.1:63578] closed: invalid HTTP request
+2026/12/03 17:45:17 INF [RTSP] [conn 127.0.0.1:63579] opened
+2026/12/03 17:45:17 INF [RTSP] [conn 127.0.0.1:63579] closed: invalid HTTP request
+2026/12/03 17:45:19 INF [RTSP] [conn 127.0.0.1:63582] opened
+2026/12/03 17:45:19 INF [RTSP] [conn 127.0.0.1:63582] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:19 INF [RTSP] [conn 127.0.0.1:63583] opened
+2026/12/03 17:45:19 INF [RTSP] [conn 127.0.0.1:63583] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:19 INF [RTSP] [conn 127.0.0.1:63584] opened
+2026/12/03 17:45:19 INF [RTSP] [conn 127.0.0.1:63584] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:19 INF [RTSP] [conn 127.0.0.1:63585] opened
+2026/12/03 17:45:19 INF [RTSP] [conn 127.0.0.1:63585] closed: invalid HTTP request
+2026/12/03 17:45:19 INF [RTSP] [conn 127.0.0.1:63586] opened
+2026/12/03 17:45:19 INF [RTSP] [conn 127.0.0.1:63586] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:19 INF [RTSP] [conn 127.0.0.1:63587] opened
+2026/12/03 17:45:19 INF [RTSP] [conn 127.0.0.1:63587] closed: invalid HTTP request
+2026/12/03 17:45:19 INF [RTSP] [conn 127.0.0.1:63588] opened
+2026/12/03 17:45:19 INF [RTSP] [conn 127.0.0.1:63588] closed: invalid HTTP request
+2026/12/03 17:45:21 INF [RTSP] [conn 127.0.0.1:63591] opened
+2026/12/03 17:45:21 INF [RTSP] [conn 127.0.0.1:63591] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:21 INF [RTSP] [conn 127.0.0.1:63592] opened
+2026/12/03 17:45:21 INF [RTSP] [conn 127.0.0.1:63592] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:21 INF [RTSP] [conn 127.0.0.1:63593] opened
+2026/12/03 17:45:21 INF [RTSP] [conn 127.0.0.1:63593] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:21 INF [RTSP] [conn 127.0.0.1:63594] opened
+2026/12/03 17:45:21 INF [RTSP] [conn 127.0.0.1:63594] closed: invalid HTTP request
+2026/12/03 17:45:21 INF [RTSP] [conn 127.0.0.1:63595] opened
+2026/12/03 17:45:21 INF [RTSP] [conn 127.0.0.1:63595] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:21 INF [RTSP] [conn 127.0.0.1:63596] opened
+2026/12/03 17:45:21 INF [RTSP] [conn 127.0.0.1:63596] closed: invalid HTTP request
+2026/12/03 17:45:21 INF [RTSP] [conn 127.0.0.1:63597] opened
+2026/12/03 17:45:21 INF [RTSP] [conn 127.0.0.1:63597] closed: invalid HTTP request
+2026/12/03 17:45:22 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:45:23 INF [RTSP] [conn 127.0.0.1:63599] opened
+2026/12/03 17:45:23 INF [RTSP] [conn 127.0.0.1:63599] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:24 INF [RTSP] [conn 127.0.0.1:63600] opened
+2026/12/03 17:45:24 INF [RTSP] [conn 127.0.0.1:63600] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:24 INF [RTSP] [conn 127.0.0.1:63601] opened
+2026/12/03 17:45:24 INF [RTSP] [conn 127.0.0.1:63601] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:24 INF [RTSP] [conn 127.0.0.1:63602] opened
+2026/12/03 17:45:24 INF [RTSP] [conn 127.0.0.1:63602] closed: invalid HTTP request
+2026/12/03 17:45:24 INF [RTSP] [conn 127.0.0.1:63603] opened
+2026/12/03 17:45:24 INF [RTSP] [conn 127.0.0.1:63603] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:24 INF [RTSP] [conn 127.0.0.1:63604] opened
+2026/12/03 17:45:24 INF [RTSP] [conn 127.0.0.1:63604] closed: invalid HTTP request
+2026/12/03 17:45:24 INF [RTSP] [conn 127.0.0.1:63605] opened
+2026/12/03 17:45:24 INF [RTSP] [conn 127.0.0.1:63605] closed: invalid HTTP request
+2026/12/03 17:45:26 INF [RTSP] [conn 127.0.0.1:63607] opened
+2026/12/03 17:45:26 INF [RTSP] [conn 127.0.0.1:63607] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:26 INF [RTSP] [conn 127.0.0.1:63608] opened
+2026/12/03 17:45:26 INF [RTSP] [conn 127.0.0.1:63608] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:26 INF [RTSP] [conn 127.0.0.1:63609] opened
+2026/12/03 17:45:26 INF [RTSP] [conn 127.0.0.1:63609] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:26 INF [RTSP] [conn 127.0.0.1:63610] opened
+2026/12/03 17:45:26 INF [RTSP] [conn 127.0.0.1:63610] closed: invalid HTTP request
+2026/12/03 17:45:26 INF [RTSP] [conn 127.0.0.1:63611] opened
+2026/12/03 17:45:26 INF [RTSP] [conn 127.0.0.1:63611] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:26 INF [RTSP] [conn 127.0.0.1:63612] opened
+2026/12/03 17:45:26 INF [RTSP] [conn 127.0.0.1:63612] closed: invalid HTTP request
+2026/12/03 17:45:26 INF [RTSP] [conn 127.0.0.1:63613] opened
+2026/12/03 17:45:26 INF [RTSP] [conn 127.0.0.1:63613] closed: invalid HTTP request
+2026/12/03 17:45:28 INF [RTSP] [conn 127.0.0.1:63615] opened
+2026/12/03 17:45:28 INF [RTSP] [conn 127.0.0.1:63615] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:28 INF [RTSP] [conn 127.0.0.1:63616] opened
+2026/12/03 17:45:28 INF [RTSP] [conn 127.0.0.1:63616] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:28 INF [RTSP] [conn 127.0.0.1:63617] opened
+2026/12/03 17:45:28 INF [RTSP] [conn 127.0.0.1:63617] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:28 INF [RTSP] [conn 127.0.0.1:63618] opened
+2026/12/03 17:45:28 INF [RTSP] [conn 127.0.0.1:63618] closed: invalid HTTP request
+2026/12/03 17:45:28 INF [RTSP] [conn 127.0.0.1:63619] opened
+2026/12/03 17:45:28 INF [RTSP] [conn 127.0.0.1:63619] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:28 INF [RTSP] [conn 127.0.0.1:63620] opened
+2026/12/03 17:45:28 INF [RTSP] [conn 127.0.0.1:63620] closed: invalid HTTP request
+2026/12/03 17:45:28 INF [RTSP] [conn 127.0.0.1:63621] opened
+2026/12/03 17:45:28 INF [RTSP] [conn 127.0.0.1:63621] closed: invalid HTTP request
+2026/12/03 17:45:29 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:45:30 INF [RTSP] [conn 127.0.0.1:63622] opened
+2026/12/03 17:45:30 INF [RTSP] [conn 127.0.0.1:63622] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:30 INF [RTSP] [conn 127.0.0.1:63623] opened
+2026/12/03 17:45:30 INF [RTSP] [conn 127.0.0.1:63623] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:30 INF [RTSP] [conn 127.0.0.1:63624] opened
+2026/12/03 17:45:30 INF [RTSP] [conn 127.0.0.1:63624] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:30 INF [RTSP] [conn 127.0.0.1:63625] opened
+2026/12/03 17:45:30 INF [RTSP] [conn 127.0.0.1:63625] closed: invalid HTTP request
+2026/12/03 17:45:30 INF [RTSP] [conn 127.0.0.1:63626] opened
+2026/12/03 17:45:30 INF [RTSP] [conn 127.0.0.1:63626] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:30 INF [RTSP] [conn 127.0.0.1:63627] opened
+2026/12/03 17:45:30 INF [RTSP] [conn 127.0.0.1:63627] closed: invalid HTTP request
+2026/12/03 17:45:30 INF [RTSP] [conn 127.0.0.1:63628] opened
+2026/12/03 17:45:30 INF [RTSP] [conn 127.0.0.1:63628] closed: invalid HTTP request
+2026/12/03 17:45:32 INF [RTSP] [conn 127.0.0.1:63629] opened
+2026/12/03 17:45:32 INF [RTSP] [conn 127.0.0.1:63629] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:32 INF [RTSP] [conn 127.0.0.1:63630] opened
+2026/12/03 17:45:32 INF [RTSP] [conn 127.0.0.1:63630] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:32 INF [RTSP] [conn 127.0.0.1:63631] opened
+2026/12/03 17:45:32 INF [RTSP] [conn 127.0.0.1:63631] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:32 INF [RTSP] [conn 127.0.0.1:63632] opened
+2026/12/03 17:45:32 INF [RTSP] [conn 127.0.0.1:63632] closed: invalid HTTP request
+2026/12/03 17:45:32 INF [RTSP] [conn 127.0.0.1:63633] opened
+2026/12/03 17:45:32 INF [RTSP] [conn 127.0.0.1:63633] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:32 INF [RTSP] [conn 127.0.0.1:63634] opened
+2026/12/03 17:45:32 INF [RTSP] [conn 127.0.0.1:63634] closed: invalid HTTP request
+2026/12/03 17:45:32 INF [RTSP] [conn 127.0.0.1:63635] opened
+2026/12/03 17:45:32 INF [RTSP] [conn 127.0.0.1:63635] closed: invalid HTTP request
+2026/12/03 17:45:34 INF [RTSP] [conn 127.0.0.1:63637] opened
+2026/12/03 17:45:34 INF [RTSP] [conn 127.0.0.1:63637] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:35 INF [RTSP] [conn 127.0.0.1:63638] opened
+2026/12/03 17:45:35 INF [RTSP] [conn 127.0.0.1:63638] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:35 INF [RTSP] [conn 127.0.0.1:63639] opened
+2026/12/03 17:45:35 INF [RTSP] [conn 127.0.0.1:63639] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:35 INF [RTSP] [conn 127.0.0.1:63640] opened
+2026/12/03 17:45:35 INF [RTSP] [conn 127.0.0.1:63640] closed: invalid HTTP request
+2026/12/03 17:45:35 INF [RTSP] [conn 127.0.0.1:63641] opened
+2026/12/03 17:45:35 INF [RTSP] [conn 127.0.0.1:63641] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:35 INF [RTSP] [conn 127.0.0.1:63642] opened
+2026/12/03 17:45:35 INF [RTSP] [conn 127.0.0.1:63642] closed: invalid HTTP request
+2026/12/03 17:45:35 INF [RTSP] [conn 127.0.0.1:63643] opened
+2026/12/03 17:45:35 INF [RTSP] [conn 127.0.0.1:63643] closed: invalid HTTP request
+2026/12/03 17:45:36 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:45:37 INF [RTSP] [conn 127.0.0.1:63646] opened
+2026/12/03 17:45:37 INF [RTSP] [conn 127.0.0.1:63646] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:37 INF [RTSP] [conn 127.0.0.1:63647] opened
+2026/12/03 17:45:37 INF [RTSP] [conn 127.0.0.1:63647] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:37 INF [RTSP] [conn 127.0.0.1:63648] opened
+2026/12/03 17:45:37 INF [RTSP] [conn 127.0.0.1:63648] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:37 INF [RTSP] [conn 127.0.0.1:63649] opened
+2026/12/03 17:45:37 INF [RTSP] [conn 127.0.0.1:63649] closed: invalid HTTP request
+2026/12/03 17:45:37 INF [RTSP] [conn 127.0.0.1:63650] opened
+2026/12/03 17:45:37 INF [RTSP] [conn 127.0.0.1:63650] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:37 INF [RTSP] [conn 127.0.0.1:63651] opened
+2026/12/03 17:45:37 INF [RTSP] [conn 127.0.0.1:63651] closed: invalid HTTP request
+2026/12/03 17:45:37 INF [RTSP] [conn 127.0.0.1:63652] opened
+2026/12/03 17:45:37 INF [RTSP] [conn 127.0.0.1:63652] closed: invalid HTTP request
+2026/12/03 17:45:39 INF [RTSP] [conn 127.0.0.1:63655] opened
+2026/12/03 17:45:39 INF [RTSP] [conn 127.0.0.1:63655] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:39 INF [RTSP] [conn 127.0.0.1:63656] opened
+2026/12/03 17:45:39 INF [RTSP] [conn 127.0.0.1:63656] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:39 INF [RTSP] [conn 127.0.0.1:63657] opened
+2026/12/03 17:45:39 INF [RTSP] [conn 127.0.0.1:63657] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:39 INF [RTSP] [conn 127.0.0.1:63658] opened
+2026/12/03 17:45:39 INF [RTSP] [conn 127.0.0.1:63658] closed: invalid HTTP request
+2026/12/03 17:45:39 INF [RTSP] [conn 127.0.0.1:63659] opened
+2026/12/03 17:45:39 INF [RTSP] [conn 127.0.0.1:63659] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:39 INF [RTSP] [conn 127.0.0.1:63660] opened
+2026/12/03 17:45:39 INF [RTSP] [conn 127.0.0.1:63660] closed: invalid HTTP request
+2026/12/03 17:45:39 INF [RTSP] [conn 127.0.0.1:63661] opened
+2026/12/03 17:45:39 INF [RTSP] [conn 127.0.0.1:63661] closed: invalid HTTP request
+2026/12/03 17:45:41 INF [RTSP] [conn 127.0.0.1:63663] opened
+2026/12/03 17:45:41 INF [RTSP] [conn 127.0.0.1:63663] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:41 INF [RTSP] [conn 127.0.0.1:63664] opened
+2026/12/03 17:45:41 INF [RTSP] [conn 127.0.0.1:63664] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:41 INF [RTSP] [conn 127.0.0.1:63665] opened
+2026/12/03 17:45:41 INF [RTSP] [conn 127.0.0.1:63665] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:41 INF [RTSP] [conn 127.0.0.1:63666] opened
+2026/12/03 17:45:41 INF [RTSP] [conn 127.0.0.1:63666] closed: invalid HTTP request
+2026/12/03 17:45:41 INF [RTSP] [conn 127.0.0.1:63667] opened
+2026/12/03 17:45:41 INF [RTSP] [conn 127.0.0.1:63667] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:41 INF [RTSP] [conn 127.0.0.1:63668] opened
+2026/12/03 17:45:41 INF [RTSP] [conn 127.0.0.1:63668] closed: invalid HTTP request
+2026/12/03 17:45:41 INF [RTSP] [conn 127.0.0.1:63669] opened
+2026/12/03 17:45:41 INF [RTSP] [conn 127.0.0.1:63669] closed: invalid HTTP request
+2026/12/03 17:45:43 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:45:43 INF [RTSP] [conn 127.0.0.1:55035] opened
+2026/12/03 17:45:43 INF [RTSP] [conn 127.0.0.1:55035] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:43 INF [RTSP] [conn 127.0.0.1:55036] opened
+2026/12/03 17:45:43 INF [RTSP] [conn 127.0.0.1:55036] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:43 INF [RTSP] [conn 127.0.0.1:55037] opened
+2026/12/03 17:45:43 INF [RTSP] [conn 127.0.0.1:55037] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:43 INF [RTSP] [conn 127.0.0.1:55038] opened
+2026/12/03 17:45:43 INF [RTSP] [conn 127.0.0.1:55038] closed: invalid HTTP request
+2026/12/03 17:45:43 INF [RTSP] [conn 127.0.0.1:55039] opened
+2026/12/03 17:45:43 INF [RTSP] [conn 127.0.0.1:55039] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:43 INF [RTSP] [conn 127.0.0.1:55040] opened
+2026/12/03 17:45:43 INF [RTSP] [conn 127.0.0.1:55040] closed: invalid HTTP request
+2026/12/03 17:45:43 INF [RTSP] [conn 127.0.0.1:55041] opened
+2026/12/03 17:45:43 INF [RTSP] [conn 127.0.0.1:55041] closed: invalid HTTP request
+2026/12/03 17:45:45 INF [RTSP] [conn 127.0.0.1:55044] opened
+2026/12/03 17:45:45 INF [RTSP] [conn 127.0.0.1:55044] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:46 INF [RTSP] [conn 127.0.0.1:55045] opened
+2026/12/03 17:45:46 INF [RTSP] [conn 127.0.0.1:55045] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:46 INF [RTSP] [conn 127.0.0.1:55046] opened
+2026/12/03 17:45:46 INF [RTSP] [conn 127.0.0.1:55046] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:46 INF [RTSP] [conn 127.0.0.1:55047] opened
+2026/12/03 17:45:46 INF [RTSP] [conn 127.0.0.1:55047] closed: invalid HTTP request
+2026/12/03 17:45:46 INF [RTSP] [conn 127.0.0.1:55048] opened
+2026/12/03 17:45:46 INF [RTSP] [conn 127.0.0.1:55048] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:46 INF [RTSP] [conn 127.0.0.1:55049] opened
+2026/12/03 17:45:46 INF [RTSP] [conn 127.0.0.1:55049] closed: invalid HTTP request
+2026/12/03 17:45:46 INF [RTSP] [conn 127.0.0.1:55050] opened
+2026/12/03 17:45:46 INF [RTSP] [conn 127.0.0.1:55050] closed: invalid HTTP request
+2026/12/03 17:45:48 INF [RTSP] [conn 127.0.0.1:55051] opened
+2026/12/03 17:45:48 INF [RTSP] [conn 127.0.0.1:55051] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:48 INF [RTSP] [conn 127.0.0.1:55052] opened
+2026/12/03 17:45:48 INF [RTSP] [conn 127.0.0.1:55052] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:48 INF [RTSP] [conn 127.0.0.1:55053] opened
+2026/12/03 17:45:48 INF [RTSP] [conn 127.0.0.1:55053] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:48 INF [RTSP] [conn 127.0.0.1:55054] opened
+2026/12/03 17:45:48 INF [RTSP] [conn 127.0.0.1:55054] closed: invalid HTTP request
+2026/12/03 17:45:48 INF [RTSP] [conn 127.0.0.1:55055] opened
+2026/12/03 17:45:48 INF [RTSP] [conn 127.0.0.1:55055] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:48 INF [RTSP] [conn 127.0.0.1:55056] opened
+2026/12/03 17:45:48 INF [RTSP] [conn 127.0.0.1:55056] closed: invalid HTTP request
+2026/12/03 17:45:48 INF [RTSP] [conn 127.0.0.1:55057] opened
+2026/12/03 17:45:48 INF [RTSP] [conn 127.0.0.1:55057] closed: invalid HTTP request
+2026/12/03 17:45:50 INF [RTSP] [conn 127.0.0.1:55060] opened
+2026/12/03 17:45:50 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:45:50 INF [RTSP] [conn 127.0.0.1:55060] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:50 INF [RTSP] [conn 127.0.0.1:55061] opened
+2026/12/03 17:45:50 INF [RTSP] [conn 127.0.0.1:55061] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:50 INF [RTSP] [conn 127.0.0.1:55062] opened
+2026/12/03 17:45:50 INF [RTSP] [conn 127.0.0.1:55062] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:50 INF [RTSP] [conn 127.0.0.1:55063] opened
+2026/12/03 17:45:50 INF [RTSP] [conn 127.0.0.1:55063] closed: invalid HTTP request
+2026/12/03 17:45:50 INF [RTSP] [conn 127.0.0.1:55064] opened
+2026/12/03 17:45:50 INF [RTSP] [conn 127.0.0.1:55064] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:50 INF [RTSP] [conn 127.0.0.1:55065] opened
+2026/12/03 17:45:50 INF [RTSP] [conn 127.0.0.1:55065] closed: invalid HTTP request
+2026/12/03 17:45:50 INF [RTSP] [conn 127.0.0.1:55066] opened
+2026/12/03 17:45:50 INF [RTSP] [conn 127.0.0.1:55066] closed: invalid HTTP request
+2026/12/03 17:45:52 INF [RTSP] [conn 127.0.0.1:55069] opened
+2026/12/03 17:45:52 INF [RTSP] [conn 127.0.0.1:55069] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:52 INF [RTSP] [conn 127.0.0.1:55070] opened
+2026/12/03 17:45:52 INF [RTSP] [conn 127.0.0.1:55070] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:52 INF [RTSP] [conn 127.0.0.1:55071] opened
+2026/12/03 17:45:52 INF [RTSP] [conn 127.0.0.1:55071] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:52 INF [RTSP] [conn 127.0.0.1:55072] opened
+2026/12/03 17:45:52 INF [RTSP] [conn 127.0.0.1:55072] closed: invalid HTTP request
+2026/12/03 17:45:52 INF [RTSP] [conn 127.0.0.1:55073] opened
+2026/12/03 17:45:52 INF [RTSP] [conn 127.0.0.1:55073] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:52 INF [RTSP] [conn 127.0.0.1:55074] opened
+2026/12/03 17:45:52 INF [RTSP] [conn 127.0.0.1:55074] closed: invalid HTTP request
+2026/12/03 17:45:52 INF [RTSP] [conn 127.0.0.1:55075] opened
+2026/12/03 17:45:52 INF [RTSP] [conn 127.0.0.1:55075] closed: invalid HTTP request
+2026/12/03 17:45:54 INF [RTSP] [conn 127.0.0.1:55079] opened
+2026/12/03 17:45:54 INF [RTSP] [conn 127.0.0.1:55079] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:54 INF [RTSP] [conn 127.0.0.1:55080] opened
+2026/12/03 17:45:54 INF [RTSP] [conn 127.0.0.1:55080] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:54 INF [RTSP] [conn 127.0.0.1:55081] opened
+2026/12/03 17:45:54 INF [RTSP] [conn 127.0.0.1:55081] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:54 INF [RTSP] [conn 127.0.0.1:55082] opened
+2026/12/03 17:45:54 INF [RTSP] [conn 127.0.0.1:55082] closed: invalid HTTP request
+2026/12/03 17:45:54 INF [RTSP] [conn 127.0.0.1:55083] opened
+2026/12/03 17:45:54 INF [RTSP] [conn 127.0.0.1:55083] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:54 INF [RTSP] [conn 127.0.0.1:55084] opened
+2026/12/03 17:45:54 INF [RTSP] [conn 127.0.0.1:55084] closed: invalid HTTP request
+2026/12/03 17:45:54 INF [RTSP] [conn 127.0.0.1:55085] opened
+2026/12/03 17:45:54 INF [RTSP] [conn 127.0.0.1:55085] closed: invalid HTTP request
+2026/12/03 17:45:56 INF [RTSP] [conn 127.0.0.1:55089] opened
+2026/12/03 17:45:57 INF [RTSP] [conn 127.0.0.1:55089] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:57 INF [RTSP] [conn 127.0.0.1:55090] opened
+2026/12/03 17:45:57 INF [RTSP] [conn 127.0.0.1:55090] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:57 INF [RTSP] [conn 127.0.0.1:55091] opened
+2026/12/03 17:45:57 INF [RTSP] [conn 127.0.0.1:55091] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:57 INF [RTSP] [conn 127.0.0.1:55092] opened
+2026/12/03 17:45:57 INF [RTSP] [conn 127.0.0.1:55092] closed: invalid HTTP request
+2026/12/03 17:45:57 INF [RTSP] [conn 127.0.0.1:55093] opened
+2026/12/03 17:45:57 INF [RTSP] [conn 127.0.0.1:55093] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:57 INF [RTSP] [conn 127.0.0.1:55094] opened
+2026/12/03 17:45:57 INF [RTSP] [conn 127.0.0.1:55094] closed: invalid HTTP request
+2026/12/03 17:45:57 INF [RTSP] [conn 127.0.0.1:55095] opened
+2026/12/03 17:45:57 INF [RTSP] [conn 127.0.0.1:55095] closed: invalid HTTP request
+2026/12/03 17:45:57 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:45:59 INF [RTSP] [conn 127.0.0.1:55097] opened
+2026/12/03 17:45:59 INF [RTSP] [conn 127.0.0.1:55097] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:59 INF [RTSP] [conn 127.0.0.1:55098] opened
+2026/12/03 17:45:59 INF [RTSP] [conn 127.0.0.1:55098] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:59 INF [RTSP] [conn 127.0.0.1:55099] opened
+2026/12/03 17:45:59 INF [RTSP] [conn 127.0.0.1:55099] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:59 INF [RTSP] [conn 127.0.0.1:55100] opened
+2026/12/03 17:45:59 INF [RTSP] [conn 127.0.0.1:55100] closed: invalid HTTP request
+2026/12/03 17:45:59 INF [RTSP] [conn 127.0.0.1:55101] opened
+2026/12/03 17:45:59 INF [RTSP] [conn 127.0.0.1:55101] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:45:59 INF [RTSP] [conn 127.0.0.1:55102] opened
+2026/12/03 17:45:59 INF [RTSP] [conn 127.0.0.1:55102] closed: invalid HTTP request
+2026/12/03 17:45:59 INF [RTSP] [conn 127.0.0.1:55103] opened
+2026/12/03 17:45:59 INF [RTSP] [conn 127.0.0.1:55103] closed: invalid HTTP request
+2026/12/03 17:46:01 INF [RTSP] [conn 127.0.0.1:55104] opened
+2026/12/03 17:46:01 INF [RTSP] [conn 127.0.0.1:55104] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:01 INF [RTSP] [conn 127.0.0.1:55105] opened
+2026/12/03 17:46:01 INF [RTSP] [conn 127.0.0.1:55105] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:01 INF [RTSP] [conn 127.0.0.1:55106] opened
+2026/12/03 17:46:01 INF [RTSP] [conn 127.0.0.1:55106] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:01 INF [RTSP] [conn 127.0.0.1:55107] opened
+2026/12/03 17:46:01 INF [RTSP] [conn 127.0.0.1:55107] closed: invalid HTTP request
+2026/12/03 17:46:01 INF [RTSP] [conn 127.0.0.1:55108] opened
+2026/12/03 17:46:01 INF [RTSP] [conn 127.0.0.1:55108] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:01 INF [RTSP] [conn 127.0.0.1:55109] opened
+2026/12/03 17:46:01 INF [RTSP] [conn 127.0.0.1:55109] closed: invalid HTTP request
+2026/12/03 17:46:01 INF [RTSP] [conn 127.0.0.1:55110] opened
+2026/12/03 17:46:01 INF [RTSP] [conn 127.0.0.1:55110] closed: invalid HTTP request
+2026/12/03 17:46:03 INF [RTSP] [conn 127.0.0.1:55113] opened
+2026/12/03 17:46:03 INF [RTSP] [conn 127.0.0.1:55113] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:03 INF [RTSP] [conn 127.0.0.1:55114] opened
+2026/12/03 17:46:03 INF [RTSP] [conn 127.0.0.1:55114] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:03 INF [RTSP] [conn 127.0.0.1:55115] opened
+2026/12/03 17:46:03 INF [RTSP] [conn 127.0.0.1:55115] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:03 INF [RTSP] [conn 127.0.0.1:55116] opened
+2026/12/03 17:46:03 INF [RTSP] [conn 127.0.0.1:55116] closed: invalid HTTP request
+2026/12/03 17:46:03 INF [RTSP] [conn 127.0.0.1:55117] opened
+2026/12/03 17:46:03 INF [RTSP] [conn 127.0.0.1:55117] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:03 INF [RTSP] [conn 127.0.0.1:55118] opened
+2026/12/03 17:46:03 INF [RTSP] [conn 127.0.0.1:55118] closed: invalid HTTP request
+2026/12/03 17:46:03 INF [RTSP] [conn 127.0.0.1:55119] opened
+2026/12/03 17:46:03 INF [RTSP] [conn 127.0.0.1:55119] closed: invalid HTTP request
+2026/12/03 17:46:04 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:46:05 INF [RTSP] [conn 127.0.0.1:55121] opened
+2026/12/03 17:46:05 INF [RTSP] [conn 127.0.0.1:55121] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:05 INF [RTSP] [conn 127.0.0.1:55122] opened
+2026/12/03 17:46:05 INF [RTSP] [conn 127.0.0.1:55122] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:05 INF [RTSP] [conn 127.0.0.1:55123] opened
+2026/12/03 17:46:05 INF [RTSP] [conn 127.0.0.1:55123] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:05 INF [RTSP] [conn 127.0.0.1:55124] opened
+2026/12/03 17:46:05 INF [RTSP] [conn 127.0.0.1:55124] closed: invalid HTTP request
+2026/12/03 17:46:05 INF [RTSP] [conn 127.0.0.1:55125] opened
+2026/12/03 17:46:05 INF [RTSP] [conn 127.0.0.1:55125] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:05 INF [RTSP] [conn 127.0.0.1:55126] opened
+2026/12/03 17:46:05 INF [RTSP] [conn 127.0.0.1:55126] closed: invalid HTTP request
+2026/12/03 17:46:05 INF [RTSP] [conn 127.0.0.1:55127] opened
+2026/12/03 17:46:05 INF [RTSP] [conn 127.0.0.1:55127] closed: invalid HTTP request
+2026/12/03 17:46:08 INF [RTSP] [conn 127.0.0.1:55128] opened
+2026/12/03 17:46:08 INF [RTSP] [conn 127.0.0.1:55128] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:08 INF [RTSP] [conn 127.0.0.1:55129] opened
+2026/12/03 17:46:08 INF [RTSP] [conn 127.0.0.1:55129] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:08 INF [RTSP] [conn 127.0.0.1:55130] opened
+2026/12/03 17:46:08 INF [RTSP] [conn 127.0.0.1:55130] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:08 INF [RTSP] [conn 127.0.0.1:55131] opened
+2026/12/03 17:46:08 INF [RTSP] [conn 127.0.0.1:55131] closed: invalid HTTP request
+2026/12/03 17:46:08 INF [RTSP] [conn 127.0.0.1:55132] opened
+2026/12/03 17:46:08 INF [RTSP] [conn 127.0.0.1:55132] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:08 INF [RTSP] [conn 127.0.0.1:55133] opened
+2026/12/03 17:46:08 INF [RTSP] [conn 127.0.0.1:55133] closed: invalid HTTP request
+2026/12/03 17:46:08 INF [RTSP] [conn 127.0.0.1:55134] opened
+2026/12/03 17:46:08 INF [RTSP] [conn 127.0.0.1:55134] closed: invalid HTTP request
+2026/12/03 17:46:10 INF [RTSP] [conn 127.0.0.1:55136] opened
+2026/12/03 17:46:10 INF [RTSP] [conn 127.0.0.1:55136] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:10 INF [RTSP] [conn 127.0.0.1:55137] opened
+2026/12/03 17:46:10 INF [RTSP] [conn 127.0.0.1:55137] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:10 INF [RTSP] [conn 127.0.0.1:55138] opened
+2026/12/03 17:46:10 INF [RTSP] [conn 127.0.0.1:55138] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:10 INF [RTSP] [conn 127.0.0.1:55139] opened
+2026/12/03 17:46:10 INF [RTSP] [conn 127.0.0.1:55139] closed: invalid HTTP request
+2026/12/03 17:46:10 INF [RTSP] [conn 127.0.0.1:55140] opened
+2026/12/03 17:46:10 INF [RTSP] [conn 127.0.0.1:55140] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:10 INF [RTSP] [conn 127.0.0.1:55141] opened
+2026/12/03 17:46:10 INF [RTSP] [conn 127.0.0.1:55141] closed: invalid HTTP request
+2026/12/03 17:46:10 INF [RTSP] [conn 127.0.0.1:55142] opened
+2026/12/03 17:46:10 INF [RTSP] [conn 127.0.0.1:55142] closed: invalid HTTP request
+2026/12/03 17:46:11 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:46:12 INF [RTSP] [conn 127.0.0.1:55143] opened
+2026/12/03 17:46:12 INF [RTSP] [conn 127.0.0.1:55143] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:12 INF [RTSP] [conn 127.0.0.1:55144] opened
+2026/12/03 17:46:12 INF [RTSP] [conn 127.0.0.1:55144] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:12 INF [RTSP] [conn 127.0.0.1:55145] opened
+2026/12/03 17:46:12 INF [RTSP] [conn 127.0.0.1:55145] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:12 INF [RTSP] [conn 127.0.0.1:55146] opened
+2026/12/03 17:46:12 INF [RTSP] [conn 127.0.0.1:55146] closed: invalid HTTP request
+2026/12/03 17:46:12 INF [RTSP] [conn 127.0.0.1:55147] opened
+2026/12/03 17:46:12 INF [RTSP] [conn 127.0.0.1:55147] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:12 INF [RTSP] [conn 127.0.0.1:55148] opened
+2026/12/03 17:46:12 INF [RTSP] [conn 127.0.0.1:55148] closed: invalid HTTP request
+2026/12/03 17:46:12 INF [RTSP] [conn 127.0.0.1:55149] opened
+2026/12/03 17:46:12 INF [RTSP] [conn 127.0.0.1:55149] closed: invalid HTTP request
+2026/12/03 17:46:14 INF [RTSP] [conn 127.0.0.1:55153] opened
+2026/12/03 17:46:14 INF [RTSP] [conn 127.0.0.1:55153] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:14 INF [RTSP] [conn 127.0.0.1:55154] opened
+2026/12/03 17:46:14 INF [RTSP] [conn 127.0.0.1:55154] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:14 INF [RTSP] [conn 127.0.0.1:55155] opened
+2026/12/03 17:46:14 INF [RTSP] [conn 127.0.0.1:55155] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:14 INF [RTSP] [conn 127.0.0.1:55156] opened
+2026/12/03 17:46:14 INF [RTSP] [conn 127.0.0.1:55156] closed: invalid HTTP request
+2026/12/03 17:46:14 INF [RTSP] [conn 127.0.0.1:55157] opened
+2026/12/03 17:46:14 INF [RTSP] [conn 127.0.0.1:55157] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:14 INF [RTSP] [conn 127.0.0.1:55158] opened
+2026/12/03 17:46:14 INF [RTSP] [conn 127.0.0.1:55158] closed: invalid HTTP request
+2026/12/03 17:46:14 INF [RTSP] [conn 127.0.0.1:55159] opened
+2026/12/03 17:46:14 INF [RTSP] [conn 127.0.0.1:55159] closed: invalid HTTP request
+2026/12/03 17:46:16 INF [RTSP] [conn 127.0.0.1:55161] opened
+2026/12/03 17:46:16 INF [RTSP] [conn 127.0.0.1:55161] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:17 INF [RTSP] [conn 127.0.0.1:55162] opened
+2026/12/03 17:46:17 INF [RTSP] [conn 127.0.0.1:55162] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:17 INF [RTSP] [conn 127.0.0.1:55163] opened
+2026/12/03 17:46:17 INF [RTSP] [conn 127.0.0.1:55163] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:17 INF [RTSP] [conn 127.0.0.1:55164] opened
+2026/12/03 17:46:17 INF [RTSP] [conn 127.0.0.1:55164] closed: invalid HTTP request
+2026/12/03 17:46:17 INF [RTSP] [conn 127.0.0.1:55166] opened
+2026/12/03 17:46:17 INF [RTSP] [conn 127.0.0.1:55166] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:17 INF [RTSP] [conn 127.0.0.1:55167] opened
+2026/12/03 17:46:17 INF [RTSP] [conn 127.0.0.1:55167] closed: invalid HTTP request
+2026/12/03 17:46:17 INF [RTSP] [conn 127.0.0.1:55168] opened
+2026/12/03 17:46:17 INF [RTSP] [conn 127.0.0.1:55168] closed: invalid HTTP request
+2026/12/03 17:46:18 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:46:19 INF [RTSP] [conn 127.0.0.1:55170] opened
+2026/12/03 17:46:19 INF [RTSP] [conn 127.0.0.1:55170] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:19 INF [RTSP] [conn 127.0.0.1:56126] opened
+2026/12/03 17:46:19 INF [RTSP] [conn 127.0.0.1:56126] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:19 INF [RTSP] [conn 127.0.0.1:56127] opened
+2026/12/03 17:46:19 INF [RTSP] [conn 127.0.0.1:56127] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:19 INF [RTSP] [conn 127.0.0.1:56128] opened
+2026/12/03 17:46:19 INF [RTSP] [conn 127.0.0.1:56128] closed: invalid HTTP request
+2026/12/03 17:46:19 INF [RTSP] [conn 127.0.0.1:56129] opened
+2026/12/03 17:46:19 INF [RTSP] [conn 127.0.0.1:56129] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:19 INF [RTSP] [conn 127.0.0.1:56130] opened
+2026/12/03 17:46:19 INF [RTSP] [conn 127.0.0.1:56130] closed: invalid HTTP request
+2026/12/03 17:46:19 INF [RTSP] [conn 127.0.0.1:56131] opened
+2026/12/03 17:46:19 INF [RTSP] [conn 127.0.0.1:56131] closed: invalid HTTP request
+2026/12/03 17:46:21 INF [RTSP] [conn 127.0.0.1:56133] opened
+2026/12/03 17:46:21 INF [RTSP] [conn 127.0.0.1:56133] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:21 INF [RTSP] [conn 127.0.0.1:56134] opened
+2026/12/03 17:46:21 INF [RTSP] [conn 127.0.0.1:56134] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:21 INF [RTSP] [conn 127.0.0.1:56135] opened
+2026/12/03 17:46:21 INF [RTSP] [conn 127.0.0.1:56135] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:21 INF [RTSP] [conn 127.0.0.1:56136] opened
+2026/12/03 17:46:21 INF [RTSP] [conn 127.0.0.1:56136] closed: invalid HTTP request
+2026/12/03 17:46:21 INF [RTSP] [conn 127.0.0.1:56137] opened
+2026/12/03 17:46:21 INF [RTSP] [conn 127.0.0.1:56137] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:21 INF [RTSP] [conn 127.0.0.1:56138] opened
+2026/12/03 17:46:21 INF [RTSP] [conn 127.0.0.1:56138] closed: invalid HTTP request
+2026/12/03 17:46:21 INF [RTSP] [conn 127.0.0.1:56139] opened
+2026/12/03 17:46:21 INF [RTSP] [conn 127.0.0.1:56139] closed: invalid HTTP request
+2026/12/03 17:46:23 INF [RTSP] [conn 127.0.0.1:64564] opened
+2026/12/03 17:46:23 INF [RTSP] [conn 127.0.0.1:64564] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:23 INF [RTSP] [conn 127.0.0.1:64565] opened
+2026/12/03 17:46:23 INF [RTSP] [conn 127.0.0.1:64565] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:23 INF [RTSP] [conn 127.0.0.1:64566] opened
+2026/12/03 17:46:23 INF [RTSP] [conn 127.0.0.1:64566] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:23 INF [RTSP] [conn 127.0.0.1:64567] opened
+2026/12/03 17:46:23 INF [RTSP] [conn 127.0.0.1:64567] closed: invalid HTTP request
+2026/12/03 17:46:23 INF [RTSP] [conn 127.0.0.1:64568] opened
+2026/12/03 17:46:23 INF [RTSP] [conn 127.0.0.1:64568] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:23 INF [RTSP] [conn 127.0.0.1:64569] opened
+2026/12/03 17:46:23 INF [RTSP] [conn 127.0.0.1:64569] closed: invalid HTTP request
+2026/12/03 17:46:23 INF [RTSP] [conn 127.0.0.1:64570] opened
+2026/12/03 17:46:23 INF [RTSP] [conn 127.0.0.1:64570] closed: invalid HTTP request
+2026/12/03 17:46:25 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:46:25 INF [RTSP] [conn 127.0.0.1:64571] opened
+2026/12/03 17:46:25 INF [RTSP] [conn 127.0.0.1:64571] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:25 INF [RTSP] [conn 127.0.0.1:64572] opened
+2026/12/03 17:46:25 INF [RTSP] [conn 127.0.0.1:64572] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:25 INF [RTSP] [conn 127.0.0.1:64573] opened
+2026/12/03 17:46:25 INF [RTSP] [conn 127.0.0.1:64573] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:25 INF [RTSP] [conn 127.0.0.1:64574] opened
+2026/12/03 17:46:25 INF [RTSP] [conn 127.0.0.1:64574] closed: invalid HTTP request
+2026/12/03 17:46:25 INF [RTSP] [conn 127.0.0.1:64575] opened
+2026/12/03 17:46:25 INF [RTSP] [conn 127.0.0.1:64575] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:26 INF [RTSP] [conn 127.0.0.1:64576] opened
+2026/12/03 17:46:26 INF [RTSP] [conn 127.0.0.1:64576] closed: invalid HTTP request
+2026/12/03 17:46:26 INF [RTSP] [conn 127.0.0.1:64577] opened
+2026/12/03 17:46:26 INF [RTSP] [conn 127.0.0.1:64577] closed: invalid HTTP request
+2026/12/03 17:46:28 INF [RTSP] [conn 127.0.0.1:64580] opened
+2026/12/03 17:46:28 INF [RTSP] [conn 127.0.0.1:64580] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:28 INF [RTSP] [conn 127.0.0.1:64581] opened
+2026/12/03 17:46:28 INF [RTSP] [conn 127.0.0.1:64581] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:28 INF [RTSP] [conn 127.0.0.1:64582] opened
+2026/12/03 17:46:28 INF [RTSP] [conn 127.0.0.1:64582] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:28 INF [RTSP] [conn 127.0.0.1:64583] opened
+2026/12/03 17:46:28 INF [RTSP] [conn 127.0.0.1:64583] closed: invalid HTTP request
+2026/12/03 17:46:28 INF [RTSP] [conn 127.0.0.1:64584] opened
+2026/12/03 17:46:28 INF [RTSP] [conn 127.0.0.1:64584] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:28 INF [RTSP] [conn 127.0.0.1:64585] opened
+2026/12/03 17:46:28 INF [RTSP] [conn 127.0.0.1:64585] closed: invalid HTTP request
+2026/12/03 17:46:28 INF [RTSP] [conn 127.0.0.1:64586] opened
+2026/12/03 17:46:28 INF [RTSP] [conn 127.0.0.1:64586] closed: invalid HTTP request
+2026/12/03 17:46:30 INF [RTSP] [conn 127.0.0.1:64588] opened
+2026/12/03 17:46:30 INF [RTSP] [conn 127.0.0.1:64588] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:30 INF [RTSP] [conn 127.0.0.1:64589] opened
+2026/12/03 17:46:30 INF [RTSP] [conn 127.0.0.1:64589] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:30 INF [RTSP] [conn 127.0.0.1:64590] opened
+2026/12/03 17:46:30 INF [RTSP] [conn 127.0.0.1:64590] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:30 INF [RTSP] [conn 127.0.0.1:64591] opened
+2026/12/03 17:46:30 INF [RTSP] [conn 127.0.0.1:64591] closed: invalid HTTP request
+2026/12/03 17:46:30 INF [RTSP] [conn 127.0.0.1:64592] opened
+2026/12/03 17:46:30 INF [RTSP] [conn 127.0.0.1:64592] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:30 INF [RTSP] [conn 127.0.0.1:64593] opened
+2026/12/03 17:46:30 INF [RTSP] [conn 127.0.0.1:64593] closed: invalid HTTP request
+2026/12/03 17:46:30 INF [RTSP] [conn 127.0.0.1:64594] opened
+2026/12/03 17:46:30 INF [RTSP] [conn 127.0.0.1:64594] closed: invalid HTTP request
+2026/12/03 17:46:32 INF [RTSP] [conn 127.0.0.1:64596] opened
+2026/12/03 17:46:32 INF [RTSP] [conn 127.0.0.1:64596] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:32 INF [RTSP] [conn 127.0.0.1:64597] opened
+2026/12/03 17:46:32 INF [RTSP] [conn 127.0.0.1:64597] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:32 INF [RTSP] [conn 127.0.0.1:64598] opened
+2026/12/03 17:46:32 INF [RTSP] [conn 127.0.0.1:64598] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:32 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:46:32 INF [RTSP] [conn 127.0.0.1:64599] opened
+2026/12/03 17:46:32 INF [RTSP] [conn 127.0.0.1:64599] closed: invalid HTTP request
+2026/12/03 17:46:32 INF [RTSP] [conn 127.0.0.1:64600] opened
+2026/12/03 17:46:32 INF [RTSP] [conn 127.0.0.1:64600] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:32 INF [RTSP] [conn 127.0.0.1:64601] opened
+2026/12/03 17:46:32 INF [RTSP] [conn 127.0.0.1:64601] closed: invalid HTTP request
+2026/12/03 17:46:32 INF [RTSP] [conn 127.0.0.1:64602] opened
+2026/12/03 17:46:32 INF [RTSP] [conn 127.0.0.1:64602] closed: invalid HTTP request
+2026/12/03 17:46:34 INF [RTSP] [conn 127.0.0.1:64604] opened
+2026/12/03 17:46:34 INF [RTSP] [conn 127.0.0.1:64604] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:34 INF [RTSP] [conn 127.0.0.1:64605] opened
+2026/12/03 17:46:34 INF [RTSP] [conn 127.0.0.1:64605] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:34 INF [RTSP] [conn 127.0.0.1:64606] opened
+2026/12/03 17:46:34 INF [RTSP] [conn 127.0.0.1:64606] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:34 INF [RTSP] [conn 127.0.0.1:64607] opened
+2026/12/03 17:46:34 INF [RTSP] [conn 127.0.0.1:64607] closed: invalid HTTP request
+2026/12/03 17:46:34 INF [RTSP] [conn 127.0.0.1:64608] opened
+2026/12/03 17:46:34 INF [RTSP] [conn 127.0.0.1:64608] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:34 INF [RTSP] [conn 127.0.0.1:64609] opened
+2026/12/03 17:46:34 INF [RTSP] [conn 127.0.0.1:64609] closed: invalid HTTP request
+2026/12/03 17:46:34 INF [RTSP] [conn 127.0.0.1:64610] opened
+2026/12/03 17:46:34 INF [RTSP] [conn 127.0.0.1:64610] closed: invalid HTTP request
+2026/12/03 17:46:36 INF [RTSP] [conn 127.0.0.1:64611] opened
+2026/12/03 17:46:36 INF [RTSP] [conn 127.0.0.1:64611] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:37 INF [RTSP] [conn 127.0.0.1:64612] opened
+2026/12/03 17:46:37 INF [RTSP] [conn 127.0.0.1:64612] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:37 INF [RTSP] [conn 127.0.0.1:64613] opened
+2026/12/03 17:46:37 INF [RTSP] [conn 127.0.0.1:64613] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:37 INF [RTSP] [conn 127.0.0.1:64614] opened
+2026/12/03 17:46:37 INF [RTSP] [conn 127.0.0.1:64614] closed: invalid HTTP request
+2026/12/03 17:46:37 INF [RTSP] [conn 127.0.0.1:64615] opened
+2026/12/03 17:46:37 INF [RTSP] [conn 127.0.0.1:64615] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:37 INF [RTSP] [conn 127.0.0.1:64616] opened
+2026/12/03 17:46:37 INF [RTSP] [conn 127.0.0.1:64616] closed: invalid HTTP request
+2026/12/03 17:46:37 INF [RTSP] [conn 127.0.0.1:64617] opened
+2026/12/03 17:46:37 INF [RTSP] [conn 127.0.0.1:64617] closed: invalid HTTP request
+2026/12/03 17:46:39 INF [RTSP] [conn 127.0.0.1:64622] opened
+2026/12/03 17:46:39 INF [RTSP] [conn 127.0.0.1:64622] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:39 INF [RTSP] [conn 127.0.0.1:64623] opened
+2026/12/03 17:46:39 INF [RTSP] [conn 127.0.0.1:64623] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:39 INF [RTSP] [conn 127.0.0.1:64624] opened
+2026/12/03 17:46:39 INF [RTSP] [conn 127.0.0.1:64624] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:39 INF [RTSP] [conn 127.0.0.1:64625] opened
+2026/12/03 17:46:39 INF [RTSP] [conn 127.0.0.1:64625] closed: invalid HTTP request
+2026/12/03 17:46:39 INF [RTSP] [conn 127.0.0.1:64626] opened
+2026/12/03 17:46:39 INF [RTSP] [conn 127.0.0.1:64626] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:39 INF [RTSP] [conn 127.0.0.1:64627] opened
+2026/12/03 17:46:39 INF [RTSP] [conn 127.0.0.1:64627] closed: invalid HTTP request
+2026/12/03 17:46:39 INF [RTSP] [conn 127.0.0.1:64628] opened
+2026/12/03 17:46:39 INF [RTSP] [conn 127.0.0.1:64628] closed: invalid HTTP request
+2026/12/03 17:46:39 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:46:41 INF [RTSP] [conn 127.0.0.1:64629] opened
+2026/12/03 17:46:41 INF [RTSP] [conn 127.0.0.1:64629] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:41 INF [RTSP] [conn 127.0.0.1:64630] opened
+2026/12/03 17:46:41 INF [RTSP] [conn 127.0.0.1:64630] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:41 INF [RTSP] [conn 127.0.0.1:64631] opened
+2026/12/03 17:46:41 INF [RTSP] [conn 127.0.0.1:64631] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:41 INF [RTSP] [conn 127.0.0.1:64632] opened
+2026/12/03 17:46:41 INF [RTSP] [conn 127.0.0.1:64632] closed: invalid HTTP request
+2026/12/03 17:46:41 INF [RTSP] [conn 127.0.0.1:64633] opened
+2026/12/03 17:46:41 INF [RTSP] [conn 127.0.0.1:64633] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:41 INF [RTSP] [conn 127.0.0.1:64634] opened
+2026/12/03 17:46:41 INF [RTSP] [conn 127.0.0.1:64634] closed: invalid HTTP request
+2026/12/03 17:46:41 INF [RTSP] [conn 127.0.0.1:64635] opened
+2026/12/03 17:46:41 INF [RTSP] [conn 127.0.0.1:64635] closed: invalid HTTP request
+2026/12/03 17:46:43 INF [RTSP] [conn 127.0.0.1:64636] opened
+2026/12/03 17:46:43 INF [RTSP] [conn 127.0.0.1:64636] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:43 INF [RTSP] [conn 127.0.0.1:64637] opened
+2026/12/03 17:46:43 INF [RTSP] [conn 127.0.0.1:64637] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:43 INF [RTSP] [conn 127.0.0.1:64638] opened
+2026/12/03 17:46:43 INF [RTSP] [conn 127.0.0.1:64638] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:43 INF [RTSP] [conn 127.0.0.1:64639] opened
+2026/12/03 17:46:43 INF [RTSP] [conn 127.0.0.1:64639] closed: invalid HTTP request
+2026/12/03 17:46:43 INF [RTSP] [conn 127.0.0.1:64640] opened
+2026/12/03 17:46:43 INF [RTSP] [conn 127.0.0.1:64640] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:43 INF [RTSP] [conn 127.0.0.1:64641] opened
+2026/12/03 17:46:43 INF [RTSP] [conn 127.0.0.1:64641] closed: invalid HTTP request
+2026/12/03 17:46:43 INF [RTSP] [conn 127.0.0.1:64642] opened
+2026/12/03 17:46:43 INF [RTSP] [conn 127.0.0.1:64642] closed: invalid HTTP request
+2026/12/03 17:46:45 INF [RTSP] [conn 127.0.0.1:64644] opened
+2026/12/03 17:46:45 INF [RTSP] [conn 127.0.0.1:64644] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:45 INF [RTSP] [conn 127.0.0.1:64645] opened
+2026/12/03 17:46:45 INF [RTSP] [conn 127.0.0.1:64645] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:45 INF [RTSP] [conn 127.0.0.1:64646] opened
+2026/12/03 17:46:45 INF [RTSP] [conn 127.0.0.1:64646] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:45 INF [RTSP] [conn 127.0.0.1:64647] opened
+2026/12/03 17:46:45 INF [RTSP] [conn 127.0.0.1:64647] closed: invalid HTTP request
+2026/12/03 17:46:45 INF [RTSP] [conn 127.0.0.1:64648] opened
+2026/12/03 17:46:45 INF [RTSP] [conn 127.0.0.1:64648] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:45 INF [RTSP] [conn 127.0.0.1:64649] opened
+2026/12/03 17:46:45 INF [RTSP] [conn 127.0.0.1:64649] closed: invalid HTTP request
+2026/12/03 17:46:45 INF [RTSP] [conn 127.0.0.1:64650] opened
+2026/12/03 17:46:45 INF [RTSP] [conn 127.0.0.1:64650] closed: invalid HTTP request
+2026/12/03 17:46:46 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:46:47 INF [RTSP] [conn 127.0.0.1:64651] opened
+2026/12/03 17:46:47 INF [RTSP] [conn 127.0.0.1:64651] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:48 INF [RTSP] [conn 127.0.0.1:64652] opened
+2026/12/03 17:46:48 INF [RTSP] [conn 127.0.0.1:64652] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:48 INF [RTSP] [conn 127.0.0.1:64653] opened
+2026/12/03 17:46:48 INF [RTSP] [conn 127.0.0.1:64653] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:48 INF [RTSP] [conn 127.0.0.1:64654] opened
+2026/12/03 17:46:48 INF [RTSP] [conn 127.0.0.1:64654] closed: invalid HTTP request
+2026/12/03 17:46:48 INF [RTSP] [conn 127.0.0.1:64655] opened
+2026/12/03 17:46:48 INF [RTSP] [conn 127.0.0.1:64655] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:48 INF [RTSP] [conn 127.0.0.1:64656] opened
+2026/12/03 17:46:48 INF [RTSP] [conn 127.0.0.1:64656] closed: invalid HTTP request
+2026/12/03 17:46:48 INF [RTSP] [conn 127.0.0.1:64657] opened
+2026/12/03 17:46:48 INF [RTSP] [conn 127.0.0.1:64657] closed: invalid HTTP request
+2026/12/03 17:46:50 INF [RTSP] [conn 127.0.0.1:64660] opened
+2026/12/03 17:46:50 INF [RTSP] [conn 127.0.0.1:64660] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:50 INF [RTSP] [conn 127.0.0.1:64661] opened
+2026/12/03 17:46:50 INF [RTSP] [conn 127.0.0.1:64661] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:50 INF [RTSP] [conn 127.0.0.1:64662] opened
+2026/12/03 17:46:50 INF [RTSP] [conn 127.0.0.1:64662] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:50 INF [RTSP] [conn 127.0.0.1:64663] opened
+2026/12/03 17:46:50 INF [RTSP] [conn 127.0.0.1:64663] closed: invalid HTTP request
+2026/12/03 17:46:50 INF [RTSP] [conn 127.0.0.1:64664] opened
+2026/12/03 17:46:50 INF [RTSP] [conn 127.0.0.1:64664] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:50 INF [RTSP] [conn 127.0.0.1:64665] opened
+2026/12/03 17:46:50 INF [RTSP] [conn 127.0.0.1:64665] closed: invalid HTTP request
+2026/12/03 17:46:50 INF [RTSP] [conn 127.0.0.1:64666] opened
+2026/12/03 17:46:50 INF [RTSP] [conn 127.0.0.1:64666] closed: invalid HTTP request
+2026/12/03 17:46:52 INF [RTSP] [conn 127.0.0.1:64669] opened
+2026/12/03 17:46:52 INF [RTSP] [conn 127.0.0.1:64669] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:52 INF [RTSP] [conn 127.0.0.1:64670] opened
+2026/12/03 17:46:52 INF [RTSP] [conn 127.0.0.1:64670] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:52 INF [RTSP] [conn 127.0.0.1:64671] opened
+2026/12/03 17:46:52 INF [RTSP] [conn 127.0.0.1:64671] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:52 INF [RTSP] [conn 127.0.0.1:64672] opened
+2026/12/03 17:46:52 INF [RTSP] [conn 127.0.0.1:64672] closed: invalid HTTP request
+2026/12/03 17:46:52 INF [RTSP] [conn 127.0.0.1:64673] opened
+2026/12/03 17:46:52 INF [RTSP] [conn 127.0.0.1:64673] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:52 INF [RTSP] [conn 127.0.0.1:64674] opened
+2026/12/03 17:46:52 INF [RTSP] [conn 127.0.0.1:64674] closed: invalid HTTP request
+2026/12/03 17:46:52 INF [RTSP] [conn 127.0.0.1:64675] opened
+2026/12/03 17:46:52 INF [RTSP] [conn 127.0.0.1:64675] closed: invalid HTTP request
+2026/12/03 17:46:53 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:46:54 INF [RTSP] [conn 127.0.0.1:64676] opened
+2026/12/03 17:46:54 INF [RTSP] [conn 127.0.0.1:64676] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:54 INF [RTSP] [conn 127.0.0.1:64677] opened
+2026/12/03 17:46:54 INF [RTSP] [conn 127.0.0.1:64677] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:54 INF [RTSP] [conn 127.0.0.1:64678] opened
+2026/12/03 17:46:54 INF [RTSP] [conn 127.0.0.1:64678] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:54 INF [RTSP] [conn 127.0.0.1:64679] opened
+2026/12/03 17:46:54 INF [RTSP] [conn 127.0.0.1:64679] closed: invalid HTTP request
+2026/12/03 17:46:54 INF [RTSP] [conn 127.0.0.1:64680] opened
+2026/12/03 17:46:54 INF [RTSP] [conn 127.0.0.1:64680] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:54 INF [RTSP] [conn 127.0.0.1:64681] opened
+2026/12/03 17:46:54 INF [RTSP] [conn 127.0.0.1:64681] closed: invalid HTTP request
+2026/12/03 17:46:54 INF [RTSP] [conn 127.0.0.1:64682] opened
+2026/12/03 17:46:54 INF [RTSP] [conn 127.0.0.1:64682] closed: invalid HTTP request
+2026/12/03 17:46:56 INF [RTSP] [conn 127.0.0.1:64683] opened
+2026/12/03 17:46:56 INF [RTSP] [conn 127.0.0.1:64683] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:56 INF [RTSP] [conn 127.0.0.1:64684] opened
+2026/12/03 17:46:56 INF [RTSP] [conn 127.0.0.1:64684] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:56 INF [RTSP] [conn 127.0.0.1:64685] opened
+2026/12/03 17:46:56 INF [RTSP] [conn 127.0.0.1:64685] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:56 INF [RTSP] [conn 127.0.0.1:64686] opened
+2026/12/03 17:46:56 INF [RTSP] [conn 127.0.0.1:64686] closed: invalid HTTP request
+2026/12/03 17:46:56 INF [RTSP] [conn 127.0.0.1:64687] opened
+2026/12/03 17:46:56 INF [RTSP] [conn 127.0.0.1:64687] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:56 INF [RTSP] [conn 127.0.0.1:64688] opened
+2026/12/03 17:46:56 INF [RTSP] [conn 127.0.0.1:64688] closed: invalid HTTP request
+2026/12/03 17:46:56 INF [RTSP] [conn 127.0.0.1:64689] opened
+2026/12/03 17:46:56 INF [RTSP] [conn 127.0.0.1:64689] closed: invalid HTTP request
+2026/12/03 17:46:58 INF [RTSP] [conn 127.0.0.1:64691] opened
+2026/12/03 17:46:58 INF [RTSP] [conn 127.0.0.1:64691] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:59 INF [RTSP] [conn 127.0.0.1:64692] opened
+2026/12/03 17:46:59 INF [RTSP] [conn 127.0.0.1:64692] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:59 INF [RTSP] [conn 127.0.0.1:64693] opened
+2026/12/03 17:46:59 INF [RTSP] [conn 127.0.0.1:64693] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:59 INF [RTSP] [conn 127.0.0.1:64694] opened
+2026/12/03 17:46:59 INF [RTSP] [conn 127.0.0.1:64694] closed: invalid HTTP request
+2026/12/03 17:46:59 INF [RTSP] [conn 127.0.0.1:64695] opened
+2026/12/03 17:46:59 INF [RTSP] [conn 127.0.0.1:64695] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:46:59 INF [RTSP] [conn 127.0.0.1:64696] opened
+2026/12/03 17:46:59 INF [RTSP] [conn 127.0.0.1:64696] closed: invalid HTTP request
+2026/12/03 17:46:59 INF [RTSP] [conn 127.0.0.1:64697] opened
+2026/12/03 17:46:59 INF [RTSP] [conn 127.0.0.1:64697] closed: invalid HTTP request
+2026/12/03 17:47:00 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:47:01 INF [RTSP] [conn 127.0.0.1:64698] opened
+2026/12/03 17:47:01 INF [RTSP] [conn 127.0.0.1:64698] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:01 INF [RTSP] [conn 127.0.0.1:64699] opened
+2026/12/03 17:47:01 INF [RTSP] [conn 127.0.0.1:64699] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:01 INF [RTSP] [conn 127.0.0.1:64700] opened
+2026/12/03 17:47:01 INF [RTSP] [conn 127.0.0.1:64700] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:01 INF [RTSP] [conn 127.0.0.1:64701] opened
+2026/12/03 17:47:01 INF [RTSP] [conn 127.0.0.1:64701] closed: invalid HTTP request
+2026/12/03 17:47:01 INF [RTSP] [conn 127.0.0.1:64702] opened
+2026/12/03 17:47:01 INF [RTSP] [conn 127.0.0.1:64702] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:01 INF [RTSP] [conn 127.0.0.1:64703] opened
+2026/12/03 17:47:01 INF [RTSP] [conn 127.0.0.1:64703] closed: invalid HTTP request
+2026/12/03 17:47:01 INF [RTSP] [conn 127.0.0.1:64704] opened
+2026/12/03 17:47:01 INF [RTSP] [conn 127.0.0.1:64704] closed: invalid HTTP request
+2026/12/03 17:47:03 INF [RTSP] [conn 127.0.0.1:64706] opened
+2026/12/03 17:47:03 INF [RTSP] [conn 127.0.0.1:64706] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:03 INF [RTSP] [conn 127.0.0.1:64707] opened
+2026/12/03 17:47:03 INF [RTSP] [conn 127.0.0.1:64707] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:03 INF [RTSP] [conn 127.0.0.1:64708] opened
+2026/12/03 17:47:03 INF [RTSP] [conn 127.0.0.1:64708] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:03 INF [RTSP] [conn 127.0.0.1:64709] opened
+2026/12/03 17:47:03 INF [RTSP] [conn 127.0.0.1:64709] closed: invalid HTTP request
+2026/12/03 17:47:03 INF [RTSP] [conn 127.0.0.1:64710] opened
+2026/12/03 17:47:03 INF [RTSP] [conn 127.0.0.1:64710] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:03 INF [RTSP] [conn 127.0.0.1:64711] opened
+2026/12/03 17:47:03 INF [RTSP] [conn 127.0.0.1:64711] closed: invalid HTTP request
+2026/12/03 17:47:03 INF [RTSP] [conn 127.0.0.1:64712] opened
+2026/12/03 17:47:03 INF [RTSP] [conn 127.0.0.1:64712] closed: invalid HTTP request
+2026/12/03 17:47:05 INF [RTSP] [conn 127.0.0.1:63444] opened
+2026/12/03 17:47:05 INF [RTSP] [conn 127.0.0.1:63444] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:05 INF [RTSP] [conn 127.0.0.1:63445] opened
+2026/12/03 17:47:05 INF [RTSP] [conn 127.0.0.1:63445] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:05 INF [RTSP] [conn 127.0.0.1:63446] opened
+2026/12/03 17:47:05 INF [RTSP] [conn 127.0.0.1:63446] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:05 INF [RTSP] [conn 127.0.0.1:63447] opened
+2026/12/03 17:47:05 INF [RTSP] [conn 127.0.0.1:63447] closed: invalid HTTP request
+2026/12/03 17:47:05 INF [RTSP] [conn 127.0.0.1:63448] opened
+2026/12/03 17:47:05 INF [RTSP] [conn 127.0.0.1:63448] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:05 INF [RTSP] [conn 127.0.0.1:63449] opened
+2026/12/03 17:47:05 INF [RTSP] [conn 127.0.0.1:63449] closed: invalid HTTP request
+2026/12/03 17:47:05 INF [RTSP] [conn 127.0.0.1:63450] opened
+2026/12/03 17:47:05 INF [RTSP] [conn 127.0.0.1:63450] closed: invalid HTTP request
+2026/12/03 17:47:07 INF [RTSP] [conn 127.0.0.1:63453] opened
+2026/12/03 17:47:07 INF [RTSP] [conn 127.0.0.1:63453] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:07 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:47:07 INF [RTSP] [conn 127.0.0.1:63454] opened
+2026/12/03 17:47:07 INF [RTSP] [conn 127.0.0.1:63454] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:07 INF [RTSP] [conn 127.0.0.1:63455] opened
+2026/12/03 17:47:07 INF [RTSP] [conn 127.0.0.1:63455] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:07 INF [RTSP] [conn 127.0.0.1:63456] opened
+2026/12/03 17:47:07 INF [RTSP] [conn 127.0.0.1:63456] closed: invalid HTTP request
+2026/12/03 17:47:07 INF [RTSP] [conn 127.0.0.1:63457] opened
+2026/12/03 17:47:07 INF [RTSP] [conn 127.0.0.1:63457] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:07 INF [RTSP] [conn 127.0.0.1:63458] opened
+2026/12/03 17:47:07 INF [RTSP] [conn 127.0.0.1:63458] closed: invalid HTTP request
+2026/12/03 17:47:07 INF [RTSP] [conn 127.0.0.1:63459] opened
+2026/12/03 17:47:07 INF [RTSP] [conn 127.0.0.1:63459] closed: invalid HTTP request
+2026/12/03 17:47:09 INF [RTSP] [conn 127.0.0.1:63460] opened
+2026/12/03 17:47:09 INF [RTSP] [conn 127.0.0.1:63460] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:10 INF [RTSP] [conn 127.0.0.1:63461] opened
+2026/12/03 17:47:10 INF [RTSP] [conn 127.0.0.1:63461] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:10 INF [RTSP] [conn 127.0.0.1:63462] opened
+2026/12/03 17:47:10 INF [RTSP] [conn 127.0.0.1:63462] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:10 INF [RTSP] [conn 127.0.0.1:63463] opened
+2026/12/03 17:47:10 INF [RTSP] [conn 127.0.0.1:63463] closed: invalid HTTP request
+2026/12/03 17:47:10 INF [RTSP] [conn 127.0.0.1:63464] opened
+2026/12/03 17:47:10 INF [RTSP] [conn 127.0.0.1:63464] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:10 INF [RTSP] [conn 127.0.0.1:63465] opened
+2026/12/03 17:47:10 INF [RTSP] [conn 127.0.0.1:63465] closed: invalid HTTP request
+2026/12/03 17:47:10 INF [RTSP] [conn 127.0.0.1:63466] opened
+2026/12/03 17:47:10 INF [RTSP] [conn 127.0.0.1:63466] closed: invalid HTTP request
+2026/12/03 17:47:12 INF [RTSP] [conn 127.0.0.1:63468] opened
+2026/12/03 17:47:12 INF [RTSP] [conn 127.0.0.1:63468] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:12 INF [RTSP] [conn 127.0.0.1:63469] opened
+2026/12/03 17:47:12 INF [RTSP] [conn 127.0.0.1:63469] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:12 INF [RTSP] [conn 127.0.0.1:63470] opened
+2026/12/03 17:47:12 INF [RTSP] [conn 127.0.0.1:63470] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:12 INF [RTSP] [conn 127.0.0.1:63471] opened
+2026/12/03 17:47:12 INF [RTSP] [conn 127.0.0.1:63471] closed: invalid HTTP request
+2026/12/03 17:47:12 INF [RTSP] [conn 127.0.0.1:63472] opened
+2026/12/03 17:47:12 INF [RTSP] [conn 127.0.0.1:63472] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:12 INF [RTSP] [conn 127.0.0.1:63473] opened
+2026/12/03 17:47:12 INF [RTSP] [conn 127.0.0.1:63473] closed: invalid HTTP request
+2026/12/03 17:47:12 INF [RTSP] [conn 127.0.0.1:63474] opened
+2026/12/03 17:47:12 INF [RTSP] [conn 127.0.0.1:63474] closed: invalid HTTP request
+2026/12/03 17:47:14 INF [RTSP] [conn 127.0.0.1:63476] opened
+2026/12/03 17:47:14 INF [RTSP] [conn 127.0.0.1:63476] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:14 INF [RTSP] [conn 127.0.0.1:63477] opened
+2026/12/03 17:47:14 INF [RTSP] [conn 127.0.0.1:63477] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:14 INF [RTSP] [conn 127.0.0.1:63478] opened
+2026/12/03 17:47:14 INF [RTSP] [conn 127.0.0.1:63478] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:14 INF [RTSP] [conn 127.0.0.1:63479] opened
+2026/12/03 17:47:14 INF [RTSP] [conn 127.0.0.1:63479] closed: invalid HTTP request
+2026/12/03 17:47:14 INF [RTSP] [conn 127.0.0.1:63480] opened
+2026/12/03 17:47:14 INF [RTSP] [conn 127.0.0.1:63480] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:14 INF [RTSP] [conn 127.0.0.1:63481] opened
+2026/12/03 17:47:14 INF [RTSP] [conn 127.0.0.1:63481] closed: invalid HTTP request
+2026/12/03 17:47:14 INF [RTSP] [conn 127.0.0.1:63482] opened
+2026/12/03 17:47:14 INF [RTSP] [conn 127.0.0.1:63482] closed: invalid HTTP request
+2026/12/03 17:47:14 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:47:16 INF [RTSP] [conn 127.0.0.1:63483] opened
+2026/12/03 17:47:16 INF [RTSP] [conn 127.0.0.1:63483] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:16 INF [RTSP] [conn 127.0.0.1:63484] opened
+2026/12/03 17:47:16 INF [RTSP] [conn 127.0.0.1:63484] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:16 INF [RTSP] [conn 127.0.0.1:63485] opened
+2026/12/03 17:47:16 INF [RTSP] [conn 127.0.0.1:63485] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:16 INF [RTSP] [conn 127.0.0.1:63486] opened
+2026/12/03 17:47:16 INF [RTSP] [conn 127.0.0.1:63486] closed: invalid HTTP request
+2026/12/03 17:47:16 INF [RTSP] [conn 127.0.0.1:63487] opened
+2026/12/03 17:47:16 INF [RTSP] [conn 127.0.0.1:63487] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:16 INF [RTSP] [conn 127.0.0.1:63488] opened
+2026/12/03 17:47:16 INF [RTSP] [conn 127.0.0.1:63488] closed: invalid HTTP request
+2026/12/03 17:47:16 INF [RTSP] [conn 127.0.0.1:63489] opened
+2026/12/03 17:47:16 INF [RTSP] [conn 127.0.0.1:63489] closed: invalid HTTP request
+2026/12/03 17:47:18 INF [RTSP] [conn 127.0.0.1:63491] opened
+2026/12/03 17:47:18 INF [RTSP] [conn 127.0.0.1:63491] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:18 INF [RTSP] [conn 127.0.0.1:63493] opened
+2026/12/03 17:47:18 INF [RTSP] [conn 127.0.0.1:63493] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:18 INF [RTSP] [conn 127.0.0.1:63494] opened
+2026/12/03 17:47:18 INF [RTSP] [conn 127.0.0.1:63494] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:18 INF [RTSP] [conn 127.0.0.1:63495] opened
+2026/12/03 17:47:18 INF [RTSP] [conn 127.0.0.1:63495] closed: invalid HTTP request
+2026/12/03 17:47:18 INF [RTSP] [conn 127.0.0.1:63496] opened
+2026/12/03 17:47:18 INF [RTSP] [conn 127.0.0.1:63496] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:18 INF [RTSP] [conn 127.0.0.1:63497] opened
+2026/12/03 17:47:18 INF [RTSP] [conn 127.0.0.1:63497] closed: invalid HTTP request
+2026/12/03 17:47:18 INF [RTSP] [conn 127.0.0.1:63498] opened
+2026/12/03 17:47:18 INF [RTSP] [conn 127.0.0.1:63498] closed: invalid HTTP request
+2026/12/03 17:47:20 INF [RTSP] [conn 127.0.0.1:63500] opened
+2026/12/03 17:47:20 INF [RTSP] [conn 127.0.0.1:63500] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:21 INF [RTSP] [conn 127.0.0.1:63502] opened
+2026/12/03 17:47:21 INF [RTSP] [conn 127.0.0.1:63502] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:21 INF [RTSP] [conn 127.0.0.1:63503] opened
+2026/12/03 17:47:21 INF [RTSP] [conn 127.0.0.1:63503] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:21 INF [RTSP] [conn 127.0.0.1:63504] opened
+2026/12/03 17:47:21 INF [RTSP] [conn 127.0.0.1:63504] closed: invalid HTTP request
+2026/12/03 17:47:21 INF [RTSP] [conn 127.0.0.1:63505] opened
+2026/12/03 17:47:21 INF [RTSP] [conn 127.0.0.1:63505] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:21 INF [RTSP] [conn 127.0.0.1:63506] opened
+2026/12/03 17:47:21 INF [RTSP] [conn 127.0.0.1:63506] closed: invalid HTTP request
+2026/12/03 17:47:21 INF [RTSP] [conn 127.0.0.1:63507] opened
+2026/12/03 17:47:21 INF [RTSP] [conn 127.0.0.1:63507] closed: invalid HTTP request
+2026/12/03 17:47:21 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:47:23 INF [RTSP] [conn 127.0.0.1:63508] opened
+2026/12/03 17:47:23 INF [RTSP] [conn 127.0.0.1:63508] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:23 INF [RTSP] [conn 127.0.0.1:63509] opened
+2026/12/03 17:47:23 INF [RTSP] [conn 127.0.0.1:63509] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:23 INF [RTSP] [conn 127.0.0.1:63510] opened
+2026/12/03 17:47:23 INF [RTSP] [conn 127.0.0.1:63510] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:23 INF [RTSP] [conn 127.0.0.1:63511] opened
+2026/12/03 17:47:23 INF [RTSP] [conn 127.0.0.1:63511] closed: invalid HTTP request
+2026/12/03 17:47:23 INF [RTSP] [conn 127.0.0.1:63512] opened
+2026/12/03 17:47:23 INF [RTSP] [conn 127.0.0.1:63512] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:23 INF [RTSP] [conn 127.0.0.1:63513] opened
+2026/12/03 17:47:23 INF [RTSP] [conn 127.0.0.1:63513] closed: invalid HTTP request
+2026/12/03 17:47:23 INF [RTSP] [conn 127.0.0.1:63514] opened
+2026/12/03 17:47:23 INF [RTSP] [conn 127.0.0.1:63514] closed: invalid HTTP request
+2026/12/03 17:47:25 INF [RTSP] [conn 127.0.0.1:63515] opened
+2026/12/03 17:47:25 INF [RTSP] [conn 127.0.0.1:63515] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:25 INF [RTSP] [conn 127.0.0.1:63516] opened
+2026/12/03 17:47:25 INF [RTSP] [conn 127.0.0.1:63516] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:25 INF [RTSP] [conn 127.0.0.1:63517] opened
+2026/12/03 17:47:25 INF [RTSP] [conn 127.0.0.1:63517] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:25 INF [RTSP] [conn 127.0.0.1:63518] opened
+2026/12/03 17:47:25 INF [RTSP] [conn 127.0.0.1:63518] closed: invalid HTTP request
+2026/12/03 17:47:25 INF [RTSP] [conn 127.0.0.1:63519] opened
+2026/12/03 17:47:25 INF [RTSP] [conn 127.0.0.1:63519] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:25 INF [RTSP] [conn 127.0.0.1:63520] opened
+2026/12/03 17:47:25 INF [RTSP] [conn 127.0.0.1:63520] closed: invalid HTTP request
+2026/12/03 17:47:25 INF [RTSP] [conn 127.0.0.1:63521] opened
+2026/12/03 17:47:25 INF [RTSP] [conn 127.0.0.1:63521] closed: invalid HTTP request
+2026/12/03 17:47:27 INF [RTSP] [conn 127.0.0.1:63528] opened
+2026/12/03 17:47:27 INF [RTSP] [conn 127.0.0.1:63528] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:27 INF [RTSP] [conn 127.0.0.1:63529] opened
+2026/12/03 17:47:27 INF [RTSP] [conn 127.0.0.1:63529] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:27 INF [RTSP] [conn 127.0.0.1:63530] opened
+2026/12/03 17:47:27 INF [RTSP] [conn 127.0.0.1:63530] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:27 INF [RTSP] [conn 127.0.0.1:63531] opened
+2026/12/03 17:47:27 INF [RTSP] [conn 127.0.0.1:63531] closed: invalid HTTP request
+2026/12/03 17:47:27 INF [RTSP] [conn 127.0.0.1:63532] opened
+2026/12/03 17:47:27 INF [RTSP] [conn 127.0.0.1:63532] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:27 INF [RTSP] [conn 127.0.0.1:63533] opened
+2026/12/03 17:47:27 INF [RTSP] [conn 127.0.0.1:63533] closed: invalid HTTP request
+2026/12/03 17:47:27 INF [RTSP] [conn 127.0.0.1:63534] opened
+2026/12/03 17:47:27 INF [RTSP] [conn 127.0.0.1:63534] closed: invalid HTTP request
+2026/12/03 17:47:28 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:47:29 INF [RTSP] [conn 127.0.0.1:63536] opened
+2026/12/03 17:47:29 INF [RTSP] [conn 127.0.0.1:63536] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:29 INF [RTSP] [conn 127.0.0.1:63537] opened
+2026/12/03 17:47:29 INF [RTSP] [conn 127.0.0.1:63537] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:29 INF [RTSP] [conn 127.0.0.1:63538] opened
+2026/12/03 17:47:29 INF [RTSP] [conn 127.0.0.1:63538] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:29 INF [RTSP] [conn 127.0.0.1:63539] opened
+2026/12/03 17:47:29 INF [RTSP] [conn 127.0.0.1:63539] closed: invalid HTTP request
+2026/12/03 17:47:29 INF [RTSP] [conn 127.0.0.1:63540] opened
+2026/12/03 17:47:29 INF [RTSP] [conn 127.0.0.1:63540] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:29 INF [RTSP] [conn 127.0.0.1:63541] opened
+2026/12/03 17:47:29 INF [RTSP] [conn 127.0.0.1:63541] closed: invalid HTTP request
+2026/12/03 17:47:29 INF [RTSP] [conn 127.0.0.1:63542] opened
+2026/12/03 17:47:29 INF [RTSP] [conn 127.0.0.1:63542] closed: invalid HTTP request
+2026/12/03 17:47:31 INF [RTSP] [conn 127.0.0.1:63543] opened
+2026/12/03 17:47:31 INF [RTSP] [conn 127.0.0.1:63543] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:32 INF [RTSP] [conn 127.0.0.1:63544] opened
+2026/12/03 17:47:32 INF [RTSP] [conn 127.0.0.1:63544] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:32 INF [RTSP] [conn 127.0.0.1:63545] opened
+2026/12/03 17:47:32 INF [RTSP] [conn 127.0.0.1:63545] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:32 INF [RTSP] [conn 127.0.0.1:63546] opened
+2026/12/03 17:47:32 INF [RTSP] [conn 127.0.0.1:63546] closed: invalid HTTP request
+2026/12/03 17:47:32 INF [RTSP] [conn 127.0.0.1:63547] opened
+2026/12/03 17:47:32 INF [RTSP] [conn 127.0.0.1:63547] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:32 INF [RTSP] [conn 127.0.0.1:63548] opened
+2026/12/03 17:47:32 INF [RTSP] [conn 127.0.0.1:63548] closed: invalid HTTP request
+2026/12/03 17:47:32 INF [RTSP] [conn 127.0.0.1:63549] opened
+2026/12/03 17:47:32 INF [RTSP] [conn 127.0.0.1:63549] closed: invalid HTTP request
+2026/12/03 17:47:34 INF [RTSP] [conn 127.0.0.1:63551] opened
+2026/12/03 17:47:34 INF [RTSP] [conn 127.0.0.1:63551] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:34 INF [RTSP] [conn 127.0.0.1:63552] opened
+2026/12/03 17:47:34 INF [RTSP] [conn 127.0.0.1:63552] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:34 INF [RTSP] [conn 127.0.0.1:63553] opened
+2026/12/03 17:47:34 INF [RTSP] [conn 127.0.0.1:63553] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:34 INF [RTSP] [conn 127.0.0.1:63554] opened
+2026/12/03 17:47:34 INF [RTSP] [conn 127.0.0.1:63554] closed: invalid HTTP request
+2026/12/03 17:47:34 INF [RTSP] [conn 127.0.0.1:63555] opened
+2026/12/03 17:47:34 INF [RTSP] [conn 127.0.0.1:63555] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:34 INF [RTSP] [conn 127.0.0.1:63556] opened
+2026/12/03 17:47:34 INF [RTSP] [conn 127.0.0.1:63556] closed: invalid HTTP request
+2026/12/03 17:47:34 INF [RTSP] [conn 127.0.0.1:63557] opened
+2026/12/03 17:47:34 INF [RTSP] [conn 127.0.0.1:63557] closed: invalid HTTP request
+2026/12/03 17:47:35 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:47:36 INF [RTSP] [conn 127.0.0.1:63559] opened
+2026/12/03 17:47:36 INF [RTSP] [conn 127.0.0.1:63559] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:36 INF [RTSP] [conn 127.0.0.1:63560] opened
+2026/12/03 17:47:36 INF [RTSP] [conn 127.0.0.1:63560] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:36 INF [RTSP] [conn 127.0.0.1:63561] opened
+2026/12/03 17:47:36 INF [RTSP] [conn 127.0.0.1:63561] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:36 INF [RTSP] [conn 127.0.0.1:63562] opened
+2026/12/03 17:47:36 INF [RTSP] [conn 127.0.0.1:63562] closed: invalid HTTP request
+2026/12/03 17:47:36 INF [RTSP] [conn 127.0.0.1:63563] opened
+2026/12/03 17:47:36 INF [RTSP] [conn 127.0.0.1:63563] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:36 INF [RTSP] [conn 127.0.0.1:63564] opened
+2026/12/03 17:47:36 INF [RTSP] [conn 127.0.0.1:63564] closed: invalid HTTP request
+2026/12/03 17:47:36 INF [RTSP] [conn 127.0.0.1:63565] opened
+2026/12/03 17:47:36 INF [RTSP] [conn 127.0.0.1:63565] closed: invalid HTTP request
+2026/12/03 17:47:38 INF [RTSP] [conn 127.0.0.1:63566] opened
+2026/12/03 17:47:38 INF [RTSP] [conn 127.0.0.1:63566] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:38 INF [RTSP] [conn 127.0.0.1:63567] opened
+2026/12/03 17:47:38 INF [RTSP] [conn 127.0.0.1:63567] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:38 INF [RTSP] [conn 127.0.0.1:63568] opened
+2026/12/03 17:47:38 INF [RTSP] [conn 127.0.0.1:63568] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:38 INF [RTSP] [conn 127.0.0.1:63569] opened
+2026/12/03 17:47:38 INF [RTSP] [conn 127.0.0.1:63569] closed: invalid HTTP request
+2026/12/03 17:47:38 INF [RTSP] [conn 127.0.0.1:63570] opened
+2026/12/03 17:47:38 INF [RTSP] [conn 127.0.0.1:63570] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:38 INF [RTSP] [conn 127.0.0.1:63572] opened
+2026/12/03 17:47:38 INF [RTSP] [conn 127.0.0.1:63572] closed: invalid HTTP request
+2026/12/03 17:47:38 INF [RTSP] [conn 127.0.0.1:63573] opened
+2026/12/03 17:47:38 INF [RTSP] [conn 127.0.0.1:63573] closed: invalid HTTP request
+2026/12/03 17:47:40 INF [RTSP] [conn 127.0.0.1:63576] opened
+2026/12/03 17:47:40 INF [RTSP] [conn 127.0.0.1:63576] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:40 INF [RTSP] [conn 127.0.0.1:63577] opened
+2026/12/03 17:47:40 INF [RTSP] [conn 127.0.0.1:63577] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:40 INF [RTSP] [conn 127.0.0.1:63578] opened
+2026/12/03 17:47:40 INF [RTSP] [conn 127.0.0.1:63578] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:40 INF [RTSP] [conn 127.0.0.1:63579] opened
+2026/12/03 17:47:40 INF [RTSP] [conn 127.0.0.1:63579] closed: invalid HTTP request
+2026/12/03 17:47:40 INF [RTSP] [conn 127.0.0.1:63580] opened
+2026/12/03 17:47:40 INF [RTSP] [conn 127.0.0.1:63580] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:40 INF [RTSP] [conn 127.0.0.1:63581] opened
+2026/12/03 17:47:40 INF [RTSP] [conn 127.0.0.1:63581] closed: invalid HTTP request
+2026/12/03 17:47:40 INF [RTSP] [conn 127.0.0.1:63582] opened
+2026/12/03 17:47:40 INF [RTSP] [conn 127.0.0.1:63582] closed: invalid HTTP request
+2026/12/03 17:47:42 INF [RTSP] [conn 127.0.0.1:63584] opened
+2026/12/03 17:47:42 INF [RTSP] [conn 127.0.0.1:63584] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:42 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:47:43 INF [RTSP] [conn 127.0.0.1:63586] opened
+2026/12/03 17:47:43 INF [RTSP] [conn 127.0.0.1:63586] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:43 INF [RTSP] [conn 127.0.0.1:63587] opened
+2026/12/03 17:47:43 INF [RTSP] [conn 127.0.0.1:63587] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:43 INF [RTSP] [conn 127.0.0.1:63588] opened
+2026/12/03 17:47:43 INF [RTSP] [conn 127.0.0.1:63588] closed: invalid HTTP request
+2026/12/03 17:47:43 INF [RTSP] [conn 127.0.0.1:63589] opened
+2026/12/03 17:47:43 INF [RTSP] [conn 127.0.0.1:63589] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:43 INF [RTSP] [conn 127.0.0.1:63590] opened
+2026/12/03 17:47:43 INF [RTSP] [conn 127.0.0.1:63590] closed: invalid HTTP request
+2026/12/03 17:47:43 INF [RTSP] [conn 127.0.0.1:63591] opened
+2026/12/03 17:47:43 INF [RTSP] [conn 127.0.0.1:63591] closed: invalid HTTP request
+2026/12/03 17:47:45 INF [RTSP] [conn 127.0.0.1:63592] opened
+2026/12/03 17:47:45 INF [RTSP] [conn 127.0.0.1:63592] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:45 INF [RTSP] [conn 127.0.0.1:63593] opened
+2026/12/03 17:47:45 INF [RTSP] [conn 127.0.0.1:63593] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:45 INF [RTSP] [conn 127.0.0.1:63594] opened
+2026/12/03 17:47:45 INF [RTSP] [conn 127.0.0.1:63594] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:45 INF [RTSP] [conn 127.0.0.1:63595] opened
+2026/12/03 17:47:45 INF [RTSP] [conn 127.0.0.1:63595] closed: invalid HTTP request
+2026/12/03 17:47:45 INF [RTSP] [conn 127.0.0.1:63596] opened
+2026/12/03 17:47:45 INF [RTSP] [conn 127.0.0.1:63596] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:45 INF [RTSP] [conn 127.0.0.1:63597] opened
+2026/12/03 17:47:45 INF [RTSP] [conn 127.0.0.1:63597] closed: invalid HTTP request
+2026/12/03 17:47:45 INF [RTSP] [conn 127.0.0.1:63598] opened
+2026/12/03 17:47:45 INF [RTSP] [conn 127.0.0.1:63598] closed: invalid HTTP request
+2026/12/03 17:47:47 INF [RTSP] [conn 127.0.0.1:63599] opened
+2026/12/03 17:47:47 INF [RTSP] [conn 127.0.0.1:63599] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:47 INF [RTSP] [conn 127.0.0.1:63600] opened
+2026/12/03 17:47:47 INF [RTSP] [conn 127.0.0.1:63600] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:47 INF [RTSP] [conn 127.0.0.1:63601] opened
+2026/12/03 17:47:47 INF [RTSP] [conn 127.0.0.1:63601] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:47 INF [RTSP] [conn 127.0.0.1:63602] opened
+2026/12/03 17:47:47 INF [RTSP] [conn 127.0.0.1:63602] closed: invalid HTTP request
+2026/12/03 17:47:47 INF [RTSP] [conn 127.0.0.1:63603] opened
+2026/12/03 17:47:47 INF [RTSP] [conn 127.0.0.1:63603] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:47 INF [RTSP] [conn 127.0.0.1:63604] opened
+2026/12/03 17:47:47 INF [RTSP] [conn 127.0.0.1:63604] closed: invalid HTTP request
+2026/12/03 17:47:47 INF [RTSP] [conn 127.0.0.1:63605] opened
+2026/12/03 17:47:47 INF [RTSP] [conn 127.0.0.1:63605] closed: invalid HTTP request
+2026/12/03 17:47:49 INF [RTSP] [conn 127.0.0.1:63608] opened
+2026/12/03 17:47:49 INF [RTSP] [conn 127.0.0.1:63608] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:49 INF [RTSP] [conn 127.0.0.1:63610] opened
+2026/12/03 17:47:49 INF [RTSP] [conn 127.0.0.1:63610] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:49 INF [RTSP] [conn 127.0.0.1:63611] opened
+2026/12/03 17:47:49 INF [RTSP] [conn 127.0.0.1:63611] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:49 INF [RTSP] [conn 127.0.0.1:63612] opened
+2026/12/03 17:47:49 INF [RTSP] [conn 127.0.0.1:63612] closed: invalid HTTP request
+2026/12/03 17:47:49 INF [RTSP] [conn 127.0.0.1:63613] opened
+2026/12/03 17:47:49 INF [RTSP] [conn 127.0.0.1:63613] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:49 INF [RTSP] [conn 127.0.0.1:63614] opened
+2026/12/03 17:47:49 INF [RTSP] [conn 127.0.0.1:63614] closed: invalid HTTP request
+2026/12/03 17:47:49 INF [RTSP] [conn 127.0.0.1:63615] opened
+2026/12/03 17:47:49 INF [RTSP] [conn 127.0.0.1:63615] closed: invalid HTTP request
+2026/12/03 17:47:50 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:47:51 INF [RTSP] [conn 127.0.0.1:63621] opened
+2026/12/03 17:47:51 INF [RTSP] [conn 127.0.0.1:63621] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:51 INF [RTSP] [conn 127.0.0.1:63622] opened
+2026/12/03 17:47:51 INF [RTSP] [conn 127.0.0.1:63622] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:51 INF [RTSP] [conn 127.0.0.1:63623] opened
+2026/12/03 17:47:51 INF [RTSP] [conn 127.0.0.1:63623] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:51 INF [RTSP] [conn 127.0.0.1:63624] opened
+2026/12/03 17:47:51 INF [RTSP] [conn 127.0.0.1:63624] closed: invalid HTTP request
+2026/12/03 17:47:51 INF [RTSP] [conn 127.0.0.1:63625] opened
+2026/12/03 17:47:51 INF [RTSP] [conn 127.0.0.1:63625] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:51 INF [RTSP] [conn 127.0.0.1:63626] opened
+2026/12/03 17:47:51 INF [RTSP] [conn 127.0.0.1:63626] closed: invalid HTTP request
+2026/12/03 17:47:51 INF [RTSP] [conn 127.0.0.1:63627] opened
+2026/12/03 17:47:51 INF [RTSP] [conn 127.0.0.1:63627] closed: invalid HTTP request
+2026/12/03 17:47:54 INF [RTSP] [conn 127.0.0.1:63629] opened
+2026/12/03 17:47:54 INF [RTSP] [conn 127.0.0.1:63629] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:54 INF [RTSP] [conn 127.0.0.1:63630] opened
+2026/12/03 17:47:54 INF [RTSP] [conn 127.0.0.1:63630] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:54 INF [RTSP] [conn 127.0.0.1:63631] opened
+2026/12/03 17:47:54 INF [RTSP] [conn 127.0.0.1:63631] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:54 INF [RTSP] [conn 127.0.0.1:63632] opened
+2026/12/03 17:47:54 INF [RTSP] [conn 127.0.0.1:63632] closed: invalid HTTP request
+2026/12/03 17:47:54 INF [RTSP] [conn 127.0.0.1:63633] opened
+2026/12/03 17:47:54 INF [RTSP] [conn 127.0.0.1:63633] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:54 INF [RTSP] [conn 127.0.0.1:63634] opened
+2026/12/03 17:47:54 INF [RTSP] [conn 127.0.0.1:63634] closed: invalid HTTP request
+2026/12/03 17:47:54 INF [RTSP] [conn 127.0.0.1:63635] opened
+2026/12/03 17:47:54 INF [RTSP] [conn 127.0.0.1:63635] closed: invalid HTTP request
+2026/12/03 17:47:56 INF [RTSP] [conn 127.0.0.1:63637] opened
+2026/12/03 17:47:56 INF [RTSP] [conn 127.0.0.1:63637] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:56 INF [RTSP] [conn 127.0.0.1:63638] opened
+2026/12/03 17:47:56 INF [RTSP] [conn 127.0.0.1:63638] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:56 INF [RTSP] [conn 127.0.0.1:63639] opened
+2026/12/03 17:47:56 INF [RTSP] [conn 127.0.0.1:63639] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:56 INF [RTSP] [conn 127.0.0.1:63640] opened
+2026/12/03 17:47:56 INF [RTSP] [conn 127.0.0.1:63640] closed: invalid HTTP request
+2026/12/03 17:47:56 INF [RTSP] [conn 127.0.0.1:63641] opened
+2026/12/03 17:47:56 INF [RTSP] [conn 127.0.0.1:63641] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:56 INF [RTSP] [conn 127.0.0.1:63642] opened
+2026/12/03 17:47:56 INF [RTSP] [conn 127.0.0.1:63642] closed: invalid HTTP request
+2026/12/03 17:47:56 INF [RTSP] [conn 127.0.0.1:63643] opened
+2026/12/03 17:47:56 INF [RTSP] [conn 127.0.0.1:63643] closed: invalid HTTP request
+2026/12/03 17:47:57 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:47:58 INF [RTSP] [conn 127.0.0.1:63644] opened
+2026/12/03 17:47:58 INF [RTSP] [conn 127.0.0.1:63644] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:58 INF [RTSP] [conn 127.0.0.1:63645] opened
+2026/12/03 17:47:58 INF [RTSP] [conn 127.0.0.1:63645] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:58 INF [RTSP] [conn 127.0.0.1:63646] opened
+2026/12/03 17:47:58 INF [RTSP] [conn 127.0.0.1:63646] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:58 INF [RTSP] [conn 127.0.0.1:63647] opened
+2026/12/03 17:47:58 INF [RTSP] [conn 127.0.0.1:63647] closed: invalid HTTP request
+2026/12/03 17:47:58 INF [RTSP] [conn 127.0.0.1:63648] opened
+2026/12/03 17:47:58 INF [RTSP] [conn 127.0.0.1:63648] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:47:58 INF [RTSP] [conn 127.0.0.1:63649] opened
+2026/12/03 17:47:58 INF [RTSP] [conn 127.0.0.1:63649] closed: invalid HTTP request
+2026/12/03 17:47:58 INF [RTSP] [conn 127.0.0.1:63650] opened
+2026/12/03 17:47:58 INF [RTSP] [conn 127.0.0.1:63650] closed: invalid HTTP request
+2026/12/03 17:48:00 INF [RTSP] [conn 127.0.0.1:63651] opened
+2026/12/03 17:48:00 INF [RTSP] [conn 127.0.0.1:63651] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:00 INF [RTSP] [conn 127.0.0.1:63652] opened
+2026/12/03 17:48:00 INF [RTSP] [conn 127.0.0.1:63652] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:00 INF [RTSP] [conn 127.0.0.1:63653] opened
+2026/12/03 17:48:00 INF [RTSP] [conn 127.0.0.1:63653] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:00 INF [RTSP] [conn 127.0.0.1:63654] opened
+2026/12/03 17:48:00 INF [RTSP] [conn 127.0.0.1:63654] closed: invalid HTTP request
+2026/12/03 17:48:00 INF [RTSP] [conn 127.0.0.1:63655] opened
+2026/12/03 17:48:00 INF [RTSP] [conn 127.0.0.1:63655] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:00 INF [RTSP] [conn 127.0.0.1:63656] opened
+2026/12/03 17:48:00 INF [RTSP] [conn 127.0.0.1:63656] closed: invalid HTTP request
+2026/12/03 17:48:00 INF [RTSP] [conn 127.0.0.1:63657] opened
+2026/12/03 17:48:00 INF [RTSP] [conn 127.0.0.1:63657] closed: invalid HTTP request
+2026/12/03 17:48:02 INF [RTSP] [conn 127.0.0.1:63661] opened
+2026/12/03 17:48:02 INF [RTSP] [conn 127.0.0.1:63661] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:03 INF [RTSP] [conn 127.0.0.1:63662] opened
+2026/12/03 17:48:03 INF [RTSP] [conn 127.0.0.1:63662] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:03 INF [RTSP] [conn 127.0.0.1:63663] opened
+2026/12/03 17:48:03 INF [RTSP] [conn 127.0.0.1:63663] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:03 INF [RTSP] [conn 127.0.0.1:63664] opened
+2026/12/03 17:48:03 INF [RTSP] [conn 127.0.0.1:63664] closed: invalid HTTP request
+2026/12/03 17:48:03 INF [RTSP] [conn 127.0.0.1:63665] opened
+2026/12/03 17:48:03 INF [RTSP] [conn 127.0.0.1:63665] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:03 INF [RTSP] [conn 127.0.0.1:63666] opened
+2026/12/03 17:48:03 INF [RTSP] [conn 127.0.0.1:63666] closed: invalid HTTP request
+2026/12/03 17:48:03 INF [RTSP] [conn 127.0.0.1:63667] opened
+2026/12/03 17:48:03 INF [RTSP] [conn 127.0.0.1:63667] closed: invalid HTTP request
+2026/12/03 17:48:04 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:48:05 INF [RTSP] [conn 127.0.0.1:63668] opened
+2026/12/03 17:48:05 INF [RTSP] [conn 127.0.0.1:63668] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:05 INF [RTSP] [conn 127.0.0.1:63669] opened
+2026/12/03 17:48:05 INF [RTSP] [conn 127.0.0.1:63669] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:05 INF [RTSP] [conn 127.0.0.1:63670] opened
+2026/12/03 17:48:05 INF [RTSP] [conn 127.0.0.1:63670] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:05 INF [RTSP] [conn 127.0.0.1:63671] opened
+2026/12/03 17:48:05 INF [RTSP] [conn 127.0.0.1:63671] closed: invalid HTTP request
+2026/12/03 17:48:05 INF [RTSP] [conn 127.0.0.1:63672] opened
+2026/12/03 17:48:05 INF [RTSP] [conn 127.0.0.1:63672] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:05 INF [RTSP] [conn 127.0.0.1:63673] opened
+2026/12/03 17:48:05 INF [RTSP] [conn 127.0.0.1:63673] closed: invalid HTTP request
+2026/12/03 17:48:05 INF [RTSP] [conn 127.0.0.1:63674] opened
+2026/12/03 17:48:05 INF [RTSP] [conn 127.0.0.1:63674] closed: invalid HTTP request
+2026/12/03 17:48:07 INF [RTSP] [conn 127.0.0.1:63676] opened
+2026/12/03 17:48:07 INF [RTSP] [conn 127.0.0.1:63676] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:07 INF [RTSP] [conn 127.0.0.1:63677] opened
+2026/12/03 17:48:07 INF [RTSP] [conn 127.0.0.1:63677] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:07 INF [RTSP] [conn 127.0.0.1:63678] opened
+2026/12/03 17:48:07 INF [RTSP] [conn 127.0.0.1:63678] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:07 INF [RTSP] [conn 127.0.0.1:63679] opened
+2026/12/03 17:48:07 INF [RTSP] [conn 127.0.0.1:63679] closed: invalid HTTP request
+2026/12/03 17:48:07 INF [RTSP] [conn 127.0.0.1:63680] opened
+2026/12/03 17:48:07 INF [RTSP] [conn 127.0.0.1:63680] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:07 INF [RTSP] [conn 127.0.0.1:63681] opened
+2026/12/03 17:48:07 INF [RTSP] [conn 127.0.0.1:63681] closed: invalid HTTP request
+2026/12/03 17:48:07 INF [RTSP] [conn 127.0.0.1:63682] opened
+2026/12/03 17:48:07 INF [RTSP] [conn 127.0.0.1:63682] closed: invalid HTTP request
+2026/12/03 17:48:09 INF [RTSP] [conn 127.0.0.1:56506] opened
+2026/12/03 17:48:09 INF [RTSP] [conn 127.0.0.1:56506] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:09 INF [RTSP] [conn 127.0.0.1:56508] opened
+2026/12/03 17:48:09 INF [RTSP] [conn 127.0.0.1:56508] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:09 INF [RTSP] [conn 127.0.0.1:56509] opened
+2026/12/03 17:48:09 INF [RTSP] [conn 127.0.0.1:56509] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:09 INF [RTSP] [conn 127.0.0.1:56510] opened
+2026/12/03 17:48:09 INF [RTSP] [conn 127.0.0.1:56510] closed: invalid HTTP request
+2026/12/03 17:48:09 INF [RTSP] [conn 127.0.0.1:56511] opened
+2026/12/03 17:48:09 INF [RTSP] [conn 127.0.0.1:56511] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:09 INF [RTSP] [conn 127.0.0.1:56512] opened
+2026/12/03 17:48:09 INF [RTSP] [conn 127.0.0.1:56512] closed: invalid HTTP request
+2026/12/03 17:48:09 INF [RTSP] [conn 127.0.0.1:56513] opened
+2026/12/03 17:48:09 INF [RTSP] [conn 127.0.0.1:56513] closed: invalid HTTP request
+2026/12/03 17:48:11 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:48:11 INF [RTSP] [conn 127.0.0.1:56515] opened
+2026/12/03 17:48:11 INF [RTSP] [conn 127.0.0.1:56515] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:11 INF [RTSP] [conn 127.0.0.1:56516] opened
+2026/12/03 17:48:11 INF [RTSP] [conn 127.0.0.1:56516] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:11 INF [RTSP] [conn 127.0.0.1:56517] opened
+2026/12/03 17:48:11 INF [RTSP] [conn 127.0.0.1:56517] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:11 INF [RTSP] [conn 127.0.0.1:56518] opened
+2026/12/03 17:48:11 INF [RTSP] [conn 127.0.0.1:56518] closed: invalid HTTP request
+2026/12/03 17:48:11 INF [RTSP] [conn 127.0.0.1:56519] opened
+2026/12/03 17:48:11 INF [RTSP] [conn 127.0.0.1:56519] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:11 INF [RTSP] [conn 127.0.0.1:56520] opened
+2026/12/03 17:48:11 INF [RTSP] [conn 127.0.0.1:56520] closed: invalid HTTP request
+2026/12/03 17:48:11 INF [RTSP] [conn 127.0.0.1:56521] opened
+2026/12/03 17:48:11 INF [RTSP] [conn 127.0.0.1:56521] closed: invalid HTTP request
+2026/12/03 17:48:13 INF [RTSP] [conn 127.0.0.1:56522] opened
+2026/12/03 17:48:13 INF [RTSP] [conn 127.0.0.1:56522] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:14 INF [RTSP] [conn 127.0.0.1:56523] opened
+2026/12/03 17:48:14 INF [RTSP] [conn 127.0.0.1:56523] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:14 INF [RTSP] [conn 127.0.0.1:56524] opened
+2026/12/03 17:48:14 INF [RTSP] [conn 127.0.0.1:56524] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:14 INF [RTSP] [conn 127.0.0.1:56525] opened
+2026/12/03 17:48:14 INF [RTSP] [conn 127.0.0.1:56525] closed: invalid HTTP request
+2026/12/03 17:48:14 INF [RTSP] [conn 127.0.0.1:56526] opened
+2026/12/03 17:48:14 INF [RTSP] [conn 127.0.0.1:56526] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:14 INF [RTSP] [conn 127.0.0.1:56527] opened
+2026/12/03 17:48:14 INF [RTSP] [conn 127.0.0.1:56527] closed: invalid HTTP request
+2026/12/03 17:48:14 INF [RTSP] [conn 127.0.0.1:56528] opened
+2026/12/03 17:48:14 INF [RTSP] [conn 127.0.0.1:56528] closed: invalid HTTP request
+2026/12/03 17:48:16 INF [RTSP] [conn 127.0.0.1:56530] opened
+2026/12/03 17:48:16 INF [RTSP] [conn 127.0.0.1:56530] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:16 INF [RTSP] [conn 127.0.0.1:56531] opened
+2026/12/03 17:48:16 INF [RTSP] [conn 127.0.0.1:56531] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:16 INF [RTSP] [conn 127.0.0.1:56532] opened
+2026/12/03 17:48:16 INF [RTSP] [conn 127.0.0.1:56532] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:16 INF [RTSP] [conn 127.0.0.1:56533] opened
+2026/12/03 17:48:16 INF [RTSP] [conn 127.0.0.1:56533] closed: invalid HTTP request
+2026/12/03 17:48:16 INF [RTSP] [conn 127.0.0.1:56534] opened
+2026/12/03 17:48:16 INF [RTSP] [conn 127.0.0.1:56534] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:16 INF [RTSP] [conn 127.0.0.1:56535] opened
+2026/12/03 17:48:16 INF [RTSP] [conn 127.0.0.1:56535] closed: invalid HTTP request
+2026/12/03 17:48:16 INF [RTSP] [conn 127.0.0.1:56536] opened
+2026/12/03 17:48:16 INF [RTSP] [conn 127.0.0.1:56536] closed: invalid HTTP request
+2026/12/03 17:48:18 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:48:18 INF [RTSP] [conn 127.0.0.1:56537] opened
+2026/12/03 17:48:18 INF [RTSP] [conn 127.0.0.1:56537] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:18 INF [RTSP] [conn 127.0.0.1:56538] opened
+2026/12/03 17:48:18 INF [RTSP] [conn 127.0.0.1:56538] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:18 INF [RTSP] [conn 127.0.0.1:56539] opened
+2026/12/03 17:48:18 INF [RTSP] [conn 127.0.0.1:56539] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:18 INF [RTSP] [conn 127.0.0.1:56540] opened
+2026/12/03 17:48:18 INF [RTSP] [conn 127.0.0.1:56540] closed: invalid HTTP request
+2026/12/03 17:48:18 INF [RTSP] [conn 127.0.0.1:56541] opened
+2026/12/03 17:48:18 INF [RTSP] [conn 127.0.0.1:56541] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:18 INF [RTSP] [conn 127.0.0.1:56542] opened
+2026/12/03 17:48:18 INF [RTSP] [conn 127.0.0.1:56542] closed: invalid HTTP request
+2026/12/03 17:48:18 INF [RTSP] [conn 127.0.0.1:56543] opened
+2026/12/03 17:48:18 INF [RTSP] [conn 127.0.0.1:56543] closed: invalid HTTP request
+2026/12/03 17:48:20 INF [RTSP] [conn 127.0.0.1:56544] opened
+2026/12/03 17:48:20 INF [RTSP] [conn 127.0.0.1:56544] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:20 INF [RTSP] [conn 127.0.0.1:56545] opened
+2026/12/03 17:48:20 INF [RTSP] [conn 127.0.0.1:56545] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:20 INF [RTSP] [conn 127.0.0.1:56546] opened
+2026/12/03 17:48:20 INF [RTSP] [conn 127.0.0.1:56546] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:20 INF [RTSP] [conn 127.0.0.1:56547] opened
+2026/12/03 17:48:20 INF [RTSP] [conn 127.0.0.1:56547] closed: invalid HTTP request
+2026/12/03 17:48:20 INF [RTSP] [conn 127.0.0.1:56548] opened
+2026/12/03 17:48:20 INF [RTSP] [conn 127.0.0.1:56548] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:20 INF [RTSP] [conn 127.0.0.1:56549] opened
+2026/12/03 17:48:20 INF [RTSP] [conn 127.0.0.1:56549] closed: invalid HTTP request
+2026/12/03 17:48:20 INF [RTSP] [conn 127.0.0.1:56550] opened
+2026/12/03 17:48:20 INF [RTSP] [conn 127.0.0.1:56550] closed: invalid HTTP request
+2026/12/03 17:48:22 INF [RTSP] [conn 127.0.0.1:56552] opened
+2026/12/03 17:48:22 INF [RTSP] [conn 127.0.0.1:56552] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:22 INF [RTSP] [conn 127.0.0.1:56553] opened
+2026/12/03 17:48:22 INF [RTSP] [conn 127.0.0.1:56553] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:22 INF [RTSP] [conn 127.0.0.1:56554] opened
+2026/12/03 17:48:22 INF [RTSP] [conn 127.0.0.1:56554] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:22 INF [RTSP] [conn 127.0.0.1:56555] opened
+2026/12/03 17:48:22 INF [RTSP] [conn 127.0.0.1:56555] closed: invalid HTTP request
+2026/12/03 17:48:22 INF [RTSP] [conn 127.0.0.1:56556] opened
+2026/12/03 17:48:22 INF [RTSP] [conn 127.0.0.1:56556] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:22 INF [RTSP] [conn 127.0.0.1:56557] opened
+2026/12/03 17:48:22 INF [RTSP] [conn 127.0.0.1:56557] closed: invalid HTTP request
+2026/12/03 17:48:22 INF [RTSP] [conn 127.0.0.1:56558] opened
+2026/12/03 17:48:22 INF [RTSP] [conn 127.0.0.1:56558] closed: invalid HTTP request
+2026/12/03 17:48:24 INF [RTSP] [conn 127.0.0.1:56561] opened
+2026/12/03 17:48:24 INF [RTSP] [conn 127.0.0.1:56561] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:25 INF [RTSP] [conn 127.0.0.1:56562] opened
+2026/12/03 17:48:25 INF [RTSP] [conn 127.0.0.1:56562] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:25 INF [RTSP] [conn 127.0.0.1:56563] opened
+2026/12/03 17:48:25 INF [RTSP] [conn 127.0.0.1:56563] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:25 INF [RTSP] [conn 127.0.0.1:56564] opened
+2026/12/03 17:48:25 INF [RTSP] [conn 127.0.0.1:56564] closed: invalid HTTP request
+2026/12/03 17:48:25 INF [RTSP] [conn 127.0.0.1:56565] opened
+2026/12/03 17:48:25 INF [RTSP] [conn 127.0.0.1:56565] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:25 INF [RTSP] [conn 127.0.0.1:56566] opened
+2026/12/03 17:48:25 INF [RTSP] [conn 127.0.0.1:56566] closed: invalid HTTP request
+2026/12/03 17:48:25 INF [RTSP] [conn 127.0.0.1:56567] opened
+2026/12/03 17:48:25 INF [RTSP] [conn 127.0.0.1:56567] closed: invalid HTTP request
+2026/12/03 17:48:25 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:48:27 INF [RTSP] [conn 127.0.0.1:56570] opened
+2026/12/03 17:48:27 INF [RTSP] [conn 127.0.0.1:56570] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:27 INF [RTSP] [conn 127.0.0.1:56571] opened
+2026/12/03 17:48:27 INF [RTSP] [conn 127.0.0.1:56571] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:27 INF [RTSP] [conn 127.0.0.1:56572] opened
+2026/12/03 17:48:27 INF [RTSP] [conn 127.0.0.1:56572] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:27 INF [RTSP] [conn 127.0.0.1:56573] opened
+2026/12/03 17:48:27 INF [RTSP] [conn 127.0.0.1:56573] closed: invalid HTTP request
+2026/12/03 17:48:27 INF [RTSP] [conn 127.0.0.1:56574] opened
+2026/12/03 17:48:27 INF [RTSP] [conn 127.0.0.1:56574] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:27 INF [RTSP] [conn 127.0.0.1:56575] opened
+2026/12/03 17:48:27 INF [RTSP] [conn 127.0.0.1:56575] closed: invalid HTTP request
+2026/12/03 17:48:27 INF [RTSP] [conn 127.0.0.1:56576] opened
+2026/12/03 17:48:27 INF [RTSP] [conn 127.0.0.1:56576] closed: invalid HTTP request
+2026/12/03 17:48:29 INF [RTSP] [conn 127.0.0.1:56578] opened
+2026/12/03 17:48:29 INF [RTSP] [conn 127.0.0.1:56578] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:29 INF [RTSP] [conn 127.0.0.1:56579] opened
+2026/12/03 17:48:29 INF [RTSP] [conn 127.0.0.1:56579] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:29 INF [RTSP] [conn 127.0.0.1:56580] opened
+2026/12/03 17:48:29 INF [RTSP] [conn 127.0.0.1:56580] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:29 INF [RTSP] [conn 127.0.0.1:56581] opened
+2026/12/03 17:48:29 INF [RTSP] [conn 127.0.0.1:56581] closed: invalid HTTP request
+2026/12/03 17:48:29 INF [RTSP] [conn 127.0.0.1:56582] opened
+2026/12/03 17:48:29 INF [RTSP] [conn 127.0.0.1:56582] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:29 INF [RTSP] [conn 127.0.0.1:56583] opened
+2026/12/03 17:48:29 INF [RTSP] [conn 127.0.0.1:56583] closed: invalid HTTP request
+2026/12/03 17:48:29 INF [RTSP] [conn 127.0.0.1:56584] opened
+2026/12/03 17:48:29 INF [RTSP] [conn 127.0.0.1:56584] closed: invalid HTTP request
+2026/12/03 17:48:31 INF [RTSP] [conn 127.0.0.1:56586] opened
+2026/12/03 17:48:31 INF [RTSP] [conn 127.0.0.1:56586] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:31 INF [RTSP] [conn 127.0.0.1:56587] opened
+2026/12/03 17:48:31 INF [RTSP] [conn 127.0.0.1:56587] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:31 INF [RTSP] [conn 127.0.0.1:56588] opened
+2026/12/03 17:48:31 INF [RTSP] [conn 127.0.0.1:56588] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:31 INF [RTSP] [conn 127.0.0.1:56589] opened
+2026/12/03 17:48:31 INF [RTSP] [conn 127.0.0.1:56589] closed: invalid HTTP request
+2026/12/03 17:48:31 INF [RTSP] [conn 127.0.0.1:56590] opened
+2026/12/03 17:48:31 INF [RTSP] [conn 127.0.0.1:56590] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:31 INF [RTSP] [conn 127.0.0.1:56591] opened
+2026/12/03 17:48:31 INF [RTSP] [conn 127.0.0.1:56591] closed: invalid HTTP request
+2026/12/03 17:48:31 INF [RTSP] [conn 127.0.0.1:56592] opened
+2026/12/03 17:48:31 INF [RTSP] [conn 127.0.0.1:56592] closed: invalid HTTP request
+2026/12/03 17:48:32 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:48:33 INF [RTSP] [conn 127.0.0.1:56594] opened
+2026/12/03 17:48:33 INF [RTSP] [conn 127.0.0.1:56594] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:33 INF [RTSP] [conn 127.0.0.1:56595] opened
+2026/12/03 17:48:33 INF [RTSP] [conn 127.0.0.1:56595] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:33 INF [RTSP] [conn 127.0.0.1:56596] opened
+2026/12/03 17:48:33 INF [RTSP] [conn 127.0.0.1:56596] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:33 INF [RTSP] [conn 127.0.0.1:56597] opened
+2026/12/03 17:48:33 INF [RTSP] [conn 127.0.0.1:56597] closed: invalid HTTP request
+2026/12/03 17:48:33 INF [RTSP] [conn 127.0.0.1:56598] opened
+2026/12/03 17:48:33 INF [RTSP] [conn 127.0.0.1:56598] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:33 INF [RTSP] [conn 127.0.0.1:56599] opened
+2026/12/03 17:48:33 INF [RTSP] [conn 127.0.0.1:56599] closed: invalid HTTP request
+2026/12/03 17:48:33 INF [RTSP] [conn 127.0.0.1:56600] opened
+2026/12/03 17:48:33 INF [RTSP] [conn 127.0.0.1:56600] closed: invalid HTTP request
+2026/12/03 17:48:35 INF [RTSP] [conn 127.0.0.1:56602] opened
+2026/12/03 17:48:35 INF [RTSP] [conn 127.0.0.1:56602] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:36 INF [RTSP] [conn 127.0.0.1:56603] opened
+2026/12/03 17:48:36 INF [RTSP] [conn 127.0.0.1:56603] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:36 INF [RTSP] [conn 127.0.0.1:56604] opened
+2026/12/03 17:48:36 INF [RTSP] [conn 127.0.0.1:56604] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:36 INF [RTSP] [conn 127.0.0.1:56605] opened
+2026/12/03 17:48:36 INF [RTSP] [conn 127.0.0.1:56605] closed: invalid HTTP request
+2026/12/03 17:48:36 INF [RTSP] [conn 127.0.0.1:56606] opened
+2026/12/03 17:48:36 INF [RTSP] [conn 127.0.0.1:56606] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:36 INF [RTSP] [conn 127.0.0.1:56607] opened
+2026/12/03 17:48:36 INF [RTSP] [conn 127.0.0.1:56607] closed: invalid HTTP request
+2026/12/03 17:48:36 INF [RTSP] [conn 127.0.0.1:56608] opened
+2026/12/03 17:48:36 INF [RTSP] [conn 127.0.0.1:56608] closed: invalid HTTP request
+2026/12/03 17:48:38 INF [RTSP] [conn 127.0.0.1:56610] opened
+2026/12/03 17:48:38 INF [RTSP] [conn 127.0.0.1:56610] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:38 INF [RTSP] [conn 127.0.0.1:56611] opened
+2026/12/03 17:48:38 INF [RTSP] [conn 127.0.0.1:56611] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:38 INF [RTSP] [conn 127.0.0.1:56612] opened
+2026/12/03 17:48:38 INF [RTSP] [conn 127.0.0.1:56612] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:38 INF [RTSP] [conn 127.0.0.1:56613] opened
+2026/12/03 17:48:38 INF [RTSP] [conn 127.0.0.1:56613] closed: invalid HTTP request
+2026/12/03 17:48:38 INF [RTSP] [conn 127.0.0.1:56614] opened
+2026/12/03 17:48:38 INF [RTSP] [conn 127.0.0.1:56614] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:38 INF [RTSP] [conn 127.0.0.1:56615] opened
+2026/12/03 17:48:38 INF [RTSP] [conn 127.0.0.1:56615] closed: invalid HTTP request
+2026/12/03 17:48:38 INF [RTSP] [conn 127.0.0.1:56616] opened
+2026/12/03 17:48:38 INF [RTSP] [conn 127.0.0.1:56616] closed: invalid HTTP request
+2026/12/03 17:48:39 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:48:40 INF [RTSP] [conn 127.0.0.1:56619] opened
+2026/12/03 17:48:40 INF [RTSP] [conn 127.0.0.1:56619] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:40 INF [RTSP] [conn 127.0.0.1:56620] opened
+2026/12/03 17:48:40 INF [RTSP] [conn 127.0.0.1:56620] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:40 INF [RTSP] [conn 127.0.0.1:56621] opened
+2026/12/03 17:48:40 INF [RTSP] [conn 127.0.0.1:56621] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:40 INF [RTSP] [conn 127.0.0.1:56622] opened
+2026/12/03 17:48:40 INF [RTSP] [conn 127.0.0.1:56622] closed: invalid HTTP request
+2026/12/03 17:48:40 INF [RTSP] [conn 127.0.0.1:56623] opened
+2026/12/03 17:48:40 INF [RTSP] [conn 127.0.0.1:56623] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:40 INF [RTSP] [conn 127.0.0.1:56624] opened
+2026/12/03 17:48:40 INF [RTSP] [conn 127.0.0.1:56624] closed: invalid HTTP request
+2026/12/03 17:48:40 INF [RTSP] [conn 127.0.0.1:56625] opened
+2026/12/03 17:48:40 INF [RTSP] [conn 127.0.0.1:56625] closed: invalid HTTP request
+2026/12/03 17:48:42 INF [RTSP] [conn 127.0.0.1:56632] opened
+2026/12/03 17:48:42 INF [RTSP] [conn 127.0.0.1:56632] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:42 INF [RTSP] [conn 127.0.0.1:56633] opened
+2026/12/03 17:48:42 INF [RTSP] [conn 127.0.0.1:56633] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:42 INF [RTSP] [conn 127.0.0.1:56634] opened
+2026/12/03 17:48:42 INF [RTSP] [conn 127.0.0.1:56634] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:42 INF [RTSP] [conn 127.0.0.1:56635] opened
+2026/12/03 17:48:42 INF [RTSP] [conn 127.0.0.1:56635] closed: invalid HTTP request
+2026/12/03 17:48:42 INF [RTSP] [conn 127.0.0.1:56636] opened
+2026/12/03 17:48:42 INF [RTSP] [conn 127.0.0.1:56636] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:42 INF [RTSP] [conn 127.0.0.1:56637] opened
+2026/12/03 17:48:42 INF [RTSP] [conn 127.0.0.1:56637] closed: invalid HTTP request
+2026/12/03 17:48:42 INF [RTSP] [conn 127.0.0.1:56638] opened
+2026/12/03 17:48:42 INF [RTSP] [conn 127.0.0.1:56638] closed: invalid HTTP request
+2026/12/03 17:48:44 INF [RTSP] [conn 127.0.0.1:56640] opened
+2026/12/03 17:48:44 INF [RTSP] [conn 127.0.0.1:56640] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:44 INF [RTSP] [conn 127.0.0.1:56641] opened
+2026/12/03 17:48:44 INF [RTSP] [conn 127.0.0.1:56641] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:44 INF [RTSP] [conn 127.0.0.1:56642] opened
+2026/12/03 17:48:44 INF [RTSP] [conn 127.0.0.1:56642] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:44 INF [RTSP] [conn 127.0.0.1:56643] opened
+2026/12/03 17:48:44 INF [RTSP] [conn 127.0.0.1:56643] closed: invalid HTTP request
+2026/12/03 17:48:44 INF [RTSP] [conn 127.0.0.1:56644] opened
+2026/12/03 17:48:44 INF [RTSP] [conn 127.0.0.1:56644] closed: no stream is available on path 't-0d165c99deb04cf581d3e8f66fd8228f'
+2026/12/03 17:48:44 INF [RTSP] [conn 127.0.0.1:56645] opened
+2026/12/03 17:48:44 INF [RTSP] [conn 127.0.0.1:56645] closed: invalid HTTP request
+2026/12/03 17:48:44 INF [RTSP] [conn 127.0.0.1:56646] opened
+2026/12/03 17:48:44 INF [RTSP] [conn 127.0.0.1:56646] closed: invalid HTTP request
+2026/12/03 17:48:46 ERR [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] dial tcp 192.168.1.20:8654: connectex: No connection could be made because the target machine actively refused it.
+2026/12/03 17:48:46 INF reloading configuration (API request)
+2026/12/03 17:48:46 INF [path t-0d165c99deb04cf581d3e8f66fd8228f] [RTSP source] stopped: path is closing
+2026/12/03 17:59:19 INF [WebRTC] [session a7951c13] closed: peer connection closed
+2026/12/03 17:59:19 INF [WebRTC] [session 35b8de56] closed: peer connection closed
+2026/12/03 18:34:13 INF [WebRTC] [session 751f764a] created by [::1]:58965
+2026/12/03 18:34:13 INF [WebRTC] [session 70df0515] created by [::1]:59168
+2026/12/03 18:34:13 INF [WebRTC] [session 751f764a] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/57596
+2026/12/03 18:34:13 INF [WebRTC] [session 751f764a] is reading from path 'cam1', 1 track (H264)
+2026/12/03 18:34:13 INF [WebRTC] [session 70df0515] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/57600
+2026/12/03 18:34:13 INF [WebRTC] [session 70df0515] is reading from path 'cam2', 1 track (H264)
+2026/12/03 18:34:17 INF [WebRTC] [session 751f764a] closed: peer connection closed
+2026/12/03 18:34:17 INF [WebRTC] [session 70df0515] closed: peer connection closed
+2026/12/03 18:41:23 INF [WebRTC] [session 9d3e803b] created by [::1]:60583
+2026/12/03 18:41:23 INF [WebRTC] [session a4338dcf] created by [::1]:63509
+2026/12/03 18:41:23 INF [WebRTC] [session 9d3e803b] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/58831
+2026/12/03 18:41:23 INF [WebRTC] [session 9d3e803b] is reading from path 'cam1', 1 track (H264)
+2026/12/03 18:41:23 INF [WebRTC] [session a4338dcf] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/58835
+2026/12/03 18:41:23 INF [WebRTC] [session a4338dcf] is reading from path 'cam2', 1 track (H264)
+2026/12/03 18:41:24 INF [WebRTC] [session 9d3e803b] closed: peer connection closed
+2026/12/03 18:41:24 INF [WebRTC] [session a4338dcf] closed: peer connection closed
+2026/12/03 18:43:57 INF [WebRTC] [session 526ce58d] created by [::1]:56228
+2026/12/03 18:43:57 INF [WebRTC] [session 692d6826] created by [::1]:58973
+2026/12/03 18:43:57 INF [WebRTC] [session 526ce58d] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/57904
+2026/12/03 18:43:57 INF [WebRTC] [session 526ce58d] is reading from path 'cam1', 1 track (H264)
+2026/12/03 18:43:57 INF [WebRTC] [session 692d6826] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/57908
+2026/12/03 18:43:57 INF [WebRTC] [session 692d6826] is reading from path 'cam2', 1 track (H264)
+2026/12/03 18:43:58 INF [WebRTC] [session 526ce58d] closed: peer connection closed
+2026/12/03 18:43:58 INF [WebRTC] [session 692d6826] closed: peer connection closed
+2026/12/03 18:44:02 INF [WebRTC] [session ccb9c349] created by [::1]:58973
+2026/12/03 18:44:02 INF [WebRTC] [session 6647cf23] created by [::1]:56228
+2026/12/03 18:44:02 INF [WebRTC] [session ccb9c349] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/57912
+2026/12/03 18:44:02 INF [WebRTC] [session ccb9c349] is reading from path 'cam1', 1 track (H264)
+2026/12/03 18:44:02 INF [WebRTC] [session 6647cf23] peer connection established, local candidate: host/udp/192.168.1.20/8189, remote candidate: prflx/udp/192.168.1.20/57916
+2026/12/03 18:44:02 INF [WebRTC] [session 6647cf23] is reading from path 'cam2', 1 track (H264)
