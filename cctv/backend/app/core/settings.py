@@ -1,0 +1,64 @@
+"""Extended application settings for the SaaS platform.
+Reads only from environment variables — no secrets in source code.
+Extends the existing config.py Settings without replacing it.
+"""
+from __future__ import annotations
+
+import os
+from functools import lru_cache
+
+from dotenv import load_dotenv
+from pydantic import field_validator
+from pydantic_settings import BaseSettings
+
+from ..config import BACKEND_DIR
+
+load_dotenv(BACKEND_DIR / ".env")
+
+
+class SaaSSettings(BaseSettings):
+    # PostgreSQL
+    database_url: str = os.getenv(
+        "DATABASE_URL", "postgresql+asyncpg://texavision:texavision@localhost:5432/texavision"
+    )
+    database_url_sync: str = os.getenv(
+        "DATABASE_URL_SYNC", "postgresql+psycopg2://texavision:texavision@localhost:5432/texavision"
+    )
+
+    # JWT
+    secret_key: str = os.getenv("SECRET_KEY", "CHANGE_ME_BEFORE_PRODUCTION_USE_32_CHARS_MIN")
+    algorithm: str = "HS256"
+    access_token_expire_minutes: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "60"))
+    refresh_token_expire_days: int = int(os.getenv("REFRESH_TOKEN_EXPIRE_DAYS", "7"))
+
+    # Camera credential encryption (Fernet). Comma-separated; the FIRST key encrypts, all keys decrypt (rotation).
+    # If unset, a key is derived from SECRET_KEY (works, but rotating SECRET_KEY then orphans stored camera passwords).
+    credential_encryption_keys: str = os.getenv("CREDENTIAL_ENCRYPTION_KEY", "")
+
+    # Valkey / Redis
+    valkey_url: str = os.getenv("VALKEY_URL", "redis://localhost:6379/0")
+
+    # App
+    environment: str = os.getenv("ENVIRONMENT", "development")
+    debug: bool = os.getenv("DEBUG", "0") == "1"
+
+    # Email (SMTP — free, no paid service)
+    smtp_host: str = os.getenv("SMTP_HOST", "")
+    smtp_port: int = int(os.getenv("SMTP_PORT", "587"))
+    smtp_user: str = os.getenv("SMTP_USER", "")
+    smtp_password: str = os.getenv("SMTP_PASSWORD", "")
+    smtp_from: str = os.getenv("SMTP_FROM", "noreply@texavision.local")
+
+    @field_validator("secret_key")
+    @classmethod
+    def _check_secret(cls, v: str) -> str:
+        if v == "CHANGE_ME_BEFORE_PRODUCTION_USE_32_CHARS_MIN" and os.getenv("ENVIRONMENT") == "production":
+            raise ValueError("SECRET_KEY must be set in production")
+        return v
+
+    model_config = {"env_file": str(BACKEND_DIR / ".env"), "extra": "ignore"}
+
+
+@lru_cache
+def get_saas_settings() -> SaaSSettings:
+    return SaaSSettings()

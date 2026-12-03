@@ -1,0 +1,75 @@
+// Client for the multi-tenant /api/v1 backend. Access token lives in memory; the refresh token in sessionStorage
+// (cleared when the tab closes). On a 401 the access token is refreshed once (refresh tokens rotate server-side).
+const RK = 'tv_refresh'
+const NO_REFRESH = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/logout']  // /auth/me DOES refresh
+let access = null
+let refreshing = null
+
+export const hasSession = () => !!(access || sessionStorage.getItem(RK))
+export function setTokens(t) { access = t.access_token; sessionStorage.setItem(RK, t.refresh_token) }
+export function clearSession() { access = null; sessionStorage.removeItem(RK) }
+
+async function raw(path, opts = {}) {
+  const headers = { ...(opts.headers || {}) }
+  if (opts.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json'
+  if (access) headers.Authorization = `Bearer ${access}`
+  return fetch(`/api/v1${path}`, { cache: 'no-store', ...opts, headers })
+}
+
+async function refresh() {
+  const rt = sessionStorage.getItem(RK)
+  if (!rt) throw new Error('Not signed in')
+  refreshing ??= fetch('/api/v1/auth/refresh', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: rt }),
+  }).then(async (r) => {
+    if (!r.ok) { clearSession(); throw new Error('Session expired') }
+    setTokens(await r.json())
+  }).finally(() => { refreshing = null })
+  return refreshing
+}
+
+async function call(path, opts) {
+  let r = await raw(path, opts)
+  if (r.status === 401 && sessionStorage.getItem(RK) && !NO_REFRESH.includes(path)) {
+    await refresh()
+    r = await raw(path, opts)
+  }
+  if (!r.ok) {
+    let msg = `${r.status} ${r.statusText}`
+    try {
+      const d = await r.json()
+      msg = typeof d.detail === 'string' ? d.detail : Array.isArray(d.detail) ? d.detail.map((x) => x.msg).join('; ') : msg
+    } catch { /* non-JSON error body */ }
+    const e = new Error(msg); e.status = r.status; throw e
+  }
+  return r.status === 204 ? null : r.json()
+}
+
+const body = (o) => ({ body: JSON.stringify(o) })
+
+export async function login(email, password) {
+  const r = await call('/auth/login', { method: 'POST', ...body({ email, password }) })
+  setTokens(r); return r
+}
+export async function register(form) {
+  const r = await call('/auth/register', { method: 'POST', ...body(form) })
+  setTokens(r); return r
+}
+export const me = () => call('/auth/me')
+export async function logout() {
+  const rt = sessionStorage.getItem(RK)
+  try { if (rt) await call('/auth/logout', { method: 'POST', ...body({ refresh_token: rt }) }) } catch { /* ignore */ }
+  clearSession()
+}
+
+export const listCameras = () => call('/cameras?limit=200')
+export const brands = () => call('/cameras/brands')
+export const createCamera = (c) => call('/cameras', { method: 'POST', ...body(c) })
+export const deleteCamera = (id) => call(`/cameras/${id}`, { method: 'DELETE' })
+export const testNewCamera = (c) => call('/cameras/test', { method: 'POST', ...body(c) })
+export const testCamera = (id) => call(`/cameras/${id}/test`, { method: 'POST' })
+export const discover = () => call('/cameras/discover', { method: 'POST', ...body({ timeout_seconds: 3 }) })
+export const reconnectCamera = (id) => call(`/cameras/${id}/reconnect`, { method: 'POST' })
+export const streamInfo = (id) => call(`/cameras/${id}/stream`)
+export const detections = (id) => call(`/cameras/${id}/detections`)
+export const setCameraDetection = (id, on) => call(`/cameras/${id}/detection?enabled=${on}`, { method: 'POST' })
