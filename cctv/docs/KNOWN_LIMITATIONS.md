@@ -15,6 +15,7 @@
 - Camera-offline "since" = `last_seen_at` (or last update); the platform has no separate outage-start column.
 - Analytics are computed from occupancy transitions on request (capped to 366 days); no pre-aggregated tables/caching.
 - Plans copy camera/user limits to the organization at assignment; editing a plan's camera/user limits now propagates to current subscribers, but a manual PATCH of an organization's limits can still diverge from its plan until the next plan edit/renewal. Expiry notices are in-app only (no e-mail).
+- **Payments:** an offline ledger exists (Super Admin records bank transfer/cash/cheque/UPI receipts, audited, optional renewal); it verifies nothing and collects nothing.
 - **Payment gateway: NOT implemented (external dependency).** No provider has been approved and no sandbox/live credentials exist, so nothing collects money and no payment is ever recorded as successful. Subscriptions are assigned/renewed by the Super Admin. When a provider is chosen (e.g. Stripe or Razorpay - a business decision), the plan is: hosted checkout session per plan, a signed webhook endpoint (`checkout.completed`/`invoice.paid`/`payment_failed`) that is the ONLY thing allowed to mark a `payments` row paid and call the existing renew logic, idempotency keys, and provider secrets in `.env`. The `payments` table and renew/expiry logic already exist. Needs: provider account, API/webhook secrets, currency/tax decisions.
 - Super Admin accounts must be created in the database (no UI/registration path, by design).
 - Frontend uses plain JSX + custom CSS (not TypeScript/Tailwind) to keep the existing codebase style; there are no frontend unit tests, only the external E2E script.
@@ -26,3 +27,10 @@
 - Old secrets remain in the scratchpad backup `env.backup.pre-pgrotate` (not in the repo); delete when no longer needed.
 - ~30 test organizations created by E2E runs remain in the real `texavision` database (not deleted by policy).
 - `frontend/dist` was rebuilt for Phase 7; the previous build is kept in `frontend/dist.bak-before-phase7` (git-ignored).
+
+## Added in Phase C (2026-12-04)
+- Metrics are per process and Super-Admin-only; there is no alerting/dashboard stack (Prometheus/Grafana) shipped.
+- Occupancy-record retention is a manual CLI (dry run by default); no automatic purge. Scheduled backups need the owner to run `scripts\schedule-backup.ps1` (or cron on Linux).
+- CI workflow is untested until it runs on GitHub; Docker steps in it need a runner with Docker (GitHub's hosted runners have it).
+- TLS private keys that were committed earlier stay in git history; treat them as exposed and do not reuse them.
+- Password reset needs `APP_BASE_URL` in production; no 2FA / e-mail verification.

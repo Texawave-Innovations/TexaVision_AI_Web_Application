@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ActionStatus, Badge, Empty, ErrorBox, Loading, Modal, Notice, Pager, Stat, fmtDate, can, useAction, useAsync } from '../../components/ui.jsx'
 import {
-  assignSubscription, createPlan, legacyCameras, linkLegacyCamera, listPlans, renewSubscription, orgDetail, orgSubscriptions, platformAudit, platformStats, platformUsage,
+  assignSubscription, createPlan, legacyCameras, linkLegacyCamera, listPlans, orgPayments, recordPayment, renewSubscription, orgDetail, orgSubscriptions, platformAudit, platformStats, platformUsage,
   reactivateOrg, suspendOrg, updateOrgLimits, updatePlan, updateSubscription,
 } from '../../lib/api/platform.js'
 import './platform.css'
@@ -112,6 +112,7 @@ function OrgModal({ id, plans, onClose, onChanged }) {
           ) : <Empty>This organization has no subscription.</Empty>}
           <AssignForm id={id} plans={plans} onDone={refresh} />
           {sub && <RenewForm id={id} onDone={refresh} />}
+          {sub && <PaymentsSection id={id} onDone={refresh} />}
           {sub && <SubEditForm key={sub.id + sub.stored_status} id={id} sub={sub} onDone={refresh} />}
           <LimitsForm key={`${o.max_cameras}-${o.max_users}`} id={id} org={o} onDone={refresh} />
           <h4>Subscription history</h4>
@@ -161,6 +162,41 @@ function AssignForm({ id, plans, onDone }) {
       <ActionStatus st={st} clear={clear} />
       <button type="submit" disabled={st.busy || !planId}>{st.busy ? 'Assigning…' : 'Assign plan'}</button>
     </form>)
+}
+
+function PaymentsSection({ id, onDone }) {
+  const list = useAsync(() => orgPayments(id), [id])
+  const [f, setF] = useState({ amount: '', currency: 'USD', method: 'bank_transfer', reference: '', extend: '' })
+  const [run, st, clear] = useAction()
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
+  const submit = async (e) => {
+    e.preventDefault()
+    const b = { amount: Number(f.amount), currency: f.currency.toUpperCase(), method: f.method, reference: f.reference.trim() }
+    if (f.extend) b.extend_days = Number(f.extend)
+    const r = await run(() => recordPayment(id, b), 'Payment recorded')
+    if (r) { setF({ ...f, amount: '', reference: '', extend: '' }); list.reload(); onDone() }
+  }
+  return (
+    <div>
+      <h4>Payments (recorded manually)</h4>
+      <Notice kind="warn">No payment gateway is connected. Record only money you have actually received (bank transfer, cash, cheque, UPI); nothing is verified or collected here.</Notice>
+      {list.loading && !list.data ? <Loading /> : !list.data?.length ? <Empty>No payments recorded.</Empty> : (
+        <div className="table-wrap"><table className="tbl">
+          <thead><tr><th>Paid</th><th>Amount</th><th>Method</th><th>Reference</th></tr></thead>
+          <tbody>{list.data.map((p) => <tr key={p.id}><td>{fmtDate(p.paid_at)}</td><td>{money(p.amount)} {p.currency}</td><td>{p.method}</td><td>{p.reference}</td></tr>)}</tbody>
+        </table></div>)}
+      <form className="pl-form" onSubmit={submit} aria-label="Record payment">
+        <div className="fields">
+          <label>Amount<input type="number" min="0.01" step="0.01" required value={f.amount} onChange={set('amount')} /></label>
+          <label>Currency<input maxLength={3} required value={f.currency} onChange={set('currency')} /></label>
+          <label>Method<select value={f.method} onChange={set('method')}>{['bank_transfer', 'cash', 'cheque', 'upi', 'other'].map((m) => <option key={m} value={m}>{m}</option>)}</select></label>
+          <label>Reference / receipt no.<input required maxLength={255} value={f.reference} onChange={set('reference')} /></label>
+          <label>Extend subscription by (days, optional)<input type="number" min="1" max="3650" value={f.extend} onChange={set('extend')} /></label>
+        </div>
+        <ActionStatus st={st} clear={clear} />
+        <button type="submit" disabled={st.busy || !(Number(f.amount) > 0) || !f.reference.trim()}>{st.busy ? 'Recording…' : 'Record payment'}</button>
+      </form>
+    </div>)
 }
 
 function RenewForm({ id, onDone }) {

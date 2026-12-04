@@ -1,5 +1,5 @@
 // Minimal WHEP (WebRTC-HTTP Egress Protocol) client for MediaMTX.
-export async function startWhep(url, videoEl, onState) {
+export async function startWhep(url, videoEl, onState, token) {
   const pc = new RTCPeerConnection({ iceServers: [] })
   pc.addTransceiver('video', { direction: 'recvonly' })
   pc.addTransceiver('audio', { direction: 'recvonly' })
@@ -13,7 +13,7 @@ export async function startWhep(url, videoEl, onState) {
     const t = setTimeout(resolve, 1500)
     pc.onicegatheringstatechange = () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); resolve() } }
   })
-  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/sdp' }, body: pc.localDescription.sdp })
+  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/sdp', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: pc.localDescription.sdp })
   if (!res.ok) { pc.close(); throw new Error(`WHEP ${res.status}`) }
   await pc.setRemoteDescription({ type: 'answer', sdp: await res.text() })
   return pc

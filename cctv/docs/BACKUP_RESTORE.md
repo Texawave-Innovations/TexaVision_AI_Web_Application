@@ -17,3 +17,6 @@ After restoring an older dump run `alembic upgrade head`.
 Backup of the live database succeeded (dump ~115 KB). Restore into the scratch database `texavision_test` succeeded (28 organizations, matching the source). Creating a brand-new target database failed because the `texavision` role lacks `CREATEDB` - the script now reports this clearly; create the target as admin first.
 
 Fresh-database restore WAS then verified on an isolated throwaway PostgreSQL 16 instance (separate data directory and port, the live server untouched): a new dump (`backups\\texavision_<timestamp>.dump`) was restored into a brand-new database and all 24 table row counts matched the live database, `alembic_version` 0007.
+
+## Scheduling and verification (added)
+`scripts\backup-db.ps1` now lists the archive after writing it and fails if it is unreadable. Daily automatic backups: `powershell -File scripts\schedule-backup.ps1 -Time 02:30 -Keep 14` (add `-WhatIf` to preview, `-Remove` to delete the task). The script prunes only `texavision_*.dump` files beyond `-Keep`.

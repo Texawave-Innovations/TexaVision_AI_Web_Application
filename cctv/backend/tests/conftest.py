@@ -23,3 +23,14 @@ def _no_real_smtp(monkeypatch):
     """Tests must never read the real .env SMTP login or send mail. Tests that need SMTP set their own config."""
     import app.notifications.mailer as mailer
     monkeypatch.setattr(mailer, "load_config", lambda: None)
+
+
+@pytest.fixture(autouse=True)
+def _fresh_limiters():
+    """Throttles are per process; every test starts clean and registration is effectively unlimited unless a test lowers it."""
+    from app.core import ratelimit as rl
+    for lim in (rl.login_limiter, rl.register_limiter, rl.forgot_limiter, rl.reset_limiter):
+        lim._fails.clear()
+    rl.register_limiter.max = 10_000
+    yield
+    rl.register_limiter.max = 5

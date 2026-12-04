@@ -12,7 +12,7 @@ from ....config import Settings
 from ....camera_integration.runtime import path_name
 from ....camera_integration.service import ConnParams, resolve_and_probe
 from ....camera_integration.source import TargetRejected, resolve_host
-from ....core import audit, quota, vault
+from ....core import audit, media, quota, vault
 from ....core.deps import DbSession, OrgId, perm
 from ....core.exceptions import ConflictError, NotFoundError, ServiceUnavailableError, ValidationError
 from ....models.auth import User
@@ -252,17 +252,19 @@ async def camera_health(camera_id: uuid.UUID, request: Request, db: DbSession, o
 
 
 @router.get("/{camera_id}/stream")
-async def stream(camera_id: uuid.UUID, request: Request, db: DbSession, org_id: OrgId, _: User = perm("cameras.read")):
-    """WHEP URL only while the camera is genuinely LIVE. (Per-viewer MediaMTX stream auth is a Phase 9 item; the
-    path name is an unguessable UUID until then.)"""
+async def stream(camera_id: uuid.UUID, request: Request, db: DbSession, org_id: OrgId, user: User = perm("cameras.read")):
+    """WHEP URL + short-lived playback token, only while the camera is genuinely LIVE. MediaMTX itself enforces the token
+    (see core/media.py)."""
     cam = await _get(db, org_id, camera_id)
     rt = _rt(request)
     info = rt.info(cam.id) if rt else {"state": "OFFLINE"}
     live = info.get("state") == "LIVE"
     port = Settings().webrtc_port
     path = cam.legacy_camera_id or path_name(cam.id)      # a bridged camera is watched through the original MediaMTX path
-    return {"id": cam.id, "state": info.get("state"), "available": live,
-            "whep_url": f"http://{request.url.hostname}:{port}/{path}/whep" if live else None}
+    out = {"id": cam.id, "state": info.get("state"), "available": live, "whep_url": None, "token": None}
+    if live:                                   # MediaMTX only serves this path to a holder of this short-lived token
+        out.update(media.playback(request, user, path, port))
+    return out
 
 
 @router.get("/{camera_id}/detections")

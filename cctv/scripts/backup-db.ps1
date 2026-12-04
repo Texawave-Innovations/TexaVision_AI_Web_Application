@@ -21,5 +21,12 @@ $env:PGPASSWORD = [System.Uri]::UnescapeDataString($m['p'])
 try { & $pgdump -h $m['h'] -p $port -U ([System.Uri]::UnescapeDataString($m['u'])) -d $m['d'] -Fc --no-owner -f $file }
 finally { Remove-Item Env:\PGPASSWORD -ErrorAction SilentlyContinue }
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path $file)) { throw 'pg_dump failed' }
+# Verify the archive is readable (catalogue listing): a corrupt or empty dump fails here instead of at restore time.
+$pgrestore = Join-Path (Split-Path -Parent $pgdump) 'pg_restore.exe'
+if (Test-Path $pgrestore) {
+    $items = & $pgrestore -l $file 2>$null
+    if ($LASTEXITCODE -ne 0 -or -not $items -or ($items | Measure-Object).Count -lt 10) { throw "Backup verification FAILED for $file" }
+    Write-Host ("Verified: archive lists {0} entries." -f ($items | Measure-Object).Count)
+}
 Write-Host ("Backup written: {0} ({1:N0} bytes)" -f $file, (Get-Item $file).Length)
 Get-ChildItem $OutDir -Filter 'texavision_*.dump' | Sort-Object LastWriteTime -Descending | Select-Object -Skip $Keep | Remove-Item -Force

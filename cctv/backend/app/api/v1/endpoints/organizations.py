@@ -43,6 +43,16 @@ async def current_subscription(db: DbSession, org_id: OrgId, _: User = perm("org
             "usage": used}
 
 
+@router.get("/organizations/current/payments")
+async def current_payments(db: DbSession, org_id: OrgId, _: User = perm("org.manage")):
+    """The organization's own payment history (read-only; payments are recorded by the platform operator)."""
+    from ....models.platform import Payment, Subscription
+    rows = (await db.execute(select(Payment).join(Subscription, Subscription.id == Payment.subscription_id)
+                             .where(Subscription.organization_id == org_id).order_by(Payment.created_at.desc()))).scalars().all()
+    return [{"id": p.id, "amount": float(p.amount), "currency": p.currency, "method": p.method, "reference": p.reference,
+             "paid_at": p.paid_at} for p in rows]
+
+
 @router.patch("/organizations/current", response_model=OrganizationRead)
 async def update_current_org(body: OrganizationUpdate, request: Request, db: DbSession, org_id: OrgId,
                              actor: User = perm("org.manage")):

@@ -22,7 +22,7 @@ export default function LiveTile({ cam, onDelete, onTest, overlay = null, extra 
       try {
         const s = await streamInfo(cam.id)
         if (!s.available || cancelled) return
-        pc = await startWhep(s.whep_url, videoRef.current, (st) => !cancelled && setPlayerState(st))
+        pc = await startWhep(s.whep_url, videoRef.current, (st) => !cancelled && setPlayerState(st), s.token)
         setPlayerError(null)
       } catch (e) { if (!cancelled) setPlayerError(`Playback failed: ${e.message}`) }
     })()

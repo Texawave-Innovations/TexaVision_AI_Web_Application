@@ -123,3 +123,29 @@ class SuspendBody(BaseModel):
 
 class SubscriptionRenew(BaseModel):
     duration_days: int = Field(ge=1, le=3650)
+
+
+OFFLINE_METHODS = ("bank_transfer", "cash", "cheque", "upi", "other")
+
+
+class PaymentCreate(BaseModel):
+    """A payment the operator RECEIVED outside the platform (no gateway exists). The operator is accountable: the actor is audited."""
+    amount: float = Field(gt=0, le=100_000_000)
+    currency: str = Field(default="USD", min_length=3, max_length=3, pattern="^[A-Za-z]{3}$")
+    method: Literal["bank_transfer", "cash", "cheque", "upi", "other"]
+    reference: str = Field(min_length=1, max_length=255)                  # bank reference / receipt number: required for the audit trail
+    paid_at: datetime | None = None
+    notes: str | None = Field(default=None, max_length=1000)
+    extend_days: int | None = Field(default=None, ge=1, le=3650)         # optionally renew the subscription for this payment
+
+
+class PaymentRead(BaseModel):
+    id: uuid.UUID
+    subscription_id: uuid.UUID
+    amount: float
+    currency: str
+    method: str
+    reference: str | None
+    paid_at: datetime | None
+    notes: str | None
+    recorded_at: datetime

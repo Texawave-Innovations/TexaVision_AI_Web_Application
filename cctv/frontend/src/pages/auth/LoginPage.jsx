@@ -1,16 +1,18 @@
 import { useState } from 'react'
-import { login, register } from '../../lib/saasApi.js'
+import { forgotPassword, login, register } from '../../lib/saasApi.js'
 
-export default function LoginPage({ onDone }) {
+export default function LoginPage({ onDone, note }) {
   const [mode, setMode] = useState('login')
   const [f, setF] = useState({ company_name: '', full_name: '', email: '', password: '' })
   const [err, setErr] = useState(null)
   const [busy, setBusy] = useState(false)
+  const [info, setInfo] = useState(null)
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
 
   const submit = async (e) => {
     e.preventDefault(); setBusy(true); setErr(null)
     try {
+      if (mode === 'forgot') { const r = await forgotPassword(f.email); setInfo(r.detail); setBusy(false); return }
       if (mode === 'login') await login(f.email, f.password)
       else await register(f)
       onDone()
@@ -20,18 +22,21 @@ export default function LoginPage({ onDone }) {
 
   return (
     <form className="panel auth" onSubmit={submit}>
-      <h2>{mode === 'login' ? 'Sign in' : 'Create your organization'}</h2>
+      <h2>{mode === 'login' ? 'Sign in' : mode === 'forgot' ? 'Reset your password' : 'Create your organization'}</h2>
+      {note && <p className="sub">{note}</p>}
       {mode === 'register' && <>
         <label>Company name<input value={f.company_name} onChange={set('company_name')} required minLength={2} /></label>
         <label>Your name<input value={f.full_name} onChange={set('full_name')} required /></label>
       </>}
       <label>Email<input type="email" value={f.email} onChange={set('email')} required autoComplete="username" /></label>
-      <label>Password<input type="password" value={f.password} onChange={set('password')} required
-        autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /></label>
-      {err && <div className="banner">{err}</div>}
-      <button type="submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}</button>
-      <button type="button" className="link" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setErr(null) }}>
-        {mode === 'login' ? 'New here? Create an organization' : 'Already have an account? Sign in'}
+      {mode !== 'forgot' && <label>Password<input type="password" value={f.password} onChange={set('password')} required
+        autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /></label>}
+      {err && <div className="banner" role="alert">{err}</div>}
+      {info && <div className="result good" role="status">{info}</div>}
+      <button type="submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : mode === 'forgot' ? 'E-mail me a reset link' : 'Create account'}</button>
+      {mode === 'login' && <button type="button" className="link" onClick={() => { setMode('forgot'); setErr(null); setInfo(null) }}>Forgot your password?</button>}
+      <button type="button" className="link" onClick={() => { setMode(mode === 'register' ? 'login' : mode === 'forgot' ? 'login' : 'register'); setErr(null); setInfo(null) }}>
+        {mode === 'login' ? 'New here? Create an organization' : mode === 'forgot' ? 'Back to sign in' : 'Already have an account? Sign in'}
       </button>
     </form>
   )

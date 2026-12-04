@@ -17,6 +17,17 @@ playback: no
 metrics: no
 pprof: no
 
+# ---- Authentication (secure video) -----------------------------------------------------------------
+# Every publish/read is authorized by the backend. Browsers need a short-lived token from the signed-in API; only loopback RTSP
+# (the backend's own ffmpeg publishers and detector) is allowed without one. If the backend is down, MediaMTX denies access.
+# Override the address with MTX_AUTHHTTPADDRESS (e.g. in Docker: http://backend:8000/api/v1/media/auth).
+authMethod: http
+authHTTPAddress: http://127.0.0.1:8000/api/v1/media/auth
+authHTTPExclude:
+  - action: api
+  - action: metrics
+  - action: pprof
+
 webrtc: yes
 webrtcAddress: :8889
 # The dashboard (port 8000) calls WHEP on this port from another origin.

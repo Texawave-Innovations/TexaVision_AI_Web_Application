@@ -83,6 +83,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="CCTV Stream", lifespan=lifespan)
+from .core.observability import RequestContextMiddleware  # noqa: E402
+app.add_middleware(RequestContextMiddleware)
 app.include_router(router)
 
 try:  # SaaS API is additive; the original CCTV app must keep working if its DB deps are absent

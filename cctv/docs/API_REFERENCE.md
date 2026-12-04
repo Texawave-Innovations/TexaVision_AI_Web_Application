@@ -38,11 +38,14 @@ All `/api/v1` endpoints except those marked **public** require `Authorization: B
 
 | Method | Path | Query parameters | Access |
 |---|---|---|---|
+| POST | `/api/v1/auth/change-password` |  | auth |
+| POST | `/api/v1/auth/forgot-password` |  | auth |
 | POST | `/api/v1/auth/login` |  | public |
 | POST | `/api/v1/auth/logout` |  | public |
 | GET | `/api/v1/auth/me` |  | auth |
 | POST | `/api/v1/auth/refresh` |  | public |
 | POST | `/api/v1/auth/register` |  | public |
+| POST | `/api/v1/auth/reset-password` |  | auth |
 
 ## cameras
 
@@ -80,6 +83,12 @@ All `/api/v1` endpoints except those marked **public** require `Authorization: B
 | GET | `/api/v1/health/db` |  | public |
 | GET | `/api/v1/health/live` |  | public |
 | GET | `/api/v1/health/ready` |  | public |
+
+## media
+
+| Method | Path | Query parameters | Access |
+|---|---|---|---|
+| POST | `/api/v1/media/auth` |  | auth |
 
 ## notifications
 
@@ -127,6 +136,7 @@ All `/api/v1` endpoints except those marked **public** require `Authorization: B
 | PATCH | `/api/v1/departments/{obj_id}` | org_id | auth |
 | GET | `/api/v1/organizations/current` | org_id | auth |
 | PATCH | `/api/v1/organizations/current` | org_id | auth |
+| GET | `/api/v1/organizations/current/payments` | org_id | auth |
 | GET | `/api/v1/organizations/current/subscription` | org_id | auth |
 | GET | `/api/v1/platform/organizations` | limit, offset | auth |
 | PATCH | `/api/v1/platform/organizations/{org_id}` |  | auth |
@@ -141,8 +151,11 @@ All `/api/v1` endpoints except those marked **public** require `Authorization: B
 |---|---|---|---|
 | GET | `/api/v1/platform/audit-logs` | org_id, action, limit, offset | auth |
 | GET | `/api/v1/platform/legacy-cameras` |  | auth |
+| GET | `/api/v1/platform/metrics` |  | auth |
 | GET | `/api/v1/platform/organizations/{org_id}` |  | auth |
 | POST | `/api/v1/platform/organizations/{org_id}/legacy-cameras/{legacy_id}` |  | auth |
+| GET | `/api/v1/platform/organizations/{org_id}/payments` |  | auth |
+| POST | `/api/v1/platform/organizations/{org_id}/payments` |  | auth |
 | POST | `/api/v1/platform/organizations/{org_id}/reactivate` |  | auth |
 | PATCH | `/api/v1/platform/organizations/{org_id}/subscription` |  | auth |
 | POST | `/api/v1/platform/organizations/{org_id}/subscription` |  | auth |

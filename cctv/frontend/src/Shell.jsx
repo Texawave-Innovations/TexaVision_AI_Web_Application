@@ -3,6 +3,7 @@ import App from './App.jsx'
 import NotificationBell from './components/NotificationBell.jsx'
 import { clearSession, hasSession, logout, me } from './lib/saasApi.js'
 import LoginPage from './pages/auth/LoginPage.jsx'
+import { AccountPage, ResetPasswordPage } from './pages/auth/AccountPages.jsx'
 import './saas.css'
 
 const PlatformPage = lazy(() => import('./pages/PlatformPage.jsx'))
@@ -30,7 +31,8 @@ const NAV = [
   { id: 'platform', label: 'Super Admin', org: false, show: (u) => has(u, 'platform.manage'), Page: SuperAdminPage },
 ]
 
-const route = () => (window.location.hash.replace(/^#\/?/, '') || 'local')
+const route = () => (window.location.hash.replace(/^#\/?/, '').split('?')[0] || 'local')
+const hashQuery = () => new URLSearchParams(window.location.hash.split('?')[1] || '')
 
 export default function Shell() {
   const [page, setPage] = useState(route())
@@ -49,15 +51,17 @@ export default function Shell() {
   const items = useMemo(() => (user ? NAV.filter((n) => (isPlatform ? !n.org : true) && n.show(user)) : []), [user, isPlatform])
   const go = (id) => { window.location.hash = `/${id}` }
   const signOut = async () => { await logout(); setUser(null); go('local') }
-  const afterLogin = async () => { await loadMe(); go(page === 'local' || !page ? 'dashboard' : page) }
+  const afterLogin = async () => { await loadMe(); go(page || 'dashboard') }
 
   const current = items.find((n) => n.id === page)
   const fallback = items[0]
 
   let body
-  if (page === 'local') body = <App />
+  if (page === 'reset-password') body = <div className="app"><ResetPasswordPage token={hashQuery().get('token') || ''} onDone={() => go('dashboard')} /></div>
   else if (checking) body = <div className="app"><p className="sub">Loading…</p></div>
-  else if (!user) body = <div className="app"><LoginPage onDone={afterLogin} /></div>
+  else if (!user) body = <div className="app"><LoginPage onDone={afterLogin} note={page === 'local' ? 'Sign in to view the local camera dashboard. Video is protected: only users of the organization a camera is assigned to can watch it.' : undefined} /></div>
+  else if (page === 'local') body = <App />
+  else if (page === 'account') body = <div className="app"><AccountPage /></div>
   else if (!current) {
     body = <div className="app"><div className="banner">That page is not available for your role.
       {fallback && <> <button className="link" onClick={() => go(fallback.id)}>Go to {fallback.label}</button></>}</div></div>
@@ -80,6 +84,7 @@ export default function Shell() {
           <span className="who">
             {!isPlatform && <NotificationBell onOpen={() => go('notifications')} />}
             <span className="who-name">{user.user.full_name}{user.organization_name ? ` · ${user.organization_name}` : ' · Platform'}</span>
+            <button className="link" onClick={() => go('account')}>Account</button>
             <button className="link" onClick={signOut}>Sign out</button>
           </span>
         )}

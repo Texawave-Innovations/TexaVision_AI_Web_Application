@@ -53,6 +53,17 @@ class SaaSSettings(BaseSettings):
     sender_password: str = os.getenv("SENDER_PASSWORD", "")
     smtp_security: str = os.getenv("SMTP_SECURITY", "starttls")   # starttls | ssl | none
 
+    # Account security
+    allow_registration: bool = os.getenv("ALLOW_REGISTRATION", "1").strip().lower() not in ("0", "false", "no", "off")
+    register_max_per_hour: int = int(os.getenv("REGISTER_MAX_PER_HOUR", "5"))        # per client IP
+    app_base_url: str = os.getenv("APP_BASE_URL", "").rstrip("/")                      # used in password-reset e-mail links
+    password_reset_minutes: int = int(os.getenv("PASSWORD_RESET_MINUTES", "30"))
+
+    # Secure video playback (MediaMTX calls /api/v1/media/auth for every publish/read)
+    media_token_seconds: int = int(os.getenv("MEDIA_TOKEN_SECONDS", "60"))
+    # Networks whose RTSP publish/read needs no token (the backend's own ffmpeg publishers and detector). Default: this machine only.
+    media_internal_cidrs: str = os.getenv("MEDIA_INTERNAL_CIDRS", "127.0.0.0/8,::1/128")
+
     @field_validator("secret_key")
     @classmethod
     def _check_secret(cls, v: str) -> str:

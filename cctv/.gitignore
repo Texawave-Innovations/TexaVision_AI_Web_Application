@@ -13,3 +13,8 @@ backups/
 deploy/.env.production
 deploy/certs/
 frontend/dist.bak-before-phase7/
+
+# private keys and runtime logs must never be committed
+*.key
+*.pem
+logs/

@@ -9,6 +9,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Query, Request
+from fastapi.responses import PlainTextResponse
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
@@ -21,12 +22,12 @@ from ....models.cameras import CameraProtocol, CameraRegistry
 from ....models.notifications import Notification, NotificationChannel, NotificationStatus
 from ....models.occupancy import Seat
 from ....models.organization import Organization
-from ....models.platform import PlanTier, Subscription, SubscriptionPlan, SubscriptionStatus
+from ....models.platform import Payment, PlanTier, Subscription, SubscriptionPlan, SubscriptionStatus
 from ....notifications import mailer
 from ....schemas.auth import AuditLogRead
 from ....schemas.common import Page
 from ....schemas.organizations import OrganizationRead
-from ....schemas.platform import (PlanCreate, PlanRead, PlanUpdate, SubscriptionAssign, SubscriptionRead, SubscriptionRenew, SubscriptionUpdate,
+from ....schemas.platform import (PaymentCreate, PaymentRead, PlanCreate, PlanRead, PlanUpdate, SubscriptionAssign, SubscriptionRead, SubscriptionRenew, SubscriptionUpdate,
                                   SuspendBody)
 
 router = APIRouter(prefix="/platform", tags=["platform"])
@@ -281,6 +282,71 @@ async def renew_subscription(org_id: uuid.UUID, body: SubscriptionRenew, request
     out = _sub_read(sub, plan.name if plan else "?")
     await db.commit()
     return out
+
+
+# ---- payments ledger (offline payments recorded by the operator; no payment gateway) ----------------
+def _pay_read(p: Payment) -> PaymentRead:
+    return PaymentRead(id=p.id, subscription_id=p.subscription_id, amount=float(p.amount), currency=p.currency, method=p.method,
+                       reference=p.reference, paid_at=p.paid_at, notes=p.notes, recorded_at=p.created_at)
+
+
+@router.get("/organizations/{org_id}/payments", response_model=list[PaymentRead])
+async def list_payments(org_id: uuid.UUID, db: DbSession, _: User = perm("platform.manage")):
+    await _org(db, org_id)
+    rows = (await db.execute(select(Payment).join(Subscription, Subscription.id == Payment.subscription_id)
+                             .where(Subscription.organization_id == org_id).order_by(Payment.created_at.desc()))).scalars().all()
+    return [_pay_read(p) for p in rows]
+
+
+@router.post("/organizations/{org_id}/payments", response_model=PaymentRead, status_code=201)
+async def record_payment(org_id: uuid.UUID, body: PaymentCreate, request: Request, db: DbSession,
+                         actor: User = perm("platform.manage")):
+    """Record a payment received OUTSIDE the platform (bank transfer, cash, cheque, UPI). Nothing here talks to a payment
+    provider and nothing is ever marked paid automatically; the Super Admin who records it is audited. The same
+    (method, reference) cannot be recorded twice for a subscription. `extend_days` renews the subscription in the same step."""
+    await _org(db, org_id)
+    sub = await quota.current_subscription(db, org_id)
+    if sub is None:
+        raise ConflictError("Assign a plan before recording a payment")
+    if (await db.execute(select(Payment.id).where(Payment.subscription_id == sub.id, Payment.method == body.method,
+                                                  func.lower(Payment.reference) == body.reference.strip().lower()))).first():
+        raise ConflictError("A payment with this method and reference is already recorded")
+    pay = Payment(subscription_id=sub.id, amount=body.amount, currency=body.currency.upper(), method=body.method,
+                  reference=body.reference.strip(), paid_at=body.paid_at or _now(), notes=body.notes)
+    db.add(pay)
+    if body.extend_days:
+        if sub.status in (SubscriptionStatus.CANCELLED, SubscriptionStatus.SUSPENDED):
+            raise ConflictError(f"A {sub.status.value} subscription cannot be renewed; assign a plan instead")
+        base = max(_now(), quota._aware(sub.expires_at) or _now())
+        sub.status, sub.trial_ends_at, sub.cancelled_at = SubscriptionStatus.ACTIVE, None, None
+        sub.expires_at = base + timedelta(days=body.extend_days)
+    await db.flush()
+    await db.refresh(pay)
+    audit.record(db, action="platform.payment_recorded", user=actor, org_id=org_id, resource_type="payment", resource_id=pay.id,
+                 detail=f"{body.method} {body.currency.upper()} {body.amount} ref={body.reference.strip()[:60]}"
+                        + (f" renewed+{body.extend_days}d" if body.extend_days else ""), request=request)
+    out = _pay_read(pay)
+    await db.commit()
+    return out
+
+
+# ---- operations metrics (Prometheus text format) ------------------------------------------------------
+@router.get("/metrics", response_class=PlainTextResponse)
+async def metrics(request: Request, db: DbSession, _: User = perm("platform.manage")):
+    """Request counters/latency (this process) and a few gauges. Super Admin only."""
+    from ....core.observability import METRICS
+    g: dict[str, float] = {}
+    m = getattr(request.app.state, "manager", None)
+    if m is not None:
+        g["cameras_total"] = len(m.cams)
+        g["cameras_live"] = sum(rt.state.value == "LIVE" for rt in m.cams.values())
+    g["organizations_total"] = (await db.execute(select(func.count()).select_from(Organization))).scalar_one()
+    for st in (NotificationStatus.PENDING, NotificationStatus.FAILED):
+        g[f"email_{st.value}"] = (await db.execute(select(func.count()).select_from(Notification).where(
+            Notification.channel == NotificationChannel.EMAIL, Notification.status == st))).scalar_one()
+    g["alert_evaluator_running"] = 1 if getattr(request.app.state, "alert_evaluator", None) else 0
+    g["occupancy_engine_running"] = 1 if getattr(request.app.state, "occupancy_engine", None) else 0
+    return PlainTextResponse(METRICS.render(g), media_type="text/plain; version=0.0.4")
 
 
 # ---- audit trail across all organizations --------------------------------------------------------

@@ -30,3 +30,9 @@ class FailureLimiter:
 
 
 login_limiter = FailureLimiter()
+
+
+# Account-security throttles (per process, like the login limiter).
+register_limiter = FailureLimiter(max_failures=5, window_seconds=3600)      # every registration attempt counts; per client IP
+forgot_limiter = FailureLimiter(max_failures=10, window_seconds=900)        # forgot-password requests per client IP
+reset_limiter = FailureLimiter(max_failures=10, window_seconds=900)         # failed reset-token attempts per client IP

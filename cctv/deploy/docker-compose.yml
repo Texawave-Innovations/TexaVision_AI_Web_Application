@@ -16,7 +16,13 @@ services:
     image: bluenviron/mediamtx:latest
     restart: unless-stopped
     volumes: ["../mediamtx/mediamtx.yml:/mediamtx.yml:ro"]
-    ports: ["8889:8889", "8189:8189/udp"]
+    ports: ["8889:8889", "8189:8189/udp"]          # RTSP (8554) and the API (9997) are NOT published: only this compose network reaches them
+    environment:
+      # Same config file as the native install; these point it at the backend container and listen on the compose network.
+      MTX_AUTHHTTPADDRESS: http://backend:8000/api/v1/media/auth
+      MTX_RTSPADDRESS: ":8554"
+      MTX_APIADDRESS: ":9997"
+    networks: [cctv]
   backend:
     build: { context: .., dockerfile: deploy/Dockerfile }
     restart: unless-stopped
@@ -27,12 +33,18 @@ services:
       DATABASE_URL: postgresql+asyncpg://texavision:${POSTGRES_PASSWORD}@db:5432/texavision
       DATABASE_URL_SYNC: postgresql+psycopg2://texavision:${POSTGRES_PASSWORD}@db:5432/texavision
       MEDIAMTX_API: http://mediamtx:9997
+      MEDIA_INTERNAL_CIDRS: 172.28.0.0/24      # the compose network below: backend -> mediamtx RTSP needs no token
     volumes: [snapshots:/app/backend/data]
     expose: ["8000"]
+    networks: [cctv]
   proxy:
     image: nginx:1.27
     restart: unless-stopped
     depends_on: [backend]
     ports: ["80:80", "443:443"]
     volumes: ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro", "./certs:/etc/nginx/certs:ro"]
+    networks: [cctv]
+networks:
+  cctv:
+    ipam: { config: [{ subnet: 172.28.0.0/24 }] }
 volumes: { pgdata: {}, snapshots: {} }

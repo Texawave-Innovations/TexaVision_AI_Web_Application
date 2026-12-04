@@ -16,7 +16,7 @@ export default function App() {
         const [c, h] = await Promise.all([getCameras(), getHealth()])
         if (!stop) { setCams(c); setHealth(h); setError(null) }
       } catch (e) {
-        if (!stop) setError(`Backend unreachable: ${e.message}`)
+        if (!stop) setError(e.status === 401 ? 'Your session expired. Sign in again.' : `Backend unreachable: ${e.message}`)
       }
     }
     tick()
@@ -35,6 +35,7 @@ export default function App() {
       </header>
       {error && <div className="banner">{error}</div>}
       <main className="grid">
+        {cams.length === 0 && !error && <p className="sub">No cameras are assigned to your account. Ask a platform administrator to link a camera to your organization.</p>}
         {cams.map((c) => <CameraTile key={c.id} cam={c} stale={!!error} />)}
       </main>
     </div>

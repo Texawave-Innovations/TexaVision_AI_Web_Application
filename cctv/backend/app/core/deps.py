@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import uuid
+from datetime import timezone
 from typing import Annotated
 
 import jwt
@@ -19,6 +20,16 @@ from .security import decode_token
 from .tenant import effective_org_id
 
 _bearer = HTTPBearer(auto_error=False)
+
+
+def _utc(dt):
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def password_version(user) -> int:
+    """Milliseconds of the user's last password change (0 if never): embedded in access tokens so a change ends older sessions."""
+    return int(_utc(user.password_changed_at).timestamp() * 1000) if user.password_changed_at else 0
+
 DbSession = Annotated[AsyncSession, Depends(get_db)]
 
 
@@ -39,6 +50,11 @@ async def get_current_user(
     user = (await db.execute(select(User).where(User.id == user_id, User.is_active.is_(True)))).scalar_one_or_none()
     if not user:
         raise UnauthorizedError("User not found or inactive")
+    if "pc" in payload:                          # token carries the password version (ms) it was issued under: must still match
+        if int(payload["pc"]) != password_version(user):
+            raise UnauthorizedError("Session ended by a password change; sign in again")
+    elif user.password_changed_at is not None and int(payload.get("iat", 0)) < int(_utc(user.password_changed_at).timestamp()):
+        raise UnauthorizedError("Session ended by a password change; sign in again")   # tokens issued before this claim existed
     if user.organization_id is not None:
         org = await db.get(Organization, user.organization_id)
         if org is None or not org.is_active:

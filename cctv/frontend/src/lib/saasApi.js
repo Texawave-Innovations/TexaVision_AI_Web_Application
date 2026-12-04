@@ -45,6 +45,14 @@ export async function call(path, opts) {
   return r.status === 204 ? null : r.json()
 }
 
+// Authenticated fetch for non-/api/v1 URLs (the original /api/cameras* endpoints): bearer token + one refresh retry on 401.
+export async function authed(url, opts = {}) {
+  const go = () => fetch(url, { cache: 'no-store', ...opts, headers: { ...(opts.headers || {}), ...(access ? { Authorization: `Bearer ${access}` } : {}) } })
+  let r = await go()
+  if (r.status === 401 && sessionStorage.getItem(RK)) { await refresh(); r = await go() }
+  return r
+}
+
 export const body = (o) => ({ body: JSON.stringify(o) })
 
 export async function login(email, password) {
@@ -56,6 +64,12 @@ export async function register(form) {
   setTokens(r); return r
 }
 export const me = () => call('/auth/me')
+export const forgotPassword = (email) => call('/auth/forgot-password', { method: 'POST', ...body({ email }) })
+export const resetPassword = (token, new_password) => call('/auth/reset-password', { method: 'POST', ...body({ token, new_password }) })
+export async function changePassword(current_password, new_password) {
+  const r = await call('/auth/change-password', { method: 'POST', ...body({ current_password, new_password }) })
+  setTokens(r); return r          // every other session was signed out; this one continues with the new pair
+}
 export async function logout() {
   const rt = sessionStorage.getItem(RK)
   try { if (rt) await call('/auth/logout', { method: 'POST', ...body({ refresh_token: rt }) }) } catch { /* ignore */ }

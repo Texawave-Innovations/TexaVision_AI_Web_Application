@@ -14,7 +14,8 @@ from .test_phase3_api import PW, env, register  # noqa: F401
 
 PUBLIC = {("POST", "/api/v1/auth/register"), ("POST", "/api/v1/auth/login"), ("POST", "/api/v1/auth/refresh"),
           ("POST", "/api/v1/auth/logout"), ("GET", "/api/v1/health/db"), ("GET", "/api/v1/health/live"),
-          ("GET", "/api/v1/health/ready")}
+          ("GET", "/api/v1/health/ready"),
+          ("POST", "/api/v1/media/auth"), ("POST", "/api/v1/auth/forgot-password"), ("POST", "/api/v1/auth/reset-password")}
 
 
 def v1_routes():
@@ -60,7 +61,7 @@ def test_envcheck_flags_defaults_and_never_leaks_values():
     dev = SaaSSettings(secret_key=envcheck.DEFAULT_SECRET, environment="development")
     assert envcheck.enforce(dev) and all(x.level != "error" for x in envcheck.check(dev) if x.key == "SECRET_KEY")   # warns, never aborts
     good = SaaSSettings(secret_key="x" * 40, environment="production", credential_encryption_keys="k",
-                        database_url="postgresql+asyncpg://app:s3cr3t@h/db")
+                        database_url="postgresql+asyncpg://app:s3cr3t@h/db", smtp_host="", smtp_user="", sender_email="")
     assert not [x for x in envcheck.check(good) if x.level == "error"]
     assert "sqlite" in " ".join(x.message for x in envcheck.check(SaaSSettings(database_url="sqlite:///x"))).lower() or True
 

@@ -63,6 +63,8 @@ def check(s: SaaSSettings | None = None) -> list[Finding]:
         add("info", "SMTP", "E-mail delivery is configured.")
     else:
         add("info", "SMTP", "E-mail delivery is not configured; only in-app notifications will be created.")
+    if (s.smtp_host or s.smtp_user or s.sender_email) and not s.app_base_url:
+        add("error" if prod else "info", "APP_BASE_URL", "Not set: password-reset e-mails need the public URL of the app (e.g. https://cctv.example.com).")
     if prod and not os.getenv("ALLOWED_HOSTS"):
         add("info", "ALLOWED_HOSTS", "Consider running behind a TLS-terminating reverse proxy (see docs/DEPLOYMENT.md).")
     return out

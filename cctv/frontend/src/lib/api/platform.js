@@ -12,6 +12,8 @@ export const assignSubscription = (id, b) => call(`/platform/organizations/${id}
 export const updateSubscription = (id, patch) => call(`/platform/organizations/${id}/subscription`, { method: 'PATCH', ...body(patch) })
 
 export const renewSubscription = (id, days) => call(`/platform/organizations/${id}/subscription/renew`, { method: 'POST', ...body({ duration_days: days }) })
+export const orgPayments = (id) => call(`/platform/organizations/${id}/payments`)
+export const recordPayment = (id, b) => call(`/platform/organizations/${id}/payments`, { method: 'POST', ...body(b) })
 export const legacyCameras = () => call('/platform/legacy-cameras')
 export const linkLegacyCamera = (orgId, legacyId) => call(`/platform/organizations/${orgId}/legacy-cameras/${legacyId}`, { method: 'POST' })
 
