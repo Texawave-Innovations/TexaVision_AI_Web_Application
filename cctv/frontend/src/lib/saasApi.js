@@ -89,7 +89,7 @@ export const detections = (id) => call(`/cameras/${id}/detections`)
 export const setCameraDetection = (id, on) => call(`/cameras/${id}/detection?enabled=${on}`, { method: 'POST' })
 
 // ---- Phase 5: seat occupancy (all calls are tenant-scoped server-side by the bearer token) ----
-export const qs = (o) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(o)) if (v !== '' && v != null) p.set(k, v); const s = p.toString(); return s ? `?${s}` : '' }
+export const qs = (o) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(o || {})) if (v !== '' && v != null) p.set(k, v); const s = p.toString(); return s ? `?${s}` : '' }
 export const listWorkstations = () => call('/workstations?limit=500')
 export const createWorkstation = (w) => call('/workstations', { method: 'POST', ...body(w) })
 export const listSeats = () => call('/seats?limit=1000')

@@ -4,7 +4,9 @@ import NotificationBell from './components/NotificationBell.jsx'
 import { clearSession, hasSession, logout, me } from './lib/saasApi.js'
 import LoginPage from './pages/auth/LoginPage.jsx'
 import { AccountPage, ResetPasswordPage } from './pages/auth/AccountPages.jsx'
+import { roleLabel } from './components/ui.jsx'
 import './saas.css'
+import './polish.css'
 
 const PlatformPage = lazy(() => import('./pages/PlatformPage.jsx'))
 const DashboardPage = lazy(() => import('./pages/dashboard/DashboardPage.jsx'))
@@ -60,7 +62,7 @@ export default function Shell() {
   if (page === 'reset-password') body = <div className="app"><ResetPasswordPage token={hashQuery().get('token') || ''} onDone={() => go('dashboard')} /></div>
   else if (checking) body = <div className="app"><p className="sub">Loading…</p></div>
   else if (!user) body = <div className="app"><LoginPage onDone={afterLogin} note={page === 'local' ? 'Sign in to view the local camera dashboard. Video is protected: only users of the organization a camera is assigned to can watch it.' : undefined} /></div>
-  else if (page === 'local') body = <App />
+  else if (page === 'local') body = <App orgName={user.organization_name} isPlatform={isPlatform} />
   else if (page === 'account') body = <div className="app"><AccountPage /></div>
   else if (!current) {
     body = <div className="app"><div className="banner">That page is not available for your role.
@@ -73,7 +75,7 @@ export default function Shell() {
   return (
     <>
       <header className="topbar">
-        <strong className="brand">TexaVision AI</strong>
+        <a className="brand" href="#/local" aria-label="TexaVision AI home"><span className="brand-mark" aria-hidden="true">T</span><span className="brand-text">TexaVision<b> AI</b></span></a>
         <button className="burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>☰</button>
         <nav className={`topnav ${menu ? 'open' : ''}`} aria-label="Main">
           <button className={page === 'local' ? 'active' : ''} onClick={() => go('local')}>Local dashboard</button>
@@ -83,7 +85,8 @@ export default function Shell() {
         {user && (
           <span className="who">
             {!isPlatform && <NotificationBell onOpen={() => go('notifications')} />}
-            <span className="who-name">{user.user.full_name}{user.organization_name ? ` · ${user.organization_name}` : ' · Platform'}</span>
+            <span className="avatar" aria-hidden="true">{(user.user.full_name || '?').trim().slice(0, 1).toUpperCase()}</span>
+            <span className="who-name"><b>{user.user.full_name}</b><small>{user.organization_name || 'Platform'} · {roleLabel(user.user.role)}</small></span>
             <button className="link" onClick={() => go('account')}>Account</button>
             <button className="link" onClick={signOut}>Sign out</button>
           </span>

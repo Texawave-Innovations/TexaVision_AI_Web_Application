@@ -2,10 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { getDetections, getStream, reconnect, setDetection } from './api.js'
 import { startWhep } from './whep.js'
 
-const LABEL = { UNKNOWN: 'UNKNOWN', LIVE: 'LIVE', CONNECTING: 'CONNECTING', OFFLINE: 'OFFLINE', ERROR: 'ERROR', NOT_CONFIGURED: 'NOT CONFIGURED' }
+const LABEL = { UNKNOWN: 'Unknown', LIVE: 'Live', CONNECTING: 'Connecting', OFFLINE: 'Offline', ERROR: 'Error', NOT_CONFIGURED: 'Not configured' }
+const PLAYER = { idle: 'Waiting', new: 'Starting', connecting: 'Connecting', connected: 'Connected', disconnected: 'Disconnected', failed: 'Failed', closed: 'Closed' }
 
-function fmtTime(iso) {
-  return iso ? new Date(iso).toLocaleString() : 'never'
+function ago(iso, now) {
+  if (!iso) return { text: 'Never', title: '' }
+  const t = new Date(iso), s = Math.max(0, Math.round((now - t.getTime()) / 1000))
+  const text = s < 10 ? 'Just now' : s < 60 ? `${s}s ago` : s < 3600 ? `${Math.floor(s / 60)} min ago` : s < 86400 ? `${Math.floor(s / 3600)} h ago` : t.toLocaleDateString()
+  return { text, title: t.toLocaleString() }
 }
 
 export default function CameraTile({ cam: liveCam, stale = false }) {
@@ -17,24 +21,37 @@ export default function CameraTile({ cam: liveCam, stale = false }) {
   const tileRef = useRef(null)
   const [playerState, setPlayerState] = useState('idle')
   const [playerError, setPlayerError] = useState(null)
+  const [playKey, setPlayKey] = useState(0)            // bump to retry playback without touching the camera
+  const [dims, setDims] = useState(null)               // the REAL decoded frame size of the stream
+  const [now, setNow] = useState(Date.now())
+  const [isFs, setIsFs] = useState(false)
+  const [rc, setRc] = useState({ busy: false, msg: '' })
   const live = cam.state === 'LIVE'
+
+  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 15000); return () => clearInterval(id) }, [])
+  useEffect(() => {
+    const on = () => setIsFs(document.fullscreenElement === tileRef.current)
+    document.addEventListener('fullscreenchange', on); return () => document.removeEventListener('fullscreenchange', on)
+  }, [])
 
   // Play only while the backend reports a genuine LIVE stream; otherwise show no video at all.
   useEffect(() => {
-    if (!live) { setPlayerState('idle'); setPlayerError(null); return }
+    if (!live) { setPlayerState('idle'); setPlayerError(null); setDims(null); return }
     let pc, cancelled = false
+    setPlayerState('connecting'); setPlayerError(null)
     ;(async () => {
       try {
         const s = await getStream(cam.id)
         if (!s.available || cancelled) return
         pc = await startWhep(s.whep_url, videoRef.current, (st) => !cancelled && setPlayerState(st), s.token)
-        setPlayerError(null)
       } catch (e) {
-        if (!cancelled) setPlayerError(`Playback failed: ${e.message}`)
+        if (!cancelled) { setPlayerState('failed'); setPlayerError(`Playback failed: ${e.message}`) }
       }
     })()
     return () => { cancelled = true; pc?.close(); if (videoRef.current) videoRef.current.srcObject = null }
-  }, [live, cam.id, cam.last_connected])
+  }, [live, cam.id, cam.last_connected, playKey])
+
+  const onMeta = () => { const v = videoRef.current; if (v?.videoWidth) setDims({ w: v.videoWidth, h: v.videoHeight }) }
 
   // AI detections: poll the backend and draw normalized boxes over the (letterboxed) video.
   const canvasRef = useRef(null)
@@ -90,48 +107,71 @@ export default function CameraTile({ cam: liveCam, stale = false }) {
     if (document.fullscreenElement) document.exitFullscreen()
     else tileRef.current?.requestFullscreen?.()
   }
+  const doReconnect = async () => {
+    setRc({ busy: true, msg: '' })
+    try { await reconnect(cam.id); setRc({ busy: false, msg: 'Reconnect requested' }) }
+    catch (e) { setRc({ busy: false, msg: `Reconnect failed: ${e.message}` }) }
+    setTimeout(() => setRc((r) => (r.busy ? r : { busy: false, msg: '' })), 4000)
+  }
 
-  const showMessage = !live || playerError
+  const connected = live && playerState === 'connected' && !playerError
+  const last = ago(cam.last_connected, now)
+  // Presentation only: the box follows the stream's real aspect ratio (never cropped or stretched; object-fit: contain).
+  const ar = dims ? `${dims.w} / ${dims.h}` : '16 / 9'
+  const tall = dims && dims.h / dims.w > 0.8
+  const aiText = !live ? '—' : !det.enabled ? 'Off' : det.fresh
+    ? (Object.entries(det.counts).map(([k, n]) => `${n} ${k}`).join(', ') || 'No detections')
+    : (det.status || 'Waiting')
+
+  let overlay = null
+  if (!live) overlay = { kind: cam.state, title: LABEL[cam.state] ?? cam.state, text: cam.message, retry: cam.next_retry_seconds != null ? `Retrying in ${Math.ceil(cam.next_retry_seconds)}s` : null, spin: cam.state === 'CONNECTING' }
+  else if (playerError) overlay = { kind: 'ERROR', title: 'Video unavailable', text: playerError, action: () => setPlayerKey() }
+  else if (!connected) overlay = { kind: 'CONNECTING', title: 'Connecting video…', text: 'Opening an authenticated WebRTC session.', spin: true }
+  function setPlayerKey() { setPlayKey((k) => k + 1) }
+
   return (
-    <article className={`tile state-${cam.state}`} ref={tileRef}>
-      <header className="tile-head">
-        <div>
+    <article className={`cc-card state-${cam.state}`} ref={tileRef} aria-label={`Camera ${cam.name}`}>
+      <header className="cc-head">
+        <div className="cc-title">
           <h2>{cam.name}</h2>
-          <p className="sub">{cam.model} · ID {cam.device_id} · FW {cam.firmware}</p>
+          <p>{[cam.location, cam.model].filter(Boolean).join(' · ')}</p>
         </div>
-        <span className={`badge badge-${cam.state}`}>{LABEL[cam.state] ?? cam.state}</span>
+        <span className={`cc-pill pill-${cam.state}`}><i aria-hidden="true" />{LABEL[cam.state] ?? cam.state}</span>
       </header>
 
-      <div className="viewport">
-        <video ref={videoRef} autoPlay muted playsInline className={live && !playerError ? '' : 'hidden'} />
+      <div className="cc-view" style={{ '--ar': ar }}>
+        <video ref={videoRef} autoPlay muted playsInline onLoadedMetadata={onMeta} onResize={onMeta} className={connected ? '' : 'hidden'} />
         <canvas ref={canvasRef} className="detections" />
-        {showMessage && (
-          <div className="overlay">
-            <strong>{live ? 'Stream error' : LABEL[cam.state]}</strong>
-            <span>{playerError || cam.message}</span>
-            {cam.next_retry_seconds != null && !live && <small>Retrying in {Math.ceil(cam.next_retry_seconds)}s</small>}
+        {connected && <span className="cc-chip cc-chip-ai" data-on={det.enabled}>AI {det.enabled ? 'on' : 'off'}</span>}
+        {connected && dims && <span className="cc-chip cc-chip-res">{dims.w}×{dims.h}</span>}
+        {overlay && (
+          <div className={`cc-overlay ov-${overlay.kind}`} role="status">
+            {overlay.spin ? <span className="cc-spinner" aria-hidden="true" /> : <span className="cc-ov-icon" aria-hidden="true">{overlay.kind === 'ERROR' ? '!' : '⏻'}</span>}
+            <strong>{overlay.title}</strong>
+            {overlay.text && <span>{overlay.text}</span>}
+            {overlay.retry && <small>{overlay.retry}</small>}
+            {overlay.action && <button onClick={overlay.action}>Retry playback</button>}
           </div>
         )}
       </div>
+      {tall && connected && <p className="cc-note">This camera sends a {dims.w}×{dims.h} frame (taller than widescreen, as dual-lens cameras do). It is shown uncropped, exactly as the camera delivers it.</p>}
 
-      <footer className="tile-foot">
-        <dl>
-          <div><dt>IP (by MAC)</dt><dd>{cam.ip ?? 'not found'}</dd></div>
-          <div><dt>Last connected</dt><dd>{fmtTime(cam.last_connected)}</dd></div>
-          <div><dt>Protocol</dt><dd>{cam.protocol.toUpperCase()}</dd></div>
-          <div><dt>AI</dt><dd>{!live ? '-' : !det.enabled ? 'OFF' : det.fresh
-            ? (Object.entries(det.counts).map(([k, n]) => `${n} ${k}`).join(', ') || 'no detections')
-            : (det.status || 'waiting')}</dd></div>
-          <div><dt>Player</dt><dd>{live ? playerState : '—'}</dd></div>
-        </dl>
-        <div className="actions">
-          <button onClick={toggleDetect} disabled={!live || busy} className={det.enabled ? 'ai-on' : ''}>
-            AI Detect: {det.enabled ? 'ON' : 'OFF'}
-          </button>
-          <button onClick={() => reconnect(cam.id)}>Reconnect</button>
-          <button onClick={fullscreen} disabled={!live}>Full screen</button>
-        </div>
-      </footer>
+      <dl className="cc-meta">
+        <div><dt>IP address</dt><dd>{cam.ip ?? 'not found'}</dd></div>
+        <div><dt>Protocol</dt><dd>{cam.protocol.toUpperCase()}</dd></div>
+        <div><dt>Last connected</dt><dd title={last.title}>{last.text}</dd></div>
+        <div><dt>Player</dt><dd className={`pl-${live ? playerState : 'idle'}`}>{live ? (PLAYER[playerState] ?? playerState) : '—'}</dd></div>
+        <div className="wide"><dt>AI detection</dt><dd>{aiText}</dd></div>
+      </dl>
+
+      <div className="cc-actions">
+        <button onClick={toggleDetect} disabled={!live || busy} className={det.enabled ? 'ai-on' : ''} aria-pressed={det.enabled}>
+          AI detect: {det.enabled ? 'On' : 'Off'}
+        </button>
+        <button onClick={doReconnect} disabled={rc.busy}>{rc.busy ? 'Reconnecting…' : 'Reconnect'}</button>
+        <button onClick={fullscreen} disabled={!live}>{isFs ? 'Exit full screen' : 'Full screen'}</button>
+        {rc.msg && <span className="cc-toast" role="status">{rc.msg}</span>}
+      </div>
     </article>
   )
 }

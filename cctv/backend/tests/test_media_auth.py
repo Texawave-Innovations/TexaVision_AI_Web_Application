@@ -123,7 +123,8 @@ async def test_legacy_api_requires_login_and_respects_tenancy(env, stack):
                  ("POST", "/api/cameras/cam1/detection?enabled=true"), ("POST", "/api/cameras/cam1/reconnect")):
         assert (await c.request(m, p)).status_code == 401, p                      # no token
         assert (await c.request(m, p, headers={"Authorization": "Bearer nope"})).status_code == 401, p
-    assert (await c.get("/api/health")).status_code == 200                       # liveness stays public
+    pub = await c.get("/api/health")
+    assert pub.status_code == 200 and set(pub.json()) == {"status", "mediamtx"}   # liveness stays public but leaks no camera ids/states/counts
     # nothing is linked yet: tenants see nothing and cannot touch cam1
     assert (await c.get("/api/cameras", headers=ha)).json() == []
     assert (await c.get("/api/cameras/cam1", headers=ha)).status_code == 404

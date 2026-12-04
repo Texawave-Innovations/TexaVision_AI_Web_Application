@@ -80,3 +80,10 @@ export const fmtDuration = (s) => {
   return h ? `${h}h ${m}m` : m ? `${m}m ${s % 60}s` : `${s}s`
 }
 export const can = (user, perm) => !!user?.permissions?.includes(perm)
+
+// One primary heading per page (screen-reader landmark); styled like the old section titles.
+export const PageTitle = ({ children, id }) => <h1 className="page-title" id={id}>{children}</h1>
+
+// Display labels for the internal role codes (API values and permissions keep using the codes).
+const ROLE_LABELS = { company_admin: 'Company admin', manager: 'Manager', team_lead: 'Team lead', employee: 'Employee', viewer: 'Viewer', super_admin: 'Super admin' }
+export const roleLabel = (r) => ROLE_LABELS[String(r || '').toLowerCase()] || String(r || '').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase())

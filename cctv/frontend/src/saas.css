@@ -75,3 +75,23 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   .tbl { font-size: .8rem; }
 }
 .result.warn { border-color: var(--connecting); }
+
+/* ---- UI audit fixes: headings, checkbox rows, touch targets ---- */
+h1.page-title { font-size: 1.5rem; margin: .6rem 0 .9rem; }
+.panel h1.page-title { margin: 0 0 10px; }
+/* The global `label` rule stacks children in a column; checkbox/radio labels must be a single row (box + text). */
+label.check, .nt-checks label, label:has(> input[type=checkbox]), label:has(> input[type=radio]) { flex-direction: row; align-items: center; gap: 8px; }
+input[type=checkbox], input[type=radio] { width: 20px; height: 20px; margin: 0; flex: none; accent-color: #4b6bff; }
+.nt-checks { gap: 4px 18px; }
+.nt-checks label, label:has(> input[type=checkbox]) { min-height: 44px; padding: 0 4px; color: var(--text); cursor: pointer; }
+.topbar .who button.link, .topbar .who .link { white-space: nowrap; min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; }
+.topbar .who { flex-wrap: wrap; }
+.bell-btn, .bell { min-width: 44px; min-height: 44px; }
+@media (max-width: 860px) {
+  button, select, input:not([type=checkbox]):not([type=radio]) { min-height: 44px; }
+  button.link { min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; }
+  .topnav button { min-height: 44px; }
+  .topbar .who { gap: 4px 6px; }
+  .topbar .who-name { flex: 1 1 100%; order: -1; }
+  .burger { min-width: 44px; }
+}

@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { ActionStatus, Badge, Empty, ErrorBox, Loading, Modal, Pager, fmtDate, useAction, useAsync } from '../../components/ui.jsx'
+import { ActionStatus, Badge, Empty, ErrorBox, Loading, Modal, Pager, fmtDate, roleLabel, useAction, useAsync } from '../../components/ui.jsx'
 import { createEmployee, createUser, listEmployees, listPermissions, listRoles, listStructure, listUsers, setRolePermissions, updateEmployee, updateUser } from '../../lib/api/org.js'
 import '../organization/pages.css'
 
 const LIMIT = 25
-const ROLE_LABEL = (r) => r.replace(/_/g, ' ')
+const ROLE_LABEL = roleLabel
 const ASSIGNABLE = ['company_admin', 'manager', 'team_lead', 'employee', 'viewer']
 const nn = (v) => (typeof v === 'string' ? v.trim() : v) || null
 
@@ -178,6 +178,7 @@ export default function PeoplePage({ user, permissions }) {
   const me = user?.user?.id || user?.id
   return (
     <div>
+      <h1 className="page-title">People</h1>
       <div className="sub-tabs pg-tabs" role="tablist">
         {tabs.map((t) => <button key={t} role="tab" aria-selected={active === t} className={active === t ? 'active' : ''} onClick={() => setTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}
       </div>

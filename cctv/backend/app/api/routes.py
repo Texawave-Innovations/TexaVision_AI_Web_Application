@@ -6,7 +6,8 @@ Every /api/cameras* route now requires a signed-in user (Bearer access token):
     (`cameras.manage` for detection toggle / reconnect). Anything else answers 404 - the existence of other tenants' cameras
     is not revealed.
 Video itself is protected separately at MediaMTX (see core/media.py and /api/v1/media/auth): the stream endpoint returns a
-short-lived playback token. /api/health stays public (liveness only: counts and per-camera state, no addresses)."""
+short-lived playback token. /api/health stays public but is liveness only (service + MediaMTX status): it never lists camera ids, names, states or counts,
+because those belong to organizations. Camera counts are derived by the client from the caller's own /api/cameras list."""
 from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException, Request
@@ -51,9 +52,7 @@ async def _authorize(db, user, cam_id: str, manage: bool = False) -> None:
 async def health(request: Request):
     m = _mgr(request)
     mtx_ok = await m.mtx.healthy()
-    states = {cid: rt.state.value for cid, rt in m.cams.items()}
-    return {"status": "ok" if mtx_ok else "degraded", "mediamtx": "up" if mtx_ok else "down",
-            "cameras": states, "live": sum(s == "LIVE" for s in states.values()), "total": len(states)}
+    return {"status": "ok" if mtx_ok else "degraded", "mediamtx": "up" if mtx_ok else "down"}
 
 
 @router.get("/cameras")

@@ -1,0 +1,75 @@
+/* Visual polish shared by every page (loaded after saas.css; same dark theme, refined tokens, brand, nav, forms, tables, tabs). */
+:root { --accent: #4b6bff; --accent-soft: #4b6bff22; --panel2: #1c222c; --ring: 0 0 0 3px #4b6bff55; }
+body { -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid #7aa2ff; outline-offset: 2px; }
+a { color: #7aa2ff; }
+
+/* ---- top bar: brand, navigation, account ---- */
+.topbar { padding: 10px 20px; gap: 10px 18px; background: #0f1319ee; backdrop-filter: blur(8px); }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); margin-right: 4px; }
+.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #4b6bff, #8b5cf6); box-shadow: 0 2px 10px #4b6bff55; }
+.brand-text { font-size: 1.05rem; font-weight: 650; letter-spacing: -.01em; } .brand-text b { color: #7aa2ff; font-weight: 700; }
+.topnav { gap: 4px; }
+.topnav button { background: transparent; border-color: transparent; color: #b4bccb; border-radius: 9px; padding: 7px 12px; font-size: .88rem; }
+.topnav button:hover:not(:disabled) { background: #1c222c; color: var(--text); }
+.topnav button.active { background: var(--accent-soft); border-color: #4b6bff66; color: #fff; }
+.topbar .who { gap: 10px; }
+.avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #2b3445, #3a4560); color: #e6e9ef; font-weight: 650; font-size: .9rem; border: 1px solid var(--line); flex: none; }
+.topbar .who-name { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.topbar .who-name b { color: var(--text); font-weight: 600; font-size: .85rem; }
+.topbar .who-name small { color: var(--muted); font-size: .72rem; }
+.topbar .who button.link { color: #9db6ff; text-decoration: none; border-radius: 8px; }
+.topbar .who button.link:hover { background: #1c222c; }
+
+/* ---- surfaces, forms ---- */
+.panel { border-radius: 14px; padding: 18px; box-shadow: 0 6px 20px #00000030; }
+.panel h2, .panel h3 { font-size: 1.02rem; letter-spacing: -.005em; }
+h1.page-title { letter-spacing: -.01em; font-weight: 650; }
+input, select, textarea { transition: border-color .15s, box-shadow .15s; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
+button { transition: background .15s, border-color .15s; }
+button[type=submit]:not(.link), button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button[type=submit]:not(.link):hover:not(:disabled), button.primary:hover:not(:disabled) { background: #5d7aff; }
+.toolbar button[type=submit], form[role=search] button[type=submit] { background: #232a36; border-color: var(--line); color: var(--text); font-weight: 400; }
+.auth { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-top: 8vh; box-shadow: 0 10px 40px #00000050; }
+.auth h1.page-title { margin: 0 0 4px; }
+
+/* ---- tabs (every page uses one of these) ---- */
+.sub-tabs, .nt-tabs, .pg-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-bottom: 16px; background: #12161d; border: 1px solid var(--line); border-radius: 12px; width: fit-content; max-width: 100%; }
+.sub-tabs button, .nt-tabs button { background: transparent; border-color: transparent; border-radius: 9px; color: #b4bccb; }
+.sub-tabs button.active, .nt-tabs button[aria-selected="true"], .sub-tabs button[aria-selected="true"] { background: var(--accent-soft); border-color: #4b6bff66; color: #fff; font-weight: 600; border-bottom-width: 1px; }
+
+/* ---- tables and lists ---- */
+.tbl th { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding: 9px 10px; background: #12161d; }
+.tbl td { padding: 10px; }
+.tbl tbody tr:hover td { background: #1a2029; }
+.table-wrap { border: 1px solid var(--line); border-radius: 12px; }
+.table-wrap .tbl th:first-child, .table-wrap .tbl td:first-child { padding-left: 14px; }
+.stat { border-radius: 14px; } .stat-v { font-variant-numeric: tabular-nums; }
+.empty { background: #12161d; padding: 22px; }
+.badge { padding: 2px 10px; }
+
+/* ---- responsive nav / account ---- */
+@media (max-width: 860px) {
+  .topbar { padding: 8px 12px; }
+  .topnav { background: #12161d; border: 1px solid var(--line); border-radius: 12px; padding: 6px; }
+  .topbar .who { gap: 6px; flex-wrap: wrap; }
+  .topbar .who-name { order: 0; flex: 1 1 120px; }
+  .topbar .who button.link { margin-left: 0; }
+}
+@media (max-width: 480px) { .brand-text { font-size: .98rem; } .auth { margin-top: 3vh; padding: 18px; } }
+@media (min-width: 861px) and (max-width: 1100px) { .topnav button { padding: 6px 8px; font-size: .82rem; } }
+
+.brand { min-height: 44px; }
+
+/* Desktop header: brand + account on the first row, navigation as a full-width strip below (single row on very wide screens). */
+@media (min-width: 861px) and (max-width: 1699px) {
+  .topbar .brand { order: 1; } .topbar .who { order: 2; margin-left: auto; } .topbar .topnav { order: 3; flex: 1 1 100%; }
+}
+/* Phones: account row never wraps; long names truncate. */
+@media (max-width: 860px) {
+  .topbar .who { flex-wrap: nowrap; }
+  .topbar .who-name { min-width: 0; }
+  .topbar .who-name b, .topbar .who-name small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 560px) { .topbar .who-name small { display: none; } .topbar .who button.link { padding: 0 6px; } }

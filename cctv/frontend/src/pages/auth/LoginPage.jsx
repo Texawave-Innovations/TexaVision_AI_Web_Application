@@ -22,7 +22,7 @@ export default function LoginPage({ onDone, note }) {
 
   return (
     <form className="panel auth" onSubmit={submit}>
-      <h2>{mode === 'login' ? 'Sign in' : mode === 'forgot' ? 'Reset your password' : 'Create your organization'}</h2>
+      <h1 className="page-title">{mode === 'login' ? 'Sign in' : mode === 'forgot' ? 'Reset your password' : 'Create your organization'}</h1>
       {note && <p className="sub">{note}</p>}
       {mode === 'register' && <>
         <label>Company name<input value={f.company_name} onChange={set('company_name')} required minLength={2} /></label>

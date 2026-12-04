@@ -89,7 +89,7 @@ export default function DashboardPage({ user, permissions }) {
 
   return (
     <div>
-      <h2>Dashboard</h2>
+      <h1 className="page-title">Dashboard</h1>
       {user?.full_name && <p className="sub">Welcome, {user.full_name}.</p>}
       {sections.length === 0 && <Empty>Nothing to show yet. Your role has no dashboard sections.</Empty>}
       {sections}

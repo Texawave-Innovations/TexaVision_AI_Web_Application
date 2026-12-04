@@ -19,7 +19,7 @@ export function ResetPasswordPage({ token, onDone }) {
   }
   return (
     <form className="panel auth" onSubmit={submit} aria-label="Reset password">
-      <h2>Choose a new password</h2>
+      <h1 className="page-title">Choose a new password</h1>
       {!token && <div className="banner" role="alert">This link is incomplete. Open the link from the e-mail again.</div>}
       {msg ? <><div className="result good" role="status">{msg}</div><button type="button" onClick={onDone}>Go to sign in</button></> : <>
         <label>New password (at least 10 characters)<input type="password" value={pw} onChange={(e) => setPw(e.target.value)} required minLength={10} autoComplete="new-password" /></label>
@@ -46,7 +46,7 @@ export function AccountPage() {
   }
   return (
     <form className="panel auth" onSubmit={submit} aria-label="Change password">
-      <h2>Change password</h2>
+      <h1 className="page-title">Change password</h1>
       <label>Current password<input type="password" value={cur} onChange={(e) => setCur(e.target.value)} required autoComplete="current-password" /></label>
       <label>New password (at least 10 characters)<input type="password" value={pw} onChange={(e) => setPw(e.target.value)} required minLength={10} autoComplete="new-password" /></label>
       <label>Repeat new password<input type="password" value={pw2} onChange={(e) => setPw2(e.target.value)} required minLength={10} autoComplete="new-password" /></label>

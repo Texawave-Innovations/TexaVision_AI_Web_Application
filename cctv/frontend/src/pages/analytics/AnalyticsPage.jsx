@@ -174,7 +174,7 @@ export default function AnalyticsPage({ user }) {
 
   return (
     <div className="analytics">
-      <h2>Analytics</h2>
+      <h1 className="page-title">Analytics</h1>
 
       <section className="panel" aria-label="Report controls">
         <div className="toolbar">

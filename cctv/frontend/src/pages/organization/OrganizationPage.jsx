@@ -162,6 +162,7 @@ export default function OrganizationPage({ user, permissions }) {
   const has = (p) => perms.includes(p)
   return (
     <div>
+      <h1 className="page-title">Organization</h1>
       {has('org.read') || has('org.manage') ? <OrgSettings canEdit={has('org.manage')} /> : <section className="panel"><Empty>You do not have access to organization settings.</Empty></section>}
       {(has('org.read') || has('org.manage')) && <SubscriptionPanel canSeePayments={has('org.manage')} />}
       {Object.keys(KINDS).map((k) => <StructureSection key={k} kind={k} canRead={has('structure.read')} canManage={has('structure.manage')} />)}

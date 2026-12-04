@@ -106,7 +106,7 @@ export default function NotificationsPage({ user, permissions }) {
   const manage = hasPerm(user, permissions, 'notifications.manage')
   return (
     <div>
-      <h2>Notifications</h2>
+      <h1 className="page-title">Notifications</h1>
       <div className="nt-tabs" role="tablist">
         {[['inbox', 'Inbox'], ['prefs', 'Preferences']].map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>))}

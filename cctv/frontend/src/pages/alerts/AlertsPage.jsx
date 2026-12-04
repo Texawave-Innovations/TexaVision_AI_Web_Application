@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ActionStatus, Badge, Empty, ErrorBox, Loading, Modal, fmtDate, fmtDuration, useAction, useAsync } from '../../components/ui.jsx'
+import { ActionStatus, Badge, Empty, ErrorBox, Loading, Modal, fmtDate, roleLabel, fmtDuration, useAction, useAsync } from '../../components/ui.jsx'
 import { listCameras, listSeats, listWorkstations } from '../../lib/saasApi.js'
 import { createRule, createTemplate, hasPerm, listRules, listTeams, listTemplates, patchRule, patchTemplate, templateCatalog } from '../../lib/api/notify.js'
 import '../notifications/notify.css'
@@ -66,12 +66,12 @@ function RuleForm({ onCreated }) {
       <fieldset style={{ border: 0, padding: 0, margin: '10px 0' }}>
         <legend className="sub">Recipient roles</legend>
         <div className="nt-checks">{ROLES.map((r) => (
-          <label key={r}><input type="checkbox" checked={f.roles.includes(r)} onChange={() => set('roles', toggleIn(f.roles, r))} /> {r}</label>))}</div>
+          <label key={r}><input type="checkbox" checked={f.roles.includes(r)} onChange={() => set('roles', toggleIn(f.roles, r))} /><span>{roleLabel(r)}</span></label>))}</div>
       </fieldset>
       <fieldset style={{ border: 0, padding: 0, margin: '10px 0' }}>
         <legend className="sub">Channels</legend>
         <div className="nt-checks">{CHANNELS.map((c) => (
-          <label key={c}><input type="checkbox" checked={f.channels.includes(c)} onChange={() => set('channels', toggleIn(f.channels, c))} /> {c === 'email' ? 'E-mail' : 'In-app'}</label>))}</div>
+          <label key={c}><input type="checkbox" checked={f.channels.includes(c)} onChange={() => set('channels', toggleIn(f.channels, c))} /><span>{c === 'email' ? 'E-mail' : 'In-app'}</span></label>))}</div>
       </fieldset>
       <button type="submit" disabled={st.busy || !f.roles.length || !f.channels.length}>{st.busy ? 'Creating…' : 'Create rule'}</button>
       <ActionStatus st={st} clear={clear} />
@@ -110,7 +110,7 @@ function Rules() {
               <td>{EVENTS[r.event_type] || r.event_type}</td>
               <td>{scopeText(r)}</td>
               <td>{r.threshold_seconds ? fmtDuration(r.threshold_seconds) : '—'}</td>
-              <td>{r.recipient_roles.split(',').join(', ')}</td>
+              <td>{r.recipient_roles.split(',').map(roleLabel).join(', ')}</td>
               <td>{r.channels.split(',').map((c) => <Badge key={c}>{c === 'email' ? 'E-mail' : 'In-app'}</Badge>)}</td>
               <td>{fmtDuration(r.cooldown_seconds)}</td>
               <td><label><input type="checkbox" checked={r.is_active} disabled={st.busy} onChange={() => toggle(r)}
@@ -206,10 +206,10 @@ function Templates() {
 export default function AlertsPage({ user, permissions }) {
   const [tab, setTab] = useState('rules')
   if (!hasPerm(user, permissions, 'notifications.manage'))
-    return <div><h2>Alerts</h2><Empty>You do not have permission to manage alert rules and templates.</Empty></div>
+    return <div><h1 className="page-title">Alerts</h1><Empty>You do not have permission to manage alert rules and templates.</Empty></div>
   return (
     <div>
-      <h2>Alerts</h2>
+      <h1 className="page-title">Alerts</h1>
       <div className="nt-tabs" role="tablist">
         {[['rules', 'Alert rules'], ['templates', 'Templates']].map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>))}

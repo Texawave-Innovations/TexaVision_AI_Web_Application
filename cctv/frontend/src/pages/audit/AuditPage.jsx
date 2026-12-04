@@ -20,6 +20,7 @@ export default function AuditPage({ user, permissions }) {
   const apply = (e) => { e.preventDefault(); setOffset(0); setApplied(action.trim()) }
   return (
     <section className="panel" aria-label="Audit log">
+      <h1 className="page-title">Audit log</h1>
       <form className="toolbar" onSubmit={apply} role="search">
         <input aria-label="Filter by action" placeholder="Action, e.g. user.create" value={action} onChange={(e) => setAction(e.target.value)} maxLength={100} />
         <button type="submit">Filter</button>

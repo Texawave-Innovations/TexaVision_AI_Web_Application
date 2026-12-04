@@ -97,7 +97,7 @@ with sync_playwright() as p:
     ctx2 = b.new_context(viewport={"width": 1366, "height": 850}); p2 = ctx2.new_page()
     p2.goto(UI + "/#/local"); p2.wait_for_selector("form.auth")
     p2.fill('input[type=email]', f"other-{tag}@example.com"); p2.fill('input[type=password]', PW); p2.click('button[type=submit]')
-    p2.wait_for_selector("text=No cameras are assigned", timeout=15000)
+    p2.wait_for_selector("text=No cameras assigned", timeout=15000)
     check("other tenant: no cameras, no video on the local dashboard", p2.locator("video").count() == 0)
 
     # ---- account pages: forgot password UI + change password through the browser

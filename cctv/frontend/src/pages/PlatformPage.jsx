@@ -12,6 +12,7 @@ export default function PlatformPage({ permissions }) {
   const occ = useOccupancy(canRead)
   return (
     <div>
+      <h1 className="page-title">Cameras &amp; occupancy</h1>
       <nav className="sub-tabs">
         {canCams && <button className={sub === 'cameras' ? 'active' : ''} onClick={() => setSub('cameras')}>Cameras</button>}
         {canRead && <button className={sub === 'occupancy' ? 'active' : ''} onClick={() => setSub('occupancy')}>Occupancy</button>}
