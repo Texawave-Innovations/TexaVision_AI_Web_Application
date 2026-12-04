@@ -5,7 +5,7 @@ import uuid
 from fastapi import APIRouter, Query, Request
 from sqlalchemy import func, select
 
-from ....core import audit
+from ....core import audit, quota
 from ....core.deps import DbSession, OrgId, perm
 from ....core.exceptions import NotFoundError, ValidationError
 from ....core.tenant import get_scoped, save, scoped
@@ -90,6 +90,8 @@ def _structure_routes(path: str, model, Create, Update, Read, fk_checks: dict):
                      actor: User = perm("structure.manage")):
         data = body.model_dump()
         await _check_fks(db, org_id, data)
+        if model is Branch:
+            await quota.enforce(db, org_id, "branches")
         obj = model(organization_id=org_id, **data)
         db.add(obj)
         await db.flush()

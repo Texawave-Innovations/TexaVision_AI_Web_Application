@@ -13,3 +13,13 @@ async def db():
     async with async_sessionmaker(engine, expire_on_commit=False)() as session:
         yield session
     await engine.dispose()
+
+
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _no_real_smtp(monkeypatch):
+    """Tests must never read the real .env SMTP login or send mail. Tests that need SMTP set their own config."""
+    import app.notifications.mailer as mailer
+    monkeypatch.setattr(mailer, "load_config", lambda: None)

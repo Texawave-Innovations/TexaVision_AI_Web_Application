@@ -28,7 +28,7 @@ async function refresh() {
   return refreshing
 }
 
-async function call(path, opts) {
+export async function call(path, opts) {
   let r = await raw(path, opts)
   if (r.status === 401 && sessionStorage.getItem(RK) && !NO_REFRESH.includes(path)) {
     await refresh()
@@ -45,7 +45,7 @@ async function call(path, opts) {
   return r.status === 204 ? null : r.json()
 }
 
-const body = (o) => ({ body: JSON.stringify(o) })
+export const body = (o) => ({ body: JSON.stringify(o) })
 
 export async function login(email, password) {
   const r = await call('/auth/login', { method: 'POST', ...body({ email, password }) })
@@ -75,7 +75,7 @@ export const detections = (id) => call(`/cameras/${id}/detections`)
 export const setCameraDetection = (id, on) => call(`/cameras/${id}/detection?enabled=${on}`, { method: 'POST' })
 
 // ---- Phase 5: seat occupancy (all calls are tenant-scoped server-side by the bearer token) ----
-const qs = (o) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(o)) if (v !== '' && v != null) p.set(k, v); const s = p.toString(); return s ? `?${s}` : '' }
+export const qs = (o) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(o)) if (v !== '' && v != null) p.set(k, v); const s = p.toString(); return s ? `?${s}` : '' }
 export const listWorkstations = () => call('/workstations?limit=500')
 export const createWorkstation = (w) => call('/workstations', { method: 'POST', ...body(w) })
 export const listSeats = () => call('/seats?limit=1000')
@@ -92,4 +92,21 @@ export async function eventSnapshotUrl(id) {
   if (r.status === 401 && sessionStorage.getItem(RK)) { await refresh(); r = await raw(path) }
   if (!r.ok) throw new Error(r.status === 404 ? 'No snapshot for this event' : `${r.status} ${r.statusText}`)
   return URL.createObjectURL(await r.blob())
+}
+
+// Authenticated file download (CSV/PDF): fetched with the bearer token (and refresh), then saved via a temporary blob link.
+export async function download(path, fallbackName) {
+  let r = await raw(path)
+  if (r.status === 401 && sessionStorage.getItem(RK)) { await refresh(); r = await raw(path) }
+  if (!r.ok) {
+    let msg = `${r.status} ${r.statusText}`
+    try { const d = await r.json(); if (typeof d.detail === 'string') msg = d.detail } catch { /* not JSON */ }
+    throw new Error(msg)
+  }
+  const cd = r.headers.get('content-disposition') || ''
+  const m = /filename="?([^";]+)"?/.exec(cd)
+  const url = URL.createObjectURL(await r.blob())
+  const a = document.createElement('a')
+  a.href = url; a.download = m ? m[1] : fallbackName; document.body.appendChild(a); a.click(); a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 5000)
 }

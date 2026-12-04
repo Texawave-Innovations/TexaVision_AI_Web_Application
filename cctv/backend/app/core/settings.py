@@ -47,7 +47,11 @@ class SaaSSettings(BaseSettings):
     smtp_port: int = int(os.getenv("SMTP_PORT", "587"))
     smtp_user: str = os.getenv("SMTP_USER", "")
     smtp_password: str = os.getenv("SMTP_PASSWORD", "")
-    smtp_from: str = os.getenv("SMTP_FROM", "noreply@texavision.local")
+    smtp_from: str = os.getenv("SMTP_FROM", "")
+    # Legacy .env names already present in this deployment; used as the SMTP login when SMTP_USER/SMTP_PASSWORD are unset.
+    sender_email: str = os.getenv("SENDER_EMAIL", "")
+    sender_password: str = os.getenv("SENDER_PASSWORD", "")
+    smtp_security: str = os.getenv("SMTP_SECURITY", "starttls")   # starttls | ssl | none
 
     @field_validator("secret_key")
     @classmethod

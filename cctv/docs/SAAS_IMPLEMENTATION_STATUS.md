@@ -320,3 +320,14 @@ NOT verified / limits (frontend):
 2. Set a real `SECRET_KEY` (placeholder default in use).
 3. Trained model path is intact; KP2P video decoding comment in `cameras.yaml` is outdated (cameras stream fine) - not changed.
 4. Nothing committed or pushed; git working tree contains only new files plus the 2 Phase-2 edits (`main.py`, `requirements.txt`).
+
+---
+
+## Phases 6C-9 - completion (2026-12-04)
+Implemented in dependency order; details and honest limits in [TL_HANDOVER.md](TL_HANDOVER.md), [TEST_REPORT.md](TEST_REPORT.md), [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+- **6B** notification core/APIs; **6C** SMTP outbox + dispatcher; **6D** alert rules/templates + evaluators; **6E/6F** analytics + CSV/PDF (ReportLab added to requirements).
+- **8** `core/quota.py`, `/platform/*` (stats, usage, plans, subscriptions, suspend/reactivate, audit); org timezone now editable.
+- **7** frontend shell with role-based navigation and 9 page groups (see handover).
+- **9** `/health/live`, `/health/ready`, startup configuration check, `scripts/backup-db.ps1`, `scripts/restore-db.ps1`, `deploy/*` (untested), docs, `docs/API_REFERENCE.md`.
+- Tests: 192 backend (incl. PostgreSQL) + 24/24 browser E2E (dev and production build).
+- Not committed: all Phase 6B-9 work is in the working tree on `develop`.

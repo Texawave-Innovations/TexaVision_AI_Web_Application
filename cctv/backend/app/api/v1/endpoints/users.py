@@ -5,7 +5,7 @@ import uuid
 from fastapi import APIRouter, Query, Request
 from sqlalchemy import func, select
 
-from ....core import audit
+from ....core import audit, quota
 from ....core.deps import CurrentUser, DbSession, OrgId, perm
 from ....core.exceptions import ConflictError, ForbiddenError, ValidationError
 from ....core.security import hash_password
@@ -41,6 +41,7 @@ async def create_user(body: UserCreate, request: Request, db: DbSession, org_id:
     if (await db.execute(select(User.id).where(User.email == email))).first():
         raise ConflictError("Email already registered")
     org = await db.get(Organization, org_id)
+    await quota.enforce(db, org_id, "users")
     active = (await db.execute(select(func.count()).select_from(User).where(
         User.organization_id == org_id, User.is_active.is_(True)))).scalar_one()
     if active >= org.max_users:

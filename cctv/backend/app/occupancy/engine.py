@@ -332,7 +332,7 @@ class OccupancyEngine:
         if job.jpeg:
             ev.snapshot_path = await self._save_snapshot(ctx, ev.id, job.jpeg)
         n = await notify_vacancy(s, org_id=ctx.org_id, event_id=ev.id, seat_label=ctx.label, workstation_name=ctx.ws_name,
-                                 confirmed_at=ev.confirmed_at, confirm_seconds=job.confirm_seconds, roles_csv=job.roles)
+                                 confirmed_at=ev.confirmed_at, confirm_seconds=job.confirm_seconds, roles_csv=job.roles, seat_id=ev.seat_id)
         if n:
             ev.notified_at = self.now()
 

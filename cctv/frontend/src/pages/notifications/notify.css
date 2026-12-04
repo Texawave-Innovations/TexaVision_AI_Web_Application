@@ -1,0 +1,18 @@
+.bell-wrap { position: relative; display: inline-block; }
+.bell-btn { position: relative; }
+.bell-pop { position: absolute; right: 0; top: calc(100% + 6px); width: min(360px, 92vw); background: var(--panel, #fff);
+  border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); z-index: 50; padding: 10px; }
+.bell-item { display: block; width: 100%; text-align: left; padding: 8px; border: 0; border-top: 1px solid var(--line); background: transparent; cursor: pointer; }
+.bell-item:first-of-type { border-top: 0; }
+.notif-unread { font-weight: 600; border-left: 3px solid var(--accent, #3b82f6); padding-left: 8px; }
+.notif-item { padding: 10px 0; border-top: 1px solid var(--line); display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+.notif-item:first-child { border-top: 0; }
+.notif-body { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+.nt-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.nt-tabs button[aria-selected="true"] { font-weight: 700; border-bottom: 2px solid var(--accent, #3b82f6); }
+.nt-small { font-size: .8rem; opacity: .8; }
+.nt-checks { display: flex; flex-wrap: wrap; gap: 12px; }
+.nt-checks label { display: inline-flex; gap: 6px; align-items: center; }
+.nt-code { font-family: ui-monospace, monospace; font-size: .8rem; }
+.nt-textarea { width: 100%; min-height: 110px; font: inherit; }
+.nt-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }

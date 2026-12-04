@@ -48,8 +48,30 @@ async def lifespan(app: FastAPI):
         except Exception:  # pragma: no cover
             log.exception("Occupancy engine not started")
             occ = None
+    disp = None
+    try:  # Phase 6C: e-mail outbox dispatcher (idle when SMTP is not configured)
+        from .core.database import AsyncSessionLocal as _Session
+        from .notifications.dispatcher import Dispatcher
+        disp = Dispatcher(_Session)
+        disp.start()
+        from .notifications.alerts import AlertEvaluator
+        evaluator = AlertEvaluator(_Session)
+        evaluator.start()
+        app.state.alert_evaluator = evaluator
+    except Exception:  # pragma: no cover
+        log.exception("Notification dispatcher not started")
+    try:  # Phase 9: report configuration problems (never values); production refuses to start on errors
+        from .core.envcheck import enforce
+        enforce()
+    except RuntimeError:
+        raise
+    except Exception:  # pragma: no cover
+        log.exception("Configuration check failed to run")
     log.info("Started with %d camera(s): %s", len(cams), ", ".join(c.id for c in cams))
     yield
+    if disp is not None:
+        await disp.stop()
+        await app.state.alert_evaluator.stop()
     if occ is not None:
         await occ.stop()
     if saas_rt is not None:

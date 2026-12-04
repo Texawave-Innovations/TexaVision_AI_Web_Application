@@ -1,38 +1,90 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import App from './App.jsx'
+import NotificationBell from './components/NotificationBell.jsx'
 import { clearSession, hasSession, logout, me } from './lib/saasApi.js'
 import LoginPage from './pages/auth/LoginPage.jsx'
-import PlatformPage from './pages/PlatformPage.jsx'
 import './saas.css'
 
-// Two tabs: the ORIGINAL local CCTV dashboard (unchanged, default) and the multi-tenant platform.
+const PlatformPage = lazy(() => import('./pages/PlatformPage.jsx'))
+const DashboardPage = lazy(() => import('./pages/dashboard/DashboardPage.jsx'))
+const NotificationsPage = lazy(() => import('./pages/notifications/NotificationsPage.jsx'))
+const AlertsPage = lazy(() => import('./pages/alerts/AlertsPage.jsx'))
+const AnalyticsPage = lazy(() => import('./pages/analytics/AnalyticsPage.jsx'))
+const OrganizationPage = lazy(() => import('./pages/organization/OrganizationPage.jsx'))
+const PeoplePage = lazy(() => import('./pages/people/PeoplePage.jsx'))
+const AuditPage = lazy(() => import('./pages/audit/AuditPage.jsx'))
+const SuperAdminPage = lazy(() => import('./pages/platform/SuperAdminPage.jsx'))
+
+// Navigation. `show(user)` decides visibility from the signed-in user's permissions (the API enforces them again).
+// `org` items need an organization account; the Super Admin (platform) account only sees the Super Admin area.
+const has = (u, p) => u.permissions.includes(p)
+const NAV = [
+  { id: 'dashboard', label: 'Dashboard', org: true, show: () => true, Page: DashboardPage },
+  { id: 'cameras', label: 'Cameras & occupancy', org: true, show: (u) => has(u, 'cameras.read') || has(u, 'occupancy.read'), Page: PlatformPage },
+  { id: 'analytics', label: 'Analytics', org: true, show: (u) => has(u, 'analytics.read'), Page: AnalyticsPage },
+  { id: 'notifications', label: 'Notifications', org: true, show: () => true, Page: NotificationsPage },
+  { id: 'alerts', label: 'Alert rules', org: true, show: (u) => has(u, 'notifications.manage'), Page: AlertsPage },
+  { id: 'organization', label: 'Organization', org: true, show: (u) => has(u, 'org.read') || has(u, 'structure.read'), Page: OrganizationPage },
+  { id: 'people', label: 'People', org: true, show: (u) => has(u, 'employees.read') || has(u, 'users.read'), Page: PeoplePage },
+  { id: 'audit', label: 'Audit log', org: true, show: (u) => has(u, 'audit.read'), Page: AuditPage },
+  { id: 'platform', label: 'Super Admin', org: false, show: (u) => has(u, 'platform.manage'), Page: SuperAdminPage },
+]
+
+const route = () => (window.location.hash.replace(/^#\/?/, '') || 'local')
+
 export default function Shell() {
-  const [tab, setTab] = useState('local')
+  const [page, setPage] = useState(route())
   const [user, setUser] = useState(null)
   const [checking, setChecking] = useState(hasSession())
+  const [menu, setMenu] = useState(false)
 
   const loadMe = async () => { try { setUser(await me()) } catch { clearSession(); setUser(null) } setChecking(false) }
   useEffect(() => { if (hasSession()) loadMe(); else setChecking(false) }, [])
+  useEffect(() => {
+    const on = () => { setPage(route()); setMenu(false) }
+    window.addEventListener('hashchange', on); return () => window.removeEventListener('hashchange', on)
+  }, [])
+
+  const isPlatform = !!user && user.user.organization_id == null
+  const items = useMemo(() => (user ? NAV.filter((n) => (isPlatform ? !n.org : true) && n.show(user)) : []), [user, isPlatform])
+  const go = (id) => { window.location.hash = `/${id}` }
+  const signOut = async () => { await logout(); setUser(null); go('local') }
+  const afterLogin = async () => { await loadMe(); go(page === 'local' || !page ? 'dashboard' : page) }
+
+  const current = items.find((n) => n.id === page)
+  const fallback = items[0]
+
+  let body
+  if (page === 'local') body = <App />
+  else if (checking) body = <div className="app"><p className="sub">Loading…</p></div>
+  else if (!user) body = <div className="app"><LoginPage onDone={afterLogin} /></div>
+  else if (!current) {
+    body = <div className="app"><div className="banner">That page is not available for your role.
+      {fallback && <> <button className="link" onClick={() => go(fallback.id)}>Go to {fallback.label}</button></>}</div></div>
+  } else {
+    const P = current.Page
+    body = <div className="app"><Suspense fallback={<p className="sub">Loading…</p>}><P user={user} permissions={user.permissions} /></Suspense></div>
+  }
 
   return (
     <>
-      <nav className="shell-tabs">
-        <button className={tab === 'local' ? 'active' : ''} onClick={() => setTab('local')}>Local dashboard</button>
-        <button className={tab === 'platform' ? 'active' : ''} onClick={() => setTab('platform')}>Platform cameras</button>
-        {user && tab === 'platform' && (
-          <span className="who">{user.user.full_name} · {user.organization_name}
-            <button className="link" onClick={async () => { await logout(); setUser(null) }}>Sign out</button></span>
+      <header className="topbar">
+        <strong className="brand">TexaVision AI</strong>
+        <button className="burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>☰</button>
+        <nav className={`topnav ${menu ? 'open' : ''}`} aria-label="Main">
+          <button className={page === 'local' ? 'active' : ''} onClick={() => go('local')}>Local dashboard</button>
+          {items.map((n) => <button key={n.id} className={page === n.id ? 'active' : ''} onClick={() => go(n.id)}>{n.label}</button>)}
+          {!user && !checking && <button className={page !== 'local' ? 'active' : ''} onClick={() => go('dashboard')}>Sign in</button>}
+        </nav>
+        {user && (
+          <span className="who">
+            {!isPlatform && <NotificationBell onOpen={() => go('notifications')} />}
+            <span className="who-name">{user.user.full_name}{user.organization_name ? ` · ${user.organization_name}` : ' · Platform'}</span>
+            <button className="link" onClick={signOut}>Sign out</button>
+          </span>
         )}
-      </nav>
-      {tab === 'local' && <App />}
-      {tab === 'platform' && (
-        <div className="app">
-          {checking ? <p className="sub">Loading…</p>
-            : !user ? <LoginPage onDone={loadMe} />
-            : (user.permissions.includes('cameras.read') || user.permissions.includes('occupancy.read')) ? <PlatformPage permissions={user.permissions} />
-            : <div className="banner">Your role does not have access to cameras.</div>}
-        </div>
-      )}
+      </header>
+      {body}
     </>
   )
 }

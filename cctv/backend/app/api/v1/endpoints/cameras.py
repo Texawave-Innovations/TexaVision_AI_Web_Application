@@ -12,7 +12,7 @@ from ....config import Settings
 from ....camera_integration.runtime import path_name
 from ....camera_integration.service import ConnParams, resolve_and_probe
 from ....camera_integration.source import TargetRejected, resolve_host
-from ....core import audit, vault
+from ....core import audit, quota, vault
 from ....core.deps import DbSession, OrgId, perm
 from ....core.exceptions import ConflictError, NotFoundError, ServiceUnavailableError, ValidationError
 from ....models.auth import User
@@ -128,6 +128,7 @@ async def create_camera(body: CameraCreate, request: Request, db: DbSession, org
     org = await db.get(Organization, org_id)
     if org is None:
         raise NotFoundError("Organization not found")
+    await quota.enforce(db, org_id, "cameras")
     count = (await db.execute(select(func.count()).select_from(CameraRegistry)
                               .where(CameraRegistry.organization_id == org_id))).scalar_one()
     if count >= org.max_cameras:

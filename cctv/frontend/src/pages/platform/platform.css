@@ -1,0 +1,16 @@
+.platform .sub-tabs { flex-wrap: wrap; }
+.platform label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
+.platform label.check { flex-direction: row; align-items: center; gap: 8px; margin: 10px 0; }
+.platform .pl-inline { flex-direction: row; align-items: center; gap: 8px; }
+.platform .pl-field { margin: 10px 0; }
+.platform .pl-field textarea { width: 100%; box-sizing: border-box; }
+.platform .pl-actions { white-space: nowrap; }
+.platform .pl-actions button { margin-right: 6px; }
+.pl-form { border-top: 1px solid var(--line); padding: 8px 0 12px; }
+.pl-form label, .modal-body label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
+.modal-body label.check { flex-direction: row; align-items: center; gap: 8px; }
+.pl-form h4, .modal-body h4 { margin: 14px 0 8px; }
+@media (max-width: 640px) {
+  .platform .pl-actions { white-space: normal; }
+  .platform .pl-inline { flex-direction: column; align-items: stretch; }
+}

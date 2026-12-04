@@ -9,3 +9,7 @@ __pycache__/
 *.pyc
 backend/data/
 frontend/dist.bak-before-phase4/
+backups/
+deploy/.env.production
+deploy/certs/
+frontend/dist.bak-before-phase7/

@@ -30,12 +30,22 @@ class OrganizationRead(IdTimestamps):
     is_active: bool
     max_cameras: int
     max_users: int
+    timezone: str = "UTC"
 
 
 class OrganizationUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=2, max_length=255)
+    timezone: str | None = Field(default=None, max_length=64)
     domain: str | None = Field(default=None, max_length=255)
     logo_url: str | None = Field(default=None, max_length=512)
+
+    @field_validator("timezone")
+    @classmethod
+    def _tz(cls, v):
+        if v is not None:
+            from ..analytics.compute import get_tz
+            get_tz(v)                      # raises ValueError -> 422 for an unknown IANA name
+        return v
 
 
 class PlatformOrganizationUpdate(OrganizationUpdate):

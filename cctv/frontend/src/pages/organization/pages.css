@@ -1,0 +1,6 @@
+.pg-tabs { flex-wrap: wrap; }
+.pg-perms { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 14px; margin: 10px 0; }
+.pg-perms label.check { align-self: auto; padding: 0; color: var(--text); }
+.pg-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pg-form { display: grid; gap: 12px; }
+.pg-wide { grid-column: 1 / -1; }
