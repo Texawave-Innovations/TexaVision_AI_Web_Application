@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { ActionStatus, Badge, Empty, ErrorBox, Loading, Stat, useAction, useAsync, can, fmtDuration } from '../../components/ui.jsx'
+import { ActionStatus, Badge, Empty, useAction, useAsync, can, fmtDuration } from '../../components/ui.jsx'
+import { BarList, Card, Donut, EmptyState, ErrorState, Icon, KpiCard, KpiGrid, PageHeader, Segmented, SkeletonBlock, StackBar, TrendChart } from '../../components/kit.jsx'
 import {
   analyticsCameras, analyticsSeats, analyticsSummary, analyticsTimeseries, analyticsWorkstations, currentOrganization,
   exportReport, listCamerasForFilter, listTeams, listWorkstationsForFilter,
@@ -83,48 +84,6 @@ const CAM_COLS = [
   { key: 'seats', label: 'Seats' }, ...common,
 ]
 
-// Hand-written SVG bar chart. A null utilization_pct means "no data" and is drawn as a hatched gap, never as 0.
-function TrendChart({ items, period }) {
-  const W = 720, H = 260, L = 40, R = 10, T = 12, B = 44
-  const iw = W - L - R, ih = H - T - B
-  const n = items.length
-  const slot = iw / Math.max(n, 1), bw = Math.max(1, Math.min(48, slot * 0.7))
-  const every = Math.max(1, Math.ceil(n / 12))
-  const y = (v) => T + ih - (v / 100) * ih
-  const withData = items.filter((i) => i.utilization_pct != null).length
-  return (
-    <svg className="an-chart" viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-labelledby="an-chart-t an-chart-d">
-      <title id="an-chart-t">Seat utilization per {period.replace('ly', '').replace('dai', 'day')}</title>
-      <desc id="an-chart-d">
-        Bar chart of utilization percent for {n} periods; {withData} have data and {n - withData} have no data. The same values are listed in the table below the chart.
-      </desc>
-      <defs>
-        <pattern id="an-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" strokeWidth="2" opacity="0.35" />
-        </pattern>
-      </defs>
-      {[0, 25, 50, 75, 100].map((t) => (
-        <g key={t}>
-          <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} className="an-grid" />
-          <text x={L - 6} y={y(t) + 4} textAnchor="end" className="an-axis">{t}%</text>
-        </g>))}
-      {items.map((it, i) => {
-        const cx = L + slot * i + slot / 2, x = cx - bw / 2
-        const v = it.utilization_pct
-        return (
-          <g key={it.bucket}>
-            <title>{v == null ? `${it.bucket}: no data` : `${it.bucket}: ${v.toFixed(1)}% utilization`}</title>
-            {v == null
-              ? <rect x={x} y={T} width={bw} height={ih} fill="url(#an-hatch)" className="an-nodata" />
-              : <rect x={x} y={y(v)} width={bw} height={Math.max(0, T + ih - y(v))} className="an-barrect" rx="2" />}
-            {i % every === 0 && (
-              <text x={cx} y={H - B + 14} textAnchor="end" className="an-axis" transform={`rotate(-35 ${cx} ${H - B + 14})`}>{it.bucket}</text>)}
-          </g>)
-      })}
-      {withData === 0 && <text x={W / 2} y={H / 2} textAnchor="middle" className="an-axis">No data for this range</text>}
-    </svg>)
-}
-
 export default function AnalyticsPage({ user }) {
   const canExport = can(user, 'reports.export')
   const org = useAsync(currentOrganization, [])
@@ -136,10 +95,12 @@ export default function AnalyticsPage({ user }) {
   const [to, setTo] = useState(iso(new Date()))
   const [tzOver, setTzOver] = useState('')
   const [period, setPeriod] = useState('daily')
+  const [chartMode, setChartMode] = useState('area')
   const [cameraId, setCameraId] = useState('')
   const [wsId, setWsId] = useState('')
   const [teamId, setTeamId] = useState('')
   const [report, setReport] = useState('seats')
+  const [showFilters, setShowFilters] = useState(false)
   const [runExport, exSt, clearEx] = useAction()
 
   const orgTz = org.data?.timezone || 'UTC'
@@ -158,6 +119,11 @@ export default function AnalyticsPage({ user }) {
   }, [key, rangeBad])
   const series = useAsync(async () => (rangeBad ? null : analyticsTimeseries({ ...base, period })), [key, period, rangeBad])
 
+  const range = (() => {
+    const a = new Date(from), b = new Date(to)
+    const span = Math.round((b - a) / 86400000) + 1
+    return span === 7 ? 7 : span === 30 ? 30 : to === iso(new Date()) && from === iso(new Date(new Date().getFullYear(), new Date().getMonth(), 1)) ? 'month' : null
+  })()
   const preset = (kind) => {
     const now = new Date()
     setTo(iso(now))
@@ -171,127 +137,145 @@ export default function AnalyticsPage({ user }) {
   }, [])
   const sum = main.data?.summary
   const noSeats = sum && sum.seats_monitored === 0
+  const activeFilters = [cameraId, wsId, teamId, tz].filter(Boolean).length
+  const periodLabel = { daily: 'day', weekly: 'week', monthly: 'month' }[period]
+
+  const topSeats = useMemo(() => (main.data?.seats || []).filter((s) => s.utilization_pct != null)
+    .sort((a, b) => b.utilization_pct - a.utilization_pct).map((s) => ({ label: `${s.workstation} · ${s.seat}`, value: s.utilization_pct,
+      sub: `occupied ${hours(s.occupied_seconds)} · ${s.vacancy_events} vacancy event(s)` })), [main.data])
+  const noDataSeats = (main.data?.seats || []).filter((s) => s.utilization_pct == null).length
 
   return (
     <div className="analytics">
-      <h1 className="page-title">Analytics</h1>
+      <PageHeader icon="chart" title="Analytics" crumbs={['Insights']}
+        subtitle={`Seat utilization, occupancy and vacancy insights. Timezone: ${tz || orgTz}${tz ? ' (override)' : ' (organization default)'}.`}
+        actions={canExport && (<>
+          <label className="an-inline">Export<select value={report} onChange={(e) => setReport(e.target.value)} aria-label="Report to export">
+            {REPORTS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+          <button disabled={exSt.busy || !!rangeBad} onClick={() => doExport('csv')}><Icon name="download" size={15} /> {exSt.busy ? 'Exporting…' : 'CSV'}</button>
+          <button disabled={exSt.busy || !!rangeBad} onClick={() => doExport('pdf')}><Icon name="download" size={15} /> {exSt.busy ? 'Exporting…' : 'PDF'}</button>
+        </>)} />
+      <ActionStatus st={exSt} clear={clearEx} />
 
-      <section className="panel" aria-label="Report controls">
-        <div className="toolbar">
-          <span className="sub">Quick range:</span>
-          <button onClick={() => preset(7)}>Last 7 days</button>
-          <button onClick={() => preset(30)}>Last 30 days</button>
-          <button onClick={() => preset('month')}>This month</button>
+      <Card label="Report controls" className="an-controls">
+        <div className="an-bar-row">
+          <Segmented label="Quick range" value={range} onChange={preset} options={[[7, 'Last 7 days'], [30, 'Last 30 days'], ['month', 'This month']]} />
+          <div className="an-dates">
+            <label>From<input type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} /></label>
+            <label>To<input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} /></label>
+          </div>
+          <button onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters}><Icon name="filter" size={15} /> Filters{activeFilters ? ` (${activeFilters})` : ''}</button>
         </div>
-        <div className="fields">
-          <label>From<input type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} /></label>
-          <label>To<input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} /></label>
-          <label>Timezone
-            <input list="an-zones" value={tzOver} placeholder={`Organization default: ${orgTz}`}
-              onChange={(e) => setTzOver(e.target.value)} />
-            <datalist id="an-zones">{zones.map((z) => <option key={z} value={z} />)}</datalist>
-          </label>
-          <label>Trend period
-            <select value={period} onChange={(e) => setPeriod(e.target.value)}>
-              <option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option>
-            </select>
-          </label>
-          <label>Camera
-            <select value={cameraId} onChange={(e) => setCameraId(e.target.value)}>
-              <option value="">All cameras</option>
-              {(cams.data?.items || []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
-          </label>
-          <label>Workstation
-            <select value={wsId} onChange={(e) => setWsId(e.target.value)}>
-              <option value="">All workstations</option>
-              {(wss.data?.items || []).map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
-            </select>
-          </label>
-          <label>Team
-            <select value={teamId} onChange={(e) => setTeamId(e.target.value)}>
-              <option value="">All teams</option>
-              {(teams.data || []).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-            </select>
-          </label>
-        </div>
-        <p className="sub">
-          Timezone in use: {tz || orgTz}{tz ? ' (override)' : ' (organization default)'}.
-          {(cams.error || wss.error || teams.error) && ' Some filter lists could not be loaded.'}
-        </p>
-        {rangeBad && <div className="banner" role="alert">{rangeBad}</div>}
-        {canExport && (
-          <div className="toolbar an-export">
-            <label className="an-inline">Export
-              <select value={report} onChange={(e) => setReport(e.target.value)}>
-                {REPORTS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+        {showFilters && (
+          <div className="fields an-filters">
+            <label>Camera
+              <select value={cameraId} onChange={(e) => setCameraId(e.target.value)}>
+                <option value="">All cameras</option>
+                {(cams.data?.items || []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </label>
-            <button disabled={exSt.busy || !!rangeBad} onClick={() => doExport('csv')}>{exSt.busy ? 'Exporting…' : 'Download CSV'}</button>
-            <button disabled={exSt.busy || !!rangeBad} onClick={() => doExport('pdf')}>{exSt.busy ? 'Exporting…' : 'Download PDF'}</button>
+            <label>Workstation
+              <select value={wsId} onChange={(e) => setWsId(e.target.value)}>
+                <option value="">All workstations</option>
+                {(wss.data?.items || []).map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
+              </select>
+            </label>
+            <label>Team
+              <select value={teamId} onChange={(e) => setTeamId(e.target.value)}>
+                <option value="">All teams</option>
+                {(teams.data || []).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+              </select>
+            </label>
+            <label>Timezone
+              <input list="an-zones" value={tzOver} placeholder={`Organization default: ${orgTz}`} onChange={(e) => setTzOver(e.target.value)} />
+              <datalist id="an-zones">{zones.map((z) => <option key={z} value={z} />)}</datalist>
+            </label>
+            {activeFilters > 0 && <button onClick={() => { setCameraId(''); setWsId(''); setTeamId(''); setTzOver('') }}>Clear filters</button>}
+            {(cams.error || wss.error || teams.error) && <p className="sub">Some filter lists could not be loaded.</p>}
           </div>)}
-        <ActionStatus st={exSt} clear={clearEx} />
-      </section>
+        {rangeBad && <div className="banner" role="alert">{rangeBad}</div>}
+      </Card>
 
-      {main.loading && <Loading text="Loading analytics…" />}
-      <ErrorBox error={main.error} onRetry={main.reload} />
+      {main.loading && !main.data && <KpiGrid>{[0, 1, 2, 3].map((i) => <KpiCard key={i} icon="chart" label="Loading" loading />)}</KpiGrid>}
+      {main.error && <ErrorState error={main.error} onRetry={main.reload} title="Could not load analytics" />}
 
       {noSeats && (
-        <Empty>No seats are being monitored for these filters. Add seats to a workstation in Seat monitoring to see analytics.</Empty>)}
+        <EmptyState icon="seat" title="No monitored seats for these filters">Add seats to a workstation (Cameras &amp; occupancy → Edit seat regions) to see analytics. Clear the filters if you expected data.</EmptyState>)}
 
       {sum && !noSeats && (
         <>
-          <div className="stats">
-            <Stat label="Utilization" value={pct(sum.utilization_pct) ?? 'No data'} hint={`${sum.from} to ${sum.to}`} />
-            <Stat label="Occupied" value={hours(sum.occupied_seconds)} />
-            <Stat label="Empty" value={hours(sum.empty_seconds)} />
-            <Stat label="Unknown" value={hours(sum.unknown_seconds)} />
-            <Stat label="Vacancy events" value={sum.vacancy_events} />
-            <Stat label="Avg vacancy" value={fmtDuration(sum.avg_vacancy_seconds)} />
-            <Stat label="Longest vacancy" value={fmtDuration(sum.longest_vacancy_seconds)} />
-            <Stat label="Seats monitored" value={sum.seats_monitored} />
-            <Stat label="Cameras online" value={`${sum.cameras_online} / ${sum.cameras_total}`} />
+          <KpiGrid>
+            <KpiCard icon="trend" tone="blue" label="Utilization" value={sum.utilization_pct == null ? null : Math.round(sum.utilization_pct * 10) / 10} unit="%" hint={`${sum.from} to ${sum.to}`} unavailable="No data in range" />
+            <KpiCard icon="users" tone="green" label="Occupied time" value={sum.occupied_seconds == null ? null : hours(sum.occupied_seconds)} hint="seats in use" />
+            <KpiCard icon="seat" tone="red" label="Vacancy events" value={sum.vacancy_events} hint={`avg ${fmtDuration(sum.avg_vacancy_seconds)} · longest ${fmtDuration(sum.longest_vacancy_seconds)}`} />
+            <KpiCard icon="grid" tone="violet" label="Seats monitored" value={sum.seats_monitored} />
+            <KpiCard icon="camera" tone={sum.cameras_online === sum.cameras_total ? 'green' : 'amber'} label="Cameras online" value={`${sum.cameras_online} / ${sum.cameras_total}`} />
+          </KpiGrid>
+
+          <Card title="Utilization trend" subtitle={`Per ${periodLabel}. Hover or tap a point for details.`} icon="trend" label="Utilization trend"
+            actions={<>
+              <Segmented label="Trend period" value={period} onChange={setPeriod} options={[['daily', 'Daily'], ['weekly', 'Weekly'], ['monthly', 'Monthly']]} />
+              <Segmented label="Chart type" value={chartMode} onChange={setChartMode} options={[['area', 'Line'], ['bar', 'Bars']]} />
+            </>}>
+            {series.error ? <ErrorState error={series.error} onRetry={series.reload} />
+              : series.loading && !series.data ? <SkeletonBlock rows={6} />
+                : series.data && (series.data.items.length === 0
+                  ? <EmptyState icon="chart" title="No periods in this range" />
+                  : (
+                    <>
+                      <TrendChart mode={chartMode} name="Utilization" height={280} data={series.data.items.map((i) => ({ label: i.bucket, value: i.utilization_pct == null ? null : Math.round(i.utilization_pct * 10) / 10,
+                        detail: [`Occupied ${hours(i.occupied_seconds)}`, `Empty ${hours(i.empty_seconds)}`, `Unknown ${hours(i.unknown_seconds)}`] }))} />
+                      <p className="sub">Hatched = no data was recorded for that period (not 0%).</p>
+                      <details>
+                        <summary>View chart data as a table</summary>
+                        <div className="table-wrap">
+                          <table className="tbl">
+                            <caption className="an-sr">Utilization per period</caption>
+                            <thead><tr><th scope="col">Period</th><th scope="col">Utilization</th><th scope="col">Occupied</th><th scope="col">Empty</th><th scope="col">Unknown</th></tr></thead>
+                            <tbody>
+                              {series.data.items.map((i) => (
+                                <tr key={i.bucket}><td>{i.bucket}</td><td>{pct(i.utilization_pct) ?? 'No data'}</td>
+                                  <td>{hours(i.occupied_seconds)}</td><td>{hours(i.empty_seconds)}</td><td>{hours(i.unknown_seconds)}</td></tr>))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </details>
+                    </>))}
+          </Card>
+
+          <div className="layout-2 an-split">
+            <Card title="Where the time went" subtitle="Occupied vs empty vs unknown" icon="clock">
+              <StackBar parts={[
+                { label: 'Occupied', value: sum.occupied_seconds, tone: 'green', fmt: hours },
+                { label: 'Empty', value: sum.empty_seconds, tone: 'red', fmt: hours },
+                { label: 'Unknown', value: sum.unknown_seconds, tone: 'muted', fmt: hours }]} />
+              <p className="sub">Unknown = camera offline, stale or uncertain frames. It is never counted as empty.</p>
+            </Card>
+            <Card title="Camera status" icon="camera">
+              <Donut center={`${sum.cameras_online}/${sum.cameras_total}`} sub="online"
+                segments={[{ label: 'Online', value: sum.cameras_online, tone: 'green' }, { label: 'Offline / other', value: Math.max(0, sum.cameras_total - sum.cameras_online), tone: 'red' }]} />
+            </Card>
           </div>
 
-          <section className="panel" aria-label="Utilization trend">
-            <h3>Utilization trend ({period})</h3>
-            {series.loading && <Loading />}
-            <ErrorBox error={series.error} onRetry={series.reload} />
-            {series.data && (series.data.items.length === 0
-              ? <Empty>No periods in this range.</Empty>
-              : (
-                <>
-                  <TrendChart items={series.data.items} period={period} />
-                  <p className="sub">Hatched columns mean no data was recorded for that period (not 0%).</p>
-                  <details>
-                    <summary>View chart data as a table</summary>
-                    <div className="table-wrap">
-                      <table className="tbl">
-                        <caption className="an-sr">Utilization per period</caption>
-                        <thead><tr><th scope="col">Period</th><th scope="col">Utilization</th><th scope="col">Occupied</th><th scope="col">Empty</th><th scope="col">Unknown</th></tr></thead>
-                        <tbody>
-                          {series.data.items.map((i) => (
-                            <tr key={i.bucket}><td>{i.bucket}</td><td>{pct(i.utilization_pct) ?? 'No data'}</td>
-                              <td>{hours(i.occupied_seconds)}</td><td>{hours(i.empty_seconds)}</td><td>{hours(i.unknown_seconds)}</td></tr>))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </details>
-                </>))}
-          </section>
+          <div className="layout-2 an-split">
+            <Card title="Most used seats" subtitle="Ranked by utilization" icon="seat">
+              <BarList rows={topSeats.slice(0, 8)} empty="No seat has data in this range" tone="blue" />
+              {noDataSeats > 0 && <p className="sub">{noDataSeats} seat(s) have no data in this range and are not ranked.</p>}
+            </Card>
+            <Card title="Camera utilization" icon="camera">
+              <BarList empty="No camera data" rows={main.data.cameras.map((c) => ({ label: c.camera, value: c.utilization_pct, sub: `${c.seats} seat(s) · ${c.status || 'status unknown'}` }))} tone="violet" />
+            </Card>
+          </div>
 
-          <section className="panel" aria-label="Seats">
-            <h3>Seats</h3>
+          <Card title="Seats" subtitle="Click a column to sort" icon="seat" label="Seats">
             <SortTable caption="Utilization per seat" rows={main.data.seats} columns={SEAT_COLS} empty="No seat data." />
-          </section>
-          <section className="panel" aria-label="Workstations">
-            <h3>Workstations</h3>
+          </Card>
+          <Card title="Workstations" icon="grid" label="Workstations">
             <SortTable caption="Utilization per workstation" rows={main.data.workstations} columns={WS_COLS} empty="No workstation data." />
-          </section>
-          <section className="panel" aria-label="Cameras">
-            <h3>Cameras</h3>
+          </Card>
+          <Card title="Cameras" icon="camera" label="Cameras">
             <SortTable caption="Utilization per camera" rows={main.data.cameras} columns={CAM_COLS} empty="No camera data." />
-          </section>
+          </Card>
         </>)}
     </div>)
 }

@@ -1,41 +1,58 @@
 import { useEffect, useState } from 'react'
 import { ActionStatus, Badge, Empty, ErrorBox, Loading, Pager, fmtDate, useAction, useAsync } from '../../components/ui.jsx'
-import { deliveryStatus, hasPerm, getPreferences, listNotifications, markAllRead, markRead, relTime, savePreferences, sendTestEmail } from '../../lib/api/notify.js'
+import { deliveryStatus, hasPerm, getPreferences, listNotifications, markAllRead, markRead, relTime, savePreferences, sendTestEmail, unreadCount } from '../../lib/api/notify.js'
+import { Card, EmptyState, ErrorState, Icon, KpiCard, KpiGrid, PageHeader, Segmented, SkeletonBlock, StatusDot } from '../../components/kit.jsx'
 import './notify.css'
 
 const LIMIT = 20
 
-function Inbox() {
-  const [unreadOnly, setUnreadOnly] = useState(false)
-  const [offset, setOffset] = useState(0)
-  const { data, error, loading, reload } = useAsync(() => listNotifications({ limit: LIMIT, offset, unread: unreadOnly ? 'true' : '' }), [offset, unreadOnly])
-  const [run, st, clear] = useAction()
+const dayKey = (v) => { const d = new Date(v), t = new Date(); const y = new Date(); y.setDate(t.getDate() - 1)
+  return d.toDateString() === t.toDateString() ? 'Today' : d.toDateString() === y.toDateString() ? 'Yesterday' : 'Earlier' }
 
+function Inbox({ onChanged }) {
+  const [filter, setFilter] = useState('all')
+  const [offset, setOffset] = useState(0)
+  const { data, error, loading, reload } = useAsync(() => listNotifications({ limit: LIMIT, offset, unread: filter === 'unread' ? 'true' : '' }), [offset, filter])
+  const [run, st, clear] = useAction()
+  const after = () => { reload(); onChanged?.() }
+  const groups = {}
+  for (const n of data?.items || []) (groups[dayKey(n.created_at)] ||= []).push(n)
   return (
-    <section className="panel" aria-label="Inbox">
-      <div className="toolbar">
-        <label className="check"><input type="checkbox" checked={unreadOnly} onChange={(e) => { setOffset(0); setUnreadOnly(e.target.checked) }} /> Unread only</label>
-        <button style={{ marginLeft: 'auto' }} disabled={st.busy}
-          onClick={async () => { if (await run(markAllRead, 'All notifications marked as read')) reload() }}>Mark all read</button>
-        <button onClick={reload} disabled={loading}>Refresh</button>
-      </div>
+    <>
+      <PageActions>
+        <Segmented label="Filter" value={filter} onChange={(v) => { setOffset(0); setFilter(v) }} options={[['all', 'All'], ['unread', 'Unread']]} />
+        <button disabled={st.busy} onClick={async () => { if (await run(markAllRead, 'All notifications marked as read')) after() }}><Icon name="check" size={15} /> Mark all read</button>
+        <button onClick={reload} disabled={loading} aria-label="Refresh"><Icon name="refresh" size={15} /> Refresh</button>
+      </PageActions>
       <ActionStatus st={st} clear={clear} />
-      <ErrorBox error={error} onRetry={reload} />
-      {loading && !data ? <Loading /> : data && (data.items.length === 0 ? <Empty>{unreadOnly ? 'No unread notifications' : 'No notifications'}</Empty> : (
-        <div>
-          {data.items.map((n) => (
-            <div key={n.id} className="notif-item">
-              <div className={`notif-body ${n.is_read ? '' : 'notif-unread'}`}>
-                <div>{n.subject || n.body}</div>
-                {n.subject && <div className="sub">{n.body}</div>}
-                <div className="nt-small" title={fmtDate(n.created_at)}>{relTime(n.created_at)} · {fmtDate(n.created_at)}</div>
-              </div>
-              {n.is_read ? <Badge>Read</Badge>
-                : <button disabled={st.busy} onClick={async () => { if (await run(() => markRead(n.id), 'Marked as read')) reload() }}>Mark read</button>}
-            </div>))}
-          <Pager total={data.total} limit={LIMIT} offset={offset} onChange={setOffset} />
-        </div>))}
-    </section>)
+      <Card title="Inbox" subtitle={data ? `${data.total} notification(s)${filter === 'unread' ? ' unread' : ''}` : undefined} icon="bell" label="Inbox">
+        {error ? <ErrorState error={error} onRetry={reload} />
+          : loading && !data ? <SkeletonBlock rows={5} label="Loading notifications" />
+            : data && (data.items.length === 0
+              ? <EmptyState icon="bell" title={filter === 'unread' ? 'No unread notifications' : 'No notifications yet'}>{filter === 'unread' ? 'You are all caught up.' : 'Alerts from your alert rules (empty seats, camera offline) will appear here.'}</EmptyState>
+              : (
+                <>
+                  {['Today', 'Yesterday', 'Earlier'].filter((g) => groups[g]).map((g) => (
+                    <div key={g} className="nt-group">
+                      <h3 className="nt-day">{g}</h3>
+                      <ul className="feed nt-feed">
+                        {groups[g].map((n) => (
+                          <li key={n.id} className={n.is_read ? '' : 'nt-unreadrow'}>
+                            <span className={`feed-ico ${n.is_read ? 'tone-muted' : 'tone-amber'}`}><Icon name={n.is_read ? 'check' : 'alert'} size={15} /></span>
+                            <div className="feed-main">
+                              <strong>{n.subject || n.body}</strong>
+                              {n.subject && <small className="nt-body">{n.body}</small>}
+                              <small title={fmtDate(n.created_at)}>{relTime(n.created_at)} · {fmtDate(n.created_at)}</small>
+                            </div>
+                            {n.is_read ? <Badge>Read</Badge>
+                              : <button disabled={st.busy} onClick={async () => { if (await run(() => markRead(n.id), 'Marked as read')) after() }}>Mark read</button>}
+                          </li>))}
+                      </ul>
+                    </div>))}
+                  <Pager total={data.total} limit={LIMIT} offset={offset} onChange={setOffset} />
+                </>))}
+      </Card>
+    </>)
 }
 
 function Delivery() {
@@ -46,8 +63,7 @@ function Delivery() {
     if (r) setTimeout(reload, 1500)
   }
   return (
-    <section className="panel" aria-label="E-mail delivery">
-      <h3>E-mail delivery</h3>
+    <Card title="E-mail delivery" icon="mail" label="E-mail delivery">
       <ErrorBox error={error} onRetry={reload} />
       {loading && !data ? <Loading /> : data && (<>
         <p>SMTP: {data.smtp_configured ? <Badge kind="good">Configured</Badge> : <Badge kind="bad">Not configured</Badge>}
@@ -65,7 +81,7 @@ function Delivery() {
         <button onClick={reload} disabled={loading}>Refresh status</button>
       </div>
       <ActionStatus st={st} clear={clear} />
-    </section>)
+    </Card>)
 }
 
 function Preferences({ manage }) {
@@ -79,7 +95,7 @@ function Preferences({ manage }) {
     if (r) reload()
   }
   return (<>
-    <section className="panel" aria-label="Preferences">
+    <Card title="Notification preferences" icon="bell" label="Preferences">
       <p className="sub">Choose how you want to be notified for each event. E-mail is opt-in (off unless you enable it) and is only delivered
         if the server has SMTP configured.</p>
       <ErrorBox error={error} onRetry={reload} />
@@ -96,21 +112,24 @@ function Preferences({ manage }) {
         <div className="toolbar" style={{ marginTop: 10 }}><button disabled={st.busy} onClick={save}>{st.busy ? 'Saving…' : 'Save preferences'}</button></div>
       </>))}
       <ActionStatus st={st} clear={clear} />
-    </section>
+    </Card>
     {manage && <Delivery />}
   </>)
 }
 
+function PageActions({ children }) { return <div className="nt-actions">{children}</div> }
+
 export default function NotificationsPage({ user, permissions }) {
   const [tab, setTab] = useState('inbox')
   const manage = hasPerm(user, permissions, 'notifications.manage')
+  const unread = useAsync(unreadCount, [])
   return (
-    <div>
-      <h1 className="page-title">Notifications</h1>
-      <div className="nt-tabs" role="tablist">
-        {[['inbox', 'Inbox'], ['prefs', 'Preferences']].map(([k, l]) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>))}
-      </div>
-      {tab === 'inbox' ? <Inbox /> : <Preferences manage={manage} />}
+    <div className="notifs">
+      <PageHeader icon="bell" title="Notifications" crumbs={['Alerts']} subtitle="Alerts and events for your organization, and how you want to receive them."
+        actions={<Segmented tabs label="Section" value={tab} onChange={setTab} options={[['inbox', 'Inbox'], ['prefs', 'Preferences']]} />} />
+      <KpiGrid>
+        <KpiCard icon="bell" tone={unread.data?.unread ? 'amber' : 'muted'} label="Unread" value={unread.data ? unread.data.unread : null} loading={unread.loading && !unread.data} hint={unread.data?.unread ? 'need your attention' : 'all caught up'} />
+      </KpiGrid>
+      {tab === 'inbox' ? <Inbox onChanged={unread.reload} /> : <Preferences manage={manage} />}
     </div>)
 }

@@ -4,6 +4,7 @@ import {
   assignSubscription, createPlan, legacyCameras, linkLegacyCamera, listPlans, orgPayments, recordPayment, renewSubscription, orgDetail, orgSubscriptions, platformAudit, platformStats, platformUsage,
   reactivateOrg, suspendOrg, updateOrgLimits, updatePlan, updateSubscription,
 } from '../../lib/api/platform.js'
+import { Card, EmptyState, ErrorState, Donut, Icon, KpiCard, KpiGrid, PageHeader, SearchBox, Segmented, SkeletonBlock } from '../../components/kit.jsx'
 import './platform.css'
 
 const SUB_KIND = { active: 'good', trial: 'warn', expired: 'bad', cancelled: 'bad', suspended: 'bad' }
@@ -18,44 +19,42 @@ const money = (v) => Number(v).toLocaleString(undefined, { minimumFractionDigits
 // ---------------------------------------------------------------- Overview
 function Overview() {
   const { data: s, error, loading, reload } = useAsync(platformStats, [])
-  if (loading) return <Loading />
-  if (error) return <ErrorBox error={error} onRetry={reload} />
-  if (!s) return <Empty>No statistics available.</Empty>
+  if (loading && !s) return <><KpiGrid>{[0, 1, 2, 3, 4, 5].map((i) => <KpiCard key={i} loading label="Loading" />)}</KpiGrid><SkeletonBlock rows={4} label="Loading platform statistics" /></>
+  if (error) return <ErrorState error={error} onRetry={reload} />
+  if (!s) return <EmptyState icon="shield" title="No statistics available" />
+  const TONE = { active: 'green', trial: 'amber', expired: 'red', cancelled: 'red', suspended: 'red' }
+  const subs = Object.entries(s.subscriptions || {}).map(([k, v]) => ({ label: k, value: v, tone: TONE[k] || 'muted' }))
+  const subTotal = subs.reduce((a, x) => a + x.value, 0)
   return (
     <>
       <Notice kind="warn">Payment gateway: pending approval — subscriptions are assigned manually.</Notice>
-      <div className="stats">
-        <Stat label="Organizations" value={s.organizations.total} hint={`${s.organizations.active} active · ${s.organizations.suspended} suspended`} />
-        <Stat label="Users" value={s.users} />
-        <Stat label="Cameras" value={s.cameras} />
-        <Stat label="Seats" value={s.seats} />
-        <Stat label="Active plans" value={s.plans} />
-        <Stat label="No subscription" value={s.organizations_without_subscription} />
+      <KpiGrid>
+        <KpiCard icon="building" tone="blue" label="Organizations" value={s.organizations.total} hint={`${s.organizations.active} active · ${s.organizations.suspended} suspended`} />
+        <KpiCard icon="users" tone="violet" label="Users" value={s.users} />
+        <KpiCard icon="camera" tone="cyan" label="Cameras" value={s.cameras} />
+        <KpiCard icon="seat" tone="green" label="Seats" value={s.seats} />
+        <KpiCard icon="shield" tone="amber" label="Active plans" value={s.plans} />
+        <KpiCard icon="alert" tone={s.organizations_without_subscription ? 'red' : 'muted'} label="No subscription" value={s.organizations_without_subscription} />
+      </KpiGrid>
+      <div className="layout-2">
+        <Card title="Subscriptions by status" icon="shield">
+          {subTotal === 0 ? <EmptyState icon="shield" title="No subscriptions yet">Assign a plan to an organization to see this chart.</EmptyState>
+            : <Donut segments={subs} center={subTotal} sub="subscriptions" />}
+        </Card>
+        <Card title="E-mail delivery" icon="bell">
+          <p>{s.email.configured ? <Badge kind="good">SMTP configured</Badge> : <Badge kind="warn">SMTP not configured</Badge>}</p>
+          <dl className="kv"><dt>Pending</dt><dd>{s.email.pending ?? 0}</dd><dt>Sent</dt><dd>{s.email.sent ?? 0}</dd><dt>Failed</dt><dd>{s.email.failed ?? 0}</dd></dl>
+        </Card>
       </div>
-      <div className="panel">
-        <h3>Subscriptions by status</h3>
-        <div className="toolbar">
-          {Object.entries(s.subscriptions).map(([k, v]) => <span key={k}><SubBadge s={k} /> {v}</span>)}
-        </div>
-      </div>
-      <div className="panel">
-        <h3>E-mail delivery</h3>
-        <p>{s.email.configured ? <Badge kind="good">SMTP configured</Badge> : <Badge kind="warn">SMTP not configured</Badge>}</p>
-        <div className="toolbar">
-          <span>Pending: {s.email.pending ?? 0}</span><span>Sent: {s.email.sent ?? 0}</span>
-          <span>Failed: {s.email.failed ?? 0}</span>
-        </div>
-      </div>
-      <div className="panel">
-        <h3>Recent organizations</h3>
-        {s.recent_organizations.length === 0 ? <Empty>No organizations yet.</Empty> : (
+      <Card title="Recent organizations" icon="building">
+        {s.recent_organizations.length === 0 ? <EmptyState icon="building" title="No organizations yet" /> : (
           <div className="table-wrap"><table className="tbl">
             <thead><tr><th>Name</th><th>Created</th><th>Status</th></tr></thead>
             <tbody>{s.recent_organizations.map((o) => (
               <tr key={o.id}><td>{o.name}</td><td>{fmtDate(o.created_at)}</td>
                 <td><Badge kind={o.is_active ? 'good' : 'bad'}>{o.is_active ? 'active' : 'suspended'}</Badge></td></tr>))}</tbody>
           </table></div>)}
-      </div>
+      </Card>
     </>)
 }
 
@@ -292,15 +291,16 @@ function Organizations() {
   const items = usage.data?.items || []
   return (
     <>
-      <form className="toolbar" role="search" onSubmit={(e) => { e.preventDefault(); setOffset(0); setTerm(q.trim()) }}>
+      <form className="toolbar filterbar" role="search" onSubmit={(e) => { e.preventDefault(); setOffset(0); setTerm(q.trim()) }}>
         <input aria-label="Search organizations" placeholder="Search organization name" maxLength={100} value={q} onChange={(e) => setQ(e.target.value)} />
         <button type="submit">Search</button>
+        {term && <button type="button" onClick={() => { setQ(''); setTerm(''); setOffset(0) }}>Clear</button>}
       </form>
       <ActionStatus st={st} clear={clear} />
-      {usage.loading && !usage.data && <Loading />}
+      {usage.loading && !usage.data && <SkeletonBlock rows={5} label="Loading organizations" />}
       <ErrorBox error={usage.error} onRetry={usage.reload} />
       {plans.error && <ErrorBox error={`Plans could not be loaded: ${plans.error}`} onRetry={plans.reload} />}
-      {usage.data && (items.length === 0 ? <Empty>No organizations.</Empty> : (
+      {usage.data && (items.length === 0 ? <EmptyState icon="building" title={term ? `No organizations match “${term}”` : 'No organizations'} /> : (
         <div className="table-wrap"><table className="tbl">
           <thead><tr><th>Name</th><th>Plan</th><th>Subscription</th><th>Cameras</th><th>Users</th><th>Branches</th><th>State</th><th>Actions</th></tr></thead>
           <tbody>{items.map((o) => (
@@ -386,7 +386,7 @@ function Plans() {
       <ActionStatus st={st} clear={clear} />
       {loading && !data && <Loading />}
       <ErrorBox error={error} onRetry={reload} />
-      {data && (data.length === 0 ? <Empty>No plans yet. Create the first plan to start assigning subscriptions.</Empty> : (
+      {data && (data.length === 0 ? <EmptyState icon="shield" title="No plans yet" action={<button onClick={() => setEditing(null)}>New plan</button>}>Create the first plan to start assigning subscriptions.</EmptyState> : (
         <div className="table-wrap"><table className="tbl">
           <thead><tr><th>Name</th><th>Tier</th><th>Cameras</th><th>Users</th><th>Branches</th><th>Monthly</th><th>Annual</th><th>Trial</th><th>Subscribers</th><th>State</th><th>Actions</th></tr></thead>
           <tbody>{data.map((p) => (
@@ -429,7 +429,7 @@ function Audit() {
       {orgs.error && <ErrorBox error={`Organization list could not be loaded: ${orgs.error}`} onRetry={orgs.reload} />}
       {log.loading && !log.data && <Loading />}
       <ErrorBox error={log.error} onRetry={log.reload} />
-      {log.data && (log.data.items.length === 0 ? <Empty>No audit entries match.</Empty> : (
+      {log.data && (log.data.items.length === 0 ? <EmptyState icon="audit" title="No audit entries match" /> : (
         <div className="table-wrap"><table className="tbl">
           <thead><tr><th>When</th><th>Action</th><th>Resource</th><th>Detail</th><th>IP</th></tr></thead>
           <tbody>{log.data.items.map((a) => (
@@ -455,11 +455,10 @@ function LegacyCameras() {
   if (cams.loading && !cams.data) return <Loading />
   if (cams.error) return <ErrorBox error={cams.error} onRetry={cams.reload} />
   return (
-    <div className="panel">
-      <h3>Cameras from cameras.yaml</h3>
+    <Card title="Cameras from cameras.yaml" icon="camera">
       <p className="sub">Linking makes a camera visible to one organization as a platform camera (seats, occupancy, alerts, analytics). The original connection is not changed and no credential is copied.</p>
       <ActionStatus st={st} clear={clear} />
-      {!cams.data?.length ? <Empty>No cameras configured.</Empty> : (
+      {!cams.data?.length ? <EmptyState icon="camera" title="No cameras configured" /> : (
         <div className="table-wrap"><table className="tbl">
           <thead><tr><th>Camera</th><th>Model</th><th>State</th><th>Linked to</th><th>Link to organization</th></tr></thead>
           <tbody>{cams.data.map((c) => (
@@ -473,7 +472,7 @@ function LegacyCameras() {
                   </select>
                   <button disabled={st.busy || !org[c.legacy_id]} onClick={() => link(c)}>Link</button></span>)}</td></tr>))}</tbody>
         </table></div>)}
-    </div>)
+    </Card>)
 }
 
 // ---------------------------------------------------------------- Page
@@ -484,7 +483,7 @@ export default function SuperAdminPage({ user }) {
   if (!can(user, 'platform.manage')) return <div className="banner" role="alert">You do not have permission to view the platform console.</div>
   return (
     <div className="platform">
-      <h1 className="page-title">Platform administration</h1>
+      <PageHeader icon="shield" title="Platform administration" crumbs={['Super Admin']} subtitle="Organizations, subscriptions, plans and platform health." />
       <div className="sub-tabs" role="tablist" aria-label="Platform sections">
         {TABS.map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>))}

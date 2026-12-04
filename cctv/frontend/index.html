@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CCTV Live</title>
+    <script>
+      // Apply the saved/OS theme before first paint (no dark->light flash). Same logic as Shell.jsx; storage may be blocked.
+      (function () {
+        try {
+          var t = localStorage.getItem('tv_theme');
+          if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) { /* default dark */ }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

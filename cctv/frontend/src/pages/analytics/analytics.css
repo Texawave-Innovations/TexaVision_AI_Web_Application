@@ -14,3 +14,9 @@
 .analytics .an-inline { flex-direction: row; }
 .analytics details { margin-top: 8px; }
 @media (max-width: 640px) { .analytics .an-bar { width: 90px; } }
+.analytics .an-controls .card-body { display: grid; gap: 12px; }
+.analytics .an-bar-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; }
+.analytics .an-dates { display: flex; gap: 10px; flex-wrap: wrap; }
+.analytics .an-filters { padding-top: 6px; border-top: 1px solid var(--edge); }
+.analytics .an-split { margin-bottom: 18px; }
+.analytics .pghead-actions .an-inline { color: var(--muted); }

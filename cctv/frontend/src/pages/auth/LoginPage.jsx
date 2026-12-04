@@ -21,7 +21,14 @@ export default function LoginPage({ onDone, note }) {
   }
 
   return (
-    <form className="panel auth" onSubmit={submit}>
+    <div className="auth-stage">
+      <aside className="auth-hero" aria-hidden="true">
+        <div className="orb3d"><i className="ring r1" /><i className="ring r2" /><i className="ring r3" /><i className="core" /></div>
+        <h2>See every seat. Understand every space.</h2>
+        <p>AI-powered CCTV monitoring for occupancy, alerts and analytics, built for teams that run on real data.</p>
+        <ul><li><i />Live camera monitoring over secure WebRTC</li><li><i />Seat occupancy and utilization analytics</li><li><i />Instant alerts to the right people</li></ul>
+      </aside>
+      <form className="panel auth" onSubmit={submit}>
       <h1 className="page-title">{mode === 'login' ? 'Sign in' : mode === 'forgot' ? 'Reset your password' : 'Create your organization'}</h1>
       {note && <p className="sub">{note}</p>}
       {mode === 'register' && <>
@@ -38,6 +45,7 @@ export default function LoginPage({ onDone, note }) {
       <button type="button" className="link" onClick={() => { setMode(mode === 'register' ? 'login' : mode === 'forgot' ? 'login' : 'register'); setErr(null); setInfo(null) }}>
         {mode === 'login' ? 'New here? Create an organization' : mode === 'forgot' ? 'Back to sign in' : 'Already have an account? Sign in'}
       </button>
-    </form>
+      </form>
+    </div>
   )
 }

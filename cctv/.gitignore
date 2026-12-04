@@ -21,3 +21,6 @@ logs/
 
 # Internal team-lead handover notes: kept locally, not published
 docs/TL_HANDOVER.md
+
+# real-tenant verification output (screenshots/reports contain real data) - never commit
+e2e/real_report/

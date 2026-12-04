@@ -7,6 +7,20 @@ import { AccountPage, ResetPasswordPage } from './pages/auth/AccountPages.jsx'
 import { roleLabel } from './components/ui.jsx'
 import './saas.css'
 import './polish.css'
+import './components/kit.css'
+import './components/fx.css'
+import './components/theme.css'
+import { Icon } from './components/kit.jsx'
+import { installFx } from './lib/fx.js'
+
+installFx()
+
+// Theme: saved choice, else the OS preference. Applied before the first render so there is no flash.
+const initialTheme = () => {
+  try { const t = localStorage.getItem('tv_theme'); if (t === 'light' || t === 'dark') return t } catch { /* storage blocked */ }
+  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+}
+document.documentElement.dataset.theme = initialTheme()
 
 const PlatformPage = lazy(() => import('./pages/PlatformPage.jsx'))
 const DashboardPage = lazy(() => import('./pages/dashboard/DashboardPage.jsx'))
@@ -41,6 +55,15 @@ export default function Shell() {
   const [user, setUser] = useState(null)
   const [checking, setChecking] = useState(hasSession())
   const [menu, setMenu] = useState(false)
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark')
+  const toggleTheme = () => {
+    const next = theme === 'light' ? 'dark' : 'light'
+    const root = document.documentElement
+    root.classList.add('theme-anim'); root.dataset.theme = next
+    setTimeout(() => root.classList.remove('theme-anim'), 400)
+    try { localStorage.setItem('tv_theme', next) } catch { /* storage blocked */ }
+    setTheme(next)
+  }
 
   const loadMe = async () => { try { setUser(await me()) } catch { clearSession(); setUser(null) } setChecking(false) }
   useEffect(() => { if (hasSession()) loadMe(); else setChecking(false) }, [])
@@ -63,7 +86,7 @@ export default function Shell() {
   else if (checking) body = <div className="app"><p className="sub">Loading…</p></div>
   else if (!user) body = <div className="app"><LoginPage onDone={afterLogin} note={page === 'local' ? 'Sign in to view the local camera dashboard. Video is protected: only users of the organization a camera is assigned to can watch it.' : undefined} /></div>
   else if (page === 'local') body = <App orgName={user.organization_name} isPlatform={isPlatform} />
-  else if (page === 'account') body = <div className="app"><AccountPage /></div>
+  else if (page === 'account') body = <div className="app"><AccountPage user={user} onSignOut={signOut} /></div>
   else if (!current) {
     body = <div className="app"><div className="banner">That page is not available for your role.
       {fallback && <> <button className="link" onClick={() => go(fallback.id)}>Go to {fallback.label}</button></>}</div></div>
@@ -82,8 +105,12 @@ export default function Shell() {
           {items.map((n) => <button key={n.id} className={page === n.id ? 'active' : ''} onClick={() => go(n.id)}>{n.label}</button>)}
           {!user && !checking && <button className={page !== 'local' ? 'active' : ''} onClick={() => go('dashboard')}>Sign in</button>}
         </nav>
+        {!user && <button className="theme-toggle" style={{ marginLeft: 'auto' }} onClick={toggleTheme} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            title={theme === 'light' ? 'Dark mode' : 'Light mode'}><Icon name={theme === 'light' ? 'moon' : 'sun'} size={18} /></button>}
         {user && (
           <span className="who">
+            <button className="theme-toggle" onClick={toggleTheme} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            title={theme === 'light' ? 'Dark mode' : 'Light mode'}><Icon name={theme === 'light' ? 'moon' : 'sun'} size={18} /></button>
             {!isPlatform && <NotificationBell onOpen={() => go('notifications')} />}
             <span className="avatar" aria-hidden="true">{(user.user.full_name || '?').trim().slice(0, 1).toUpperCase()}</span>
             <span className="who-name"><b>{user.user.full_name}</b><small>{user.organization_name || 'Platform'} · {roleLabel(user.user.role)}</small></span>

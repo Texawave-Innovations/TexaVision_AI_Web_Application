@@ -40,7 +40,7 @@ button.danger { border-color: #7a2a2d; color: #ff8d90; }
 .tbl tr.open td { background: #2a1d1f; }
 .filters { margin-bottom: 12px; align-items: end; }
 .modal { position: fixed; inset: 0; background: #000b; display: flex; align-items: center; justify-content: center; z-index: 50; }
-.modal-body { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; max-width: min(92vw, 960px); }
+.modal-body { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; max-width: min(92vw, 960px); max-height: 92vh; overflow: auto; }
 .modal-body img { max-width: 100%; max-height: 70vh; display: block; border-radius: 8px; }
 
 /* ---- Phase 7: application shell, shared components, responsive layout ---- */

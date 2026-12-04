@@ -1,5 +1,6 @@
 // Small shared UI kit for the SaaS pages (plain React, no dependencies).
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 // useAsync(fn, deps) -> { data, error, loading, reload }. Ignores results of stale calls.
 export function useAsync(fn, deps = []) {
@@ -46,14 +47,16 @@ export function Modal({ title, onClose, children }) {
     const k = (e) => { if (e.key === 'Escape') onClose() }
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
   }, [onClose])
-  return (
+  // Rendered into document.body: a `position: fixed` overlay must not live inside a glass card / animated wrapper, because
+  // backdrop-filter and transform animations make those the containing block and would anchor the modal to the card instead of the viewport.
+  return createPortal(
     <div className="modal" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
       <div className="modal-body" onClick={(e) => e.stopPropagation()}>
         <div className="toolbar"><h3 style={{ margin: 0 }}>{title}</h3>
           <button style={{ marginLeft: 'auto' }} onClick={onClose} aria-label="Close">Close</button></div>
         {children}
       </div>
-    </div>)
+    </div>, document.body)
 }
 
 export const Badge = ({ kind = '', children }) => <span className={`badge ${kind}`}>{children}</span>

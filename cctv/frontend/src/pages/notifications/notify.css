@@ -16,3 +16,8 @@
 .nt-code { font-family: ui-monospace, monospace; font-size: .8rem; }
 .nt-textarea { width: 100%; min-height: 110px; font: inherit; }
 .nt-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+.notifs .nt-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.notifs .nt-day { margin: 14px 0 6px; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; } .notifs .nt-group:first-child .nt-day { margin-top: 0; }
+.notifs .nt-feed li { align-items: center; } .notifs .nt-unreadrow { background: linear-gradient(90deg, #e0a52614, transparent); border-left: 3px solid var(--amber); padding-left: 10px; margin-left: -13px; }
+.notifs .nt-body { color: #b9c1cf; }

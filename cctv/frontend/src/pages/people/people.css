@@ -1,0 +1,9 @@
+.person { display: flex; align-items: center; gap: 10px; } .person strong { display: block; } .person .sub { font-size: .76rem; }
+.avatar.sm { width: 32px; height: 32px; font-size: .78rem; } .you { margin-left: 6px; font-size: .68rem; color: #9db6ff; border: 1px solid #5b7bff55; border-radius: 99px; padding: 0 7px; font-weight: 500; }
+.mono { font-family: ui-monospace, monospace; font-size: .82rem; }
+.roles-layout { display: grid; gap: 18px; grid-template-columns: 260px minmax(0, 1fr); align-items: start; } .roles-layout > .card { margin-bottom: 0; }
+.role-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; } .role-list button { width: 100%; text-align: left; display: flex; flex-direction: column; background: transparent; border-color: transparent; padding: 10px 12px; } .role-list button small { color: var(--muted); } .role-list button.on { background: #5b7bff22; border-color: #5b7bff66; }
+.perm-groups { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); } .perm-group { border: 1px solid var(--edge); border-radius: 12px; padding: 10px 14px 12px; margin: 0; display: grid; gap: 6px; }
+.perm-group legend { text-transform: capitalize; font-weight: 600; padding: 0 6px; } .perm-group legend small { color: var(--muted); font-weight: 400; margin-left: 4px; } .perm-group label.check { padding: 0; align-items: flex-start; color: var(--text); min-height: 32px; } .perm-group .link { justify-self: end; margin-top: -26px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 900px) { .roles-layout { grid-template-columns: 1fr; } .role-list { grid-auto-flow: column; overflow-x: auto; } .role-list button { min-width: 150px; } }

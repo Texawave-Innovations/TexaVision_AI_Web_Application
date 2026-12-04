@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react'
 import { ActionStatus, Badge, Empty, ErrorBox, Loading, Modal, fmtDate, roleLabel, fmtDuration, useAction, useAsync } from '../../components/ui.jsx'
 import { listCameras, listSeats, listWorkstations } from '../../lib/saasApi.js'
 import { createRule, createTemplate, hasPerm, listRules, listTeams, listTemplates, patchRule, patchTemplate, templateCatalog } from '../../lib/api/notify.js'
+import { Card, EmptyState, ErrorState, Icon, KpiCard, KpiGrid, PageHeader, SearchBox, Segmented, SkeletonBlock } from '../../components/kit.jsx'
 import '../notifications/notify.css'
+import './alerts.css'
 
 const EVENTS = { seat_vacant: 'Seat vacant', seat_vacant_long: 'Seat vacant too long', camera_offline: 'Camera offline' }
 const ROLES = ['company_admin', 'manager', 'team_lead', 'employee', 'viewer']
@@ -40,8 +42,8 @@ function RuleForm({ onCreated }) {
   }
 
   return (
-    <form className="panel" onSubmit={submit} aria-label="Create alert rule">
-      <h3>New alert rule</h3>
+    <form className="card rule-form" onSubmit={submit} aria-label="Create alert rule">
+      <h3 className="rf-title"><Icon name="plus" size={16} /> New alert rule</h3>
       <div className="fields">
         <label>Name<input required maxLength={255} value={f.name} onChange={(e) => set('name', e.target.value)} /></label>
         <label>Event type
@@ -78,6 +80,37 @@ function RuleForm({ onCreated }) {
     </form>)
 }
 
+function RuleEditModal({ rule, onClose, onSaved }) {
+  const [f, setF] = useState({ name: rule.name, minutes: rule.threshold_seconds ? String(Math.round(rule.threshold_seconds / 60)) : '', cooldownMin: String(Math.round(rule.cooldown_seconds / 60)),
+    roles: rule.recipient_roles.split(','), channels: rule.channels.split(','), is_active: rule.is_active })
+  const [run, st, clear] = useAction()
+  const set = (k, v) => setF((x) => ({ ...x, [k]: v }))
+  const submit = async (e) => {
+    e.preventDefault()
+    const patch = { name: f.name.trim(), recipient_roles: f.roles.join(','), channels: f.channels.join(','), cooldown_seconds: Math.round(Number(f.cooldownMin || 0) * 60), is_active: f.is_active }
+    if (rule.event_type === 'seat_vacant_long') patch.threshold_seconds = Math.round(Number(f.minutes) * 60)
+    if (await run(() => patchRule(rule.id, patch), 'Alert rule updated')) { onSaved(); onClose() }
+  }
+  return (
+    <Modal title={`Edit rule: ${rule.name}`} onClose={onClose}>
+      <form onSubmit={submit} className="rule-edit">
+        <p className="sub">Event type and scope cannot be changed. Create a new rule to monitor something else.</p>
+        <div className="fields">
+          <label>Name<input required maxLength={255} value={f.name} onChange={(e) => set('name', e.target.value)} /></label>
+          {rule.event_type === 'seat_vacant_long' && <label>Vacant for (minutes)<input required type="number" min="1" step="any" value={f.minutes} onChange={(e) => set('minutes', e.target.value)} /></label>}
+          <label>Cooldown (minutes)<input type="number" min="0" step="any" value={f.cooldownMin} onChange={(e) => set('cooldownMin', e.target.value)} /></label>
+        </div>
+        <fieldset><legend className="sub">Recipient roles</legend>
+          <div className="nt-checks">{ROLES.map((r) => <label key={r}><input type="checkbox" checked={f.roles.includes(r)} onChange={() => set('roles', toggleIn(f.roles, r))} /><span>{roleLabel(r)}</span></label>)}</div></fieldset>
+        <fieldset><legend className="sub">Channels</legend>
+          <div className="nt-checks">{CHANNELS.map((c) => <label key={c}><input type="checkbox" checked={f.channels.includes(c)} onChange={() => set('channels', toggleIn(f.channels, c))} /><span>{c === 'email' ? 'E-mail' : 'In-app'}</span></label>)}</div></fieldset>
+        <label className="check"><input type="checkbox" checked={f.is_active} onChange={(e) => set('is_active', e.target.checked)} /><span>Rule is active</span></label>
+        <div className="toolbar"><button type="submit" className="primary" disabled={st.busy || !f.roles.length || !f.channels.length}>{st.busy ? 'Saving…' : 'Save changes'}</button><button type="button" onClick={onClose}>Cancel</button></div>
+        <ActionStatus st={st} clear={clear} />
+      </form>
+    </Modal>)
+}
+
 function Rules() {
   const { data, error, loading, reload } = useAsync(listRules, [])
   const ctx = useAsync(async () => {
@@ -88,6 +121,9 @@ function Rules() {
     return map
   }, [])
   const [run, st, clear] = useAction()
+  const [q, setQ] = useState('')
+  const [ev, setEv] = useState('all')
+  const [edit, setEdit] = useState(null)
   const scopeText = (r) => {
     for (const k of Object.keys(SCOPE_KINDS)) if (r[`${k}_id`]) return `${SCOPE_KINDS[k]}: ${ctx.data?.[`${k}:${r[`${k}_id`]}`] || r[`${k}_id`].slice(0, 8)}`
     return 'Whole organization'
@@ -95,29 +131,41 @@ function Rules() {
   const toggle = async (r) => {
     if (await run(() => patchRule(r.id, { is_active: !r.is_active }), r.is_active ? 'Rule deactivated' : 'Rule activated')) reload()
   }
+  const all = data || []
+  const shown = all.filter((r) => (ev === 'all' || r.event_type === ev) && `${r.name} ${scopeText(r)}`.toLowerCase().includes(q.trim().toLowerCase()))
   return (<>
+    <KpiGrid>
+      <KpiCard icon="rule" tone="blue" label="Alert rules" value={data ? all.length : null} loading={loading && !data} />
+      <KpiCard icon="check" tone="green" label="Active" value={data ? all.filter((r) => r.is_active).length : null} loading={loading && !data} />
+      <KpiCard icon="pause" tone="muted" label="Inactive" value={data ? all.filter((r) => !r.is_active).length : null} loading={loading && !data} />
+    </KpiGrid>
     <RuleForm onCreated={reload} />
-    <section className="panel" aria-label="Alert rules">
-      <h3>Alert rules</h3>
+    <Card title="Your alert rules" icon="rule" label="Alert rules" subtitle="Rules decide who is notified, how, and how often."
+      actions={<><SearchBox value={q} onChange={setQ} placeholder="Search rules" label="Search rules" />
+        <Segmented label="Event filter" value={ev} onChange={setEv} options={[['all', 'All'], ...Object.entries(EVENTS)]} /></>}>
       <ActionStatus st={st} clear={clear} />
-      <ErrorBox error={error} onRetry={reload} />
-      {loading && !data ? <Loading /> : data && (data.length === 0 ? <Empty>No alert rules yet. Create one above.</Empty> : (
-        <div className="table-wrap"><table className="tbl">
-          <thead><tr><th>Name</th><th>Event</th><th>Scope</th><th>Threshold</th><th>Recipients</th><th>Channels</th><th>Cooldown</th><th>Active</th></tr></thead>
-          <tbody>{data.map((r) => (
-            <tr key={r.id}>
-              <td>{r.name}<div className="nt-small">{fmtDate(r.created_at)}</div></td>
-              <td>{EVENTS[r.event_type] || r.event_type}</td>
-              <td>{scopeText(r)}</td>
-              <td>{r.threshold_seconds ? fmtDuration(r.threshold_seconds) : '—'}</td>
-              <td>{r.recipient_roles.split(',').map(roleLabel).join(', ')}</td>
-              <td>{r.channels.split(',').map((c) => <Badge key={c}>{c === 'email' ? 'E-mail' : 'In-app'}</Badge>)}</td>
-              <td>{fmtDuration(r.cooldown_seconds)}</td>
-              <td><label><input type="checkbox" checked={r.is_active} disabled={st.busy} onChange={() => toggle(r)}
-                aria-label={`${r.name} active`} /> {r.is_active ? 'Active' : 'Off'}</label></td>
-            </tr>))}</tbody>
-        </table></div>))}
-    </section>
+      {error ? <ErrorState error={error} onRetry={reload} />
+        : loading && !data ? <SkeletonBlock rows={4} />
+          : all.length === 0 ? <EmptyState icon="rule" title="No alert rules yet">Create your first rule above, for example “Camera offline” for your organization.</EmptyState>
+            : shown.length === 0 ? <EmptyState icon="search" title="No rules match" action={<button onClick={() => { setQ(''); setEv('all') }}>Clear filters</button>} />
+              : (
+                <div className="table-wrap"><table className="tbl">
+                  <thead><tr><th>Name</th><th>Event</th><th>Scope</th><th>Threshold</th><th>Recipients</th><th>Channels</th><th>Cooldown</th><th>Status</th><th /></tr></thead>
+                  <tbody>{shown.map((r) => (
+                    <tr key={r.id}>
+                      <td><strong>{r.name}</strong><div className="nt-small">{fmtDate(r.created_at)}</div></td>
+                      <td>{EVENTS[r.event_type] || r.event_type}</td>
+                      <td>{scopeText(r)}</td>
+                      <td>{r.threshold_seconds ? fmtDuration(r.threshold_seconds) : '—'}</td>
+                      <td>{r.recipient_roles.split(',').map(roleLabel).join(', ')}</td>
+                      <td>{r.channels.split(',').map((c) => <Badge key={c}>{c === 'email' ? 'E-mail' : 'In-app'}</Badge>)}</td>
+                      <td>{fmtDuration(r.cooldown_seconds)}</td>
+                      <td><label className="switch"><input type="checkbox" checked={r.is_active} disabled={st.busy} onChange={() => toggle(r)} aria-label={`${r.name} active`} /><span>{r.is_active ? 'Active' : 'Off'}</span></label></td>
+                      <td><button onClick={() => setEdit(r)} aria-label={`Edit ${r.name}`}><Icon name="edit" size={14} /> Edit</button></td>
+                    </tr>))}</tbody>
+                </table></div>)}
+    </Card>
+    {edit && <RuleEditModal rule={edit} onClose={() => setEdit(null)} onSaved={reload} />}
   </>)
 }
 
@@ -206,14 +254,11 @@ function Templates() {
 export default function AlertsPage({ user, permissions }) {
   const [tab, setTab] = useState('rules')
   if (!hasPerm(user, permissions, 'notifications.manage'))
-    return <div><h1 className="page-title">Alerts</h1><Empty>You do not have permission to manage alert rules and templates.</Empty></div>
+    return <div><PageHeader icon="rule" title="Alerts" crumbs={['Alerts']} /><EmptyState icon="shield" title="Permission required">You do not have permission to manage alert rules and templates.</EmptyState></div>
   return (
-    <div>
-      <h1 className="page-title">Alerts</h1>
-      <div className="nt-tabs" role="tablist">
-        {[['rules', 'Alert rules'], ['templates', 'Templates']].map(([k, l]) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>))}
-      </div>
+    <div className="alerts">
+      <PageHeader icon="rule" title="Alerts" crumbs={['Alerts', tab === 'rules' ? 'Rules' : 'Templates']} subtitle="Define when your team is alerted about seats and cameras, and what the messages say."
+        actions={<Segmented tabs label="Section" value={tab} onChange={setTab} options={[['rules', 'Alert rules'], ['templates', 'Templates']]} />} />
       {tab === 'rules' ? <Rules /> : <Templates />}
     </div>)
 }

@@ -1,0 +1,4 @@
+.cam-bar { margin-bottom: 16px; } .cam-bar-gap { flex: 1; }
+.cam-grid { margin-top: 4px; }
+.cam-actions { display: flex; gap: 6px; justify-content: flex-end; }
+.cam-grid .tile { border-radius: 16px; background: var(--card, #151a22); border-color: var(--edge, #262d38); }
