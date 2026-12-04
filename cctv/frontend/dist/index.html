@@ -4,10 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CCTV Live</title>
-    <script type="module" crossorigin src="/assets/index-BYY246jw.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-ChcZ0igC.css">
+    <script>
+      // Apply the saved/OS theme before first paint (no dark->light flash). Same logic as Shell.jsx; storage may be blocked.
+      (function () {
+        try {
+          var t = localStorage.getItem('tv_theme');
+          if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) { /* default dark */ }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-IibZWFg3.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C9LFx3wO.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"></div>
   </body>
 </html>
