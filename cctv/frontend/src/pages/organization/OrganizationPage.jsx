@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ActionStatus, Badge, Empty, ErrorBox, Loading, Modal, Stat, useAction, useAsync } from '../../components/ui.jsx'
-import { createStructure, getOrg, listStructure, updateOrg, updateStructure } from '../../lib/api/org.js'
+import { createStructure, getOrg, getSubscription, listStructure, updateOrg, updateStructure } from '../../lib/api/org.js'
 import './pages.css'
 
 const zones = (() => { try { return Intl.supportedValuesOf('timeZone') } catch { return null } })()
@@ -15,6 +15,27 @@ function TzField({ value, onChange, disabled }) {
         </select>
       ) : <input value={value} onChange={(e) => onChange(e.target.value)} disabled={disabled} placeholder="e.g. Asia/Kolkata" />}
     </label>)
+}
+
+function SubscriptionPanel() {
+  const { data: s, error, loading, reload } = useAsync(getSubscription, [])
+  if (loading && !s) return <Loading />
+  if (error) return <ErrorBox error={error} onRetry={reload} />
+  if (!s) return null
+  const kind = { active: 'good', trial: 'warn' }[s.status] || 'bad'
+  return (
+    <section className="panel" aria-labelledby="sub-h">
+      <h2 id="sub-h">Subscription</h2>
+      {!s.has_subscription ? <Empty>No plan has been assigned. Limits come from the organization settings.</Empty> : (
+        <p><Badge kind={kind}>{s.status}</Badge> <strong>{s.plan}</strong>
+          {s.ends_at && <span className="sub"> · {s.days_remaining >= 0 ? `${s.days_remaining} days remaining` : 'ended'} ({new Date(s.ends_at).toLocaleDateString()})</span>}</p>)}
+      {s.has_subscription && s.status !== 'active' && s.status !== 'trial' && <div className="banner" role="alert">Your subscription is {s.status}. Adding cameras, users and branches is blocked until it is renewed.</div>}
+      <div className="stats">
+        <Stat label="Cameras" value={`${s.usage.cameras} / ${s.limits.cameras}`} />
+        <Stat label="Users" value={`${s.usage.users} / ${s.limits.users}`} />
+        <Stat label="Branches" value={s.limits.branches == null ? s.usage.branches : `${s.usage.branches} / ${s.limits.branches}`} />
+      </div>
+    </section>)
 }
 
 function OrgSettings({ canEdit }) {
@@ -136,6 +157,7 @@ export default function OrganizationPage({ user, permissions }) {
   return (
     <div>
       {has('org.read') || has('org.manage') ? <OrgSettings canEdit={has('org.manage')} /> : <section className="panel"><Empty>You do not have access to organization settings.</Empty></section>}
+      {(has('org.read') || has('org.manage')) && <SubscriptionPanel />}
       {Object.keys(KINDS).map((k) => <StructureSection key={k} kind={k} canRead={has('structure.read')} canManage={has('structure.manage')} />)}
     </div>)
 }

@@ -11,6 +11,8 @@ import os
 import sys
 from dataclasses import dataclass
 
+from pydantic import ValidationError
+
 from .settings import SaaSSettings, get_saas_settings
 
 DEFAULT_SECRET = "CHANGE_ME_BEFORE_PRODUCTION_USE_32_CHARS_MIN"
@@ -24,8 +26,17 @@ class Finding:
     message: str
 
 
+def _load() -> SaaSSettings:
+    """Settings, or RuntimeError describing which fields are invalid (field names and messages only - never the values)."""
+    try:
+        return get_saas_settings()
+    except ValidationError as e:
+        raise RuntimeError("Invalid configuration: " + "; ".join(
+            f"{'.'.join(str(p) for p in x['loc'])}: {x['msg'].removeprefix('Value error, ')}" for x in e.errors()))
+
+
 def check(s: SaaSSettings | None = None) -> list[Finding]:
-    s = s or get_saas_settings()
+    s = s or _load()
     prod = s.environment.lower() == "production"
     out: list[Finding] = []
 
@@ -59,7 +70,7 @@ def check(s: SaaSSettings | None = None) -> list[Finding]:
 
 def enforce(s: SaaSSettings | None = None) -> list[Finding]:
     """Log findings; raise RuntimeError on errors in production. Returns the findings."""
-    s = s or get_saas_settings()
+    s = s or _load()
     findings = check(s)
     for f in findings:
         {"error": log.error, "warning": log.warning}.get(f.level, log.info)("config %s: %s", f.key, f.message)
@@ -70,7 +81,11 @@ def enforce(s: SaaSSettings | None = None) -> list[Finding]:
 
 
 if __name__ == "__main__":  # pragma: no cover
-    fs = check()
+    try:
+        fs = check()
+    except RuntimeError as e:
+        print(f"[ERROR  ] {e}")
+        sys.exit(1)
     for f in fs:
         print(f"[{f.level.upper():7}] {f.key}: {f.message}")
     sys.exit(1 if any(f.level == "error" for f in fs) else 0)

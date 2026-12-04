@@ -23,6 +23,13 @@ DIST = BACKEND_DIR.parent / "frontend" / "dist"
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    try:  # Phase 9: validate configuration FIRST (before any camera/DB work); production refuses to start on errors
+        from .core.envcheck import enforce
+        enforce()
+    except RuntimeError:
+        raise
+    except Exception:  # pragma: no cover
+        log.exception("Configuration check failed to run")
     mtx = MediaMTX(settings.mediamtx_api)
     cams = load_cameras(settings.cameras_file)
     manager = CameraManager(cams, settings, mtx)
@@ -35,6 +42,7 @@ async def lifespan(app: FastAPI):
         from .core.database import AsyncSessionLocal
         saas_rt = SaasCameraRuntime(MediaMTXEx(settings.mediamtx_api), AsyncSessionLocal, settings.rtsp_port)
         app.state.saas_runtime = saas_rt
+        saas_rt.manager = manager          # lets bridged platform cameras mirror the original cameras.yaml cameras
         saas_rt.start()
     except Exception:  # pragma: no cover
         log.exception("SaaS camera runtime not started")
@@ -60,13 +68,6 @@ async def lifespan(app: FastAPI):
         app.state.alert_evaluator = evaluator
     except Exception:  # pragma: no cover
         log.exception("Notification dispatcher not started")
-    try:  # Phase 9: report configuration problems (never values); production refuses to start on errors
-        from .core.envcheck import enforce
-        enforce()
-    except RuntimeError:
-        raise
-    except Exception:  # pragma: no cover
-        log.exception("Configuration check failed to run")
     log.info("Started with %d camera(s): %s", len(cams), ", ".join(c.id for c in cams))
     yield
     if disp is not None:

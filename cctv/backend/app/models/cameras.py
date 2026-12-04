@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Index, Integer, String, Text, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ..core.database import Base
@@ -53,6 +53,11 @@ class CameraRegistry(UUIDMixin, TimestampMixin, Base):
     # Identity
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     external_id: Mapped[str | None] = mapped_column(String(100), nullable=True)  # maps to cameras.yaml id
+    # Bridge to a cameras.yaml camera (e.g. 'cam1'): the original KP2P/RTSP pipeline keeps the connection; the platform reads
+    # its state and detections. Only a Super Admin can set it (never accepted from tenant API input). Unique across the platform.
+    legacy_camera_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    __table_args__ = (Index("uq_camera_registry_legacy", "legacy_camera_id", unique=True,
+                            postgresql_where=text("legacy_camera_id IS NOT NULL"), sqlite_where=text("legacy_camera_id IS NOT NULL")),)
     model: Mapped[str | None] = mapped_column(String(100), nullable=True)
     manufacturer: Mapped[str | None] = mapped_column(String(100), nullable=True)
     firmware: Mapped[str | None] = mapped_column(String(50), nullable=True)

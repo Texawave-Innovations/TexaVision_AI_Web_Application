@@ -13,3 +13,9 @@ Checklist before go-live
 4. Run **one** backend process: the occupancy engine, e-mail dispatcher and alert evaluator are in-process singletons (multiple workers/replicas would duplicate engine work; notification creation itself is de-duplicated by the database).
 5. Schedule `scripts\backup-db.ps1` ([BACKUP_RESTORE.md](BACKUP_RESTORE.md)).
 6. Monitor `/api/v1/health/ready` (503 when the DB is down or migrations are behind).
+
+## Verification status (2026-12-04)
+- **Docker Compose / Dockerfile: not executed** (the dev machine has no Docker, WSL or hypervisor). Treat `deploy/docker-compose.yml` and `deploy/Dockerfile` as unverified until `docker compose up --build` has been run on a Docker host.
+- **Verified without containers:** clean copy of the repository, `npm ci && npm run build`, production-mode backend (`ENVIRONMENT=production`, generated secrets) on a freshly migrated PostgreSQL 16 database, and nginx 1.26 running `deploy/nginx.conf` (ports and a self-signed certificate adapted): TLS proxying, HTTP->HTTPS redirect, security headers, `/api/v1/health/ready`, and a 24-step browser E2E through nginx.
+- Production refuses to start with the default or a short `SECRET_KEY`, default database credentials, or a missing credential-encryption key (`python -m app.core.envcheck` runs the same check in a pipeline).
+- Camera note for containers: cameras.yaml/KP2P cameras are reached over the LAN; a container needs host/LAN networking to reach them.

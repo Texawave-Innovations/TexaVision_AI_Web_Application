@@ -2,8 +2,10 @@
 
 | Suite | Result |
 |---|---|
-| Backend automated (pytest) incl. live PostgreSQL tests on `texavision_test` | **192 passed, 0 failed, 0 skipped** (~2m50s) |
-| Backend automated, SQLite only (no PG env) | 161+ passed (PG-only tests skipped) |
+| Backend automated (pytest) incl. live PostgreSQL tests on `texavision_test` | **197 passed, 0 failed, 0 skipped** (final pass, migrations to 0007) |
+| Backend automated, SQLite only (no PG env) | 183 passed, 14 skipped (PG-only) |
+| Real-Chrome E2E vs the REAL backend (PostgreSQL, real cameras.yaml manager; subscription, legacy-camera link, CRUD, exports, suspend) | **14/14** |
+| Production-mode clean-copy deployment behind real nginx/TLS | 24/24 |
 | Real-Chrome E2E of the new UI (dev server) | **24/24** |
 | Same E2E against the **production build served by the backend** (:8000) | **24/24** |
 | Phase 5 E2E (earlier, simulated camera) | 37/37 |
@@ -25,4 +27,4 @@
 Default original dashboard; login; role-based navigation (admin/employee/Super Admin); dashboard tiles from real APIs; notification bell (count, dropdown, mark-all-read); preferences saved to the API; branch creation; analytics page + CSV download; audit page; blocked direct URL for a forbidden page; mobile layout (burger menu, no horizontal overflow); Super Admin overview + plan creation; no uncaught browser errors.
 
 ## Not tested (see KNOWN_LIMITATIONS.md)
-Real SMTP delivery, Docker deployment, real-camera occupancy (only the simulated camera), PDF visual layout review, non-Chrome browsers, load/performance.
+Docker deployment (never run), payment gateway (not implemented), cam2 occupancy, a real camera-offline alert, mailbox receipt of the real test e-mails, PDF visual layout review, non-Chrome browsers, load/performance.

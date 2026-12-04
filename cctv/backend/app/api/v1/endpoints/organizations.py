@@ -24,6 +24,25 @@ async def current_org(db: DbSession, org_id: OrgId, _: User = perm("org.read")):
     return await db.get(Organization, org_id)
 
 
+@router.get("/organizations/current/subscription")
+async def current_subscription(db: DbSession, org_id: OrgId, _: User = perm("org.read")):
+    """The organization's own plan, status, limits and live usage (read-only; changes are made by the platform operator)."""
+    from datetime import datetime, timezone
+
+    from ....models.platform import SubscriptionPlan
+    sub = await quota.current_subscription(db, org_id)
+    org = await db.get(Organization, org_id)
+    used = await quota.usage(db, org_id)
+    plan = await db.get(SubscriptionPlan, sub.plan_id) if sub else None
+    end = (sub.trial_ends_at or sub.expires_at) if sub else None
+    days = None if end is None else (quota._aware(end) - datetime.now(timezone.utc)).days
+    return {"has_subscription": sub is not None, "plan": plan.name if plan else None,
+            "status": quota.effective_status(sub).value if sub else None, "ends_at": end, "days_remaining": days,
+            "limits": {"cameras": plan.max_cameras if plan else org.max_cameras, "users": plan.max_users if plan else org.max_users,
+                       "branches": plan.max_branches if plan else None},
+            "usage": used}
+
+
 @router.patch("/organizations/current", response_model=OrganizationRead)
 async def update_current_org(body: OrganizationUpdate, request: Request, db: DbSession, org_id: OrgId,
                              actor: User = perm("org.manage")):

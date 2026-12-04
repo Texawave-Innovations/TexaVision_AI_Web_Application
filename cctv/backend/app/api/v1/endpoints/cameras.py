@@ -187,7 +187,9 @@ async def update_camera(camera_id: uuid.UUID, body: CameraUpdate, request: Reque
     await db.commit()
     rt = _rt(request)
     if rt:
-        if cam.is_active:
+        if cam.is_active and cam.legacy_camera_id:
+            rt.apply_bridge(cam.id, cam.legacy_camera_id, cam.ai_detection_enabled)
+        elif cam.is_active:
             rt.apply(cam.id)
         else:
             await rt.remove(cam.id)
@@ -258,15 +260,16 @@ async def stream(camera_id: uuid.UUID, request: Request, db: DbSession, org_id: 
     info = rt.info(cam.id) if rt else {"state": "OFFLINE"}
     live = info.get("state") == "LIVE"
     port = Settings().webrtc_port
+    path = cam.legacy_camera_id or path_name(cam.id)      # a bridged camera is watched through the original MediaMTX path
     return {"id": cam.id, "state": info.get("state"), "available": live,
-            "whep_url": f"http://{request.url.hostname}:{port}/{path_name(cam.id)}/whep" if live else None}
+            "whep_url": f"http://{request.url.hostname}:{port}/{path}/whep" if live else None}
 
 
 @router.get("/{camera_id}/detections")
 async def detections(camera_id: uuid.UUID, request: Request, db: DbSession, org_id: OrgId, _: User = perm("cameras.read")):
     cam = await _get(db, org_id, camera_id)
     rt = _rt(request)
-    key = str(cam.id)
+    key = cam.legacy_camera_id or str(cam.id)
     if not rt or rt.info(cam.id).get("state") != "LIVE":
         return {"status": DETECTOR.status, "enabled": DETECTOR.is_enabled(key), "fresh": False, "boxes": [], "counts": {}}
     return DETECTOR.latest(key)
@@ -284,4 +287,4 @@ async def set_detection(camera_id: uuid.UUID, enabled: bool, request: Request, d
                  detail=str(enabled), request=request)
     await db.commit()
     rt.set_detection(cam.id, enabled)
-    return {"id": cam.id, "enabled": DETECTOR.is_enabled(str(cam.id))}
+    return {"id": cam.id, "enabled": DETECTOR.is_enabled(cam.legacy_camera_id or str(cam.id))}

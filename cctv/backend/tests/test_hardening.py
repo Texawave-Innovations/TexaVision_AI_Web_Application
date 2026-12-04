@@ -93,3 +93,25 @@ async def test_errors_do_not_leak_internals(env):
         assert r.status_code in (404, 422, 400)
         t = r.text
         assert "Traceback" not in t and "sqlalchemy" not in t.lower() and "File \"" not in t
+
+
+def test_production_with_weak_secret_refuses_to_start_before_touching_cameras():
+    """Regression: a configuration error must abort startup in production, before any camera/database work begins.
+    Runs in a subprocess because settings are read at import time."""
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+    code = chr(10).join([
+        "import asyncio",
+        "from app.main import app, lifespan",
+        "async def go():",
+        "    try:",
+        "        async with lifespan(app): print('STARTED')",
+        "    except RuntimeError as e: print('REFUSED', e)",
+        "asyncio.run(go())"])
+    env = {**os.environ, "ENVIRONMENT": "production", "SECRET_KEY": "short"}
+    r = subprocess.run([sys.executable, "-c", code], cwd=Path(__file__).resolve().parent.parent, env=env,
+                       capture_output=True, text=True, timeout=120)
+    assert "REFUSED" in r.stdout and "STARTED" not in r.stdout, r.stdout + r.stderr[-300:]
+    assert "'short'" not in r.stdout                                  # the value itself is never echoed

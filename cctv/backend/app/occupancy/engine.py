@@ -68,6 +68,7 @@ class CamCtx:
     notify_roles: str
     seats: dict[uuid.UUID, SeatCtx] = field(default_factory=dict)
     last_jpeg: bytes | None = None
+    detect_key: str | None = None        # detector key when it differs from `key` (bridged cameras.yaml cameras: 'cam1')
 
 
 @dataclass
@@ -95,6 +96,7 @@ class OccupancyEngine:
         self.tick_seconds = tick_seconds
         self.max_attempts, self.retry_delay = 5, 0.5   # DB write retry policy (tests shorten it)
         self.cams: dict[str, CamCtx] = {}
+        self.alias: dict[str, str] = {}      # legacy detector key -> platform camera key
         self._inbox: dict[str, tuple[list, float, bytes]] = {}
         self._wake = asyncio.Event()
         self._reload_req = asyncio.Event()
@@ -141,6 +143,7 @@ class OccupancyEngine:
 
     # ------------------------------------------------------------------ detector hand-off (detector thread -> loop)
     def _on_result(self, cam_id: str, boxes: list, ts: float, jpeg: bytes) -> None:
+        cam_id = self.alias.get(cam_id, cam_id)      # legacy detector key ('cam1') -> platform camera key
         if cam_id not in self.cams or self._loop is None:
             return
         try:
@@ -181,7 +184,7 @@ class OccupancyEngine:
         """ok | detector_down | detection_off | camera_offline. Anything but 'ok' means frames are NOT being analysed."""
         if not str(getattr(self.detector, "status", "")).startswith("running"):
             return "detector_down"
-        if not self.detector.is_enabled(cam.key):
+        if not self.detector.is_enabled(cam.detect_key or cam.key):
             return "detection_off"
         if self.runtime is not None and self.runtime.info(cam.camera_id).get("state") != "LIVE":
             return "camera_offline"
@@ -387,6 +390,7 @@ class OccupancyEngine:
 
         old = {sid: sc for c in self.cams.values() for sid, sc in c.seats.items()}
         cams: dict[str, CamCtx] = {}
+        alias: dict[str, str] = {}
         for seat, ws, cam in rows:
             p = pols.get(seat.organization_id)
             policy = Policy(**({k: getattr(p, k) for k in ("confirm_seconds", "min_observations", "pending_grace_seconds",
@@ -395,7 +399,10 @@ class OccupancyEngine:
             match = MatchConfig(**({"min_conf_empty": p.min_conf_empty, "min_conf_occupied": p.min_conf_occupied} if p else {}))
             key = str(cam.id)
             cc = cams.setdefault(key, CamCtx(camera_id=cam.id, org_id=cam.organization_id, key=key, policy=policy, match=match,
-                                             notify_roles=p.notify_roles if p else "company_admin,manager"))
+                                             notify_roles=p.notify_roles if p else "company_admin,manager",
+                                             detect_key=cam.legacy_camera_id))
+            if cam.legacy_camera_id:
+                alias[cam.legacy_camera_id] = key
             roi = (seat.roi_x1, seat.roi_y1, seat.roi_x2, seat.roi_y2)
             prev = old.get(seat.id)
             if prev is not None:
@@ -429,6 +436,7 @@ class OccupancyEngine:
             if k in self.cams:
                 cc.last_jpeg = self.cams[k].last_jpeg
         self.cams = cams
+        self.alias = alias
 
     # ------------------------------------------------------------------ housekeeping loop
     async def reconcile(self) -> None:

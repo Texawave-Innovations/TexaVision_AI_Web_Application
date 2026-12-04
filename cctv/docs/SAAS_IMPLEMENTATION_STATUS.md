@@ -12,15 +12,15 @@
 | Phase | Status | Description |
 |-------|--------|-------------|
 | Phase 1 | ✅ Complete | Project audit & baseline inventory |
-| Phase 2 | ✅ Complete (Postgres live-run pending) | Database foundation & multi-tenant backend |
+| Phase 2 | ✅ Complete (verified on real PostgreSQL 16) | Database foundation & multi-tenant backend |
 | Phase 2.5 | ✅ Verified on real PostgreSQL 16 | Migration 0001 bug fixed; upgrade/downgrade/upgrade, drift, tenant isolation, health endpoint all pass |
-| Phase 3 | ✅ Implemented (SQLite-tested; PG pending) | Authentication, RBAC & organization management |
+| Phase 3 | ✅ Complete (SQLite + real PostgreSQL tests, real-Chrome E2E) | Authentication, RBAC & organization management |
 | Phase 4 | ✅ Implemented; verified with SIMULATED devices (no brand-hardware claims) | Universal camera integration & live monitoring (see Phase 4 section) |
-| Phase 5 | ✅ Backend implemented; verified with a SIMULATED camera + real PostgreSQL (frontend done; cam1/cam2 not mapped) | YOLO integration & occupancy workflow (see Phase 5 section) |
-| Phase 6 | ⬜ Pending | Notifications & analytics |
-| Phase 7 | ⬜ Pending | Complete frontend & UI integration |
-| Phase 8 | ⬜ Pending | Subscription management & Super Admin |
-| Phase 9 | ⬜ Pending | Security, deployment & end-to-end testing |
+| Phase 5 | ✅ Backend implemented; verified with a SIMULATED camera + real PostgreSQL (frontend done; cam1 verified on the physical camera through the legacy bridge, cam2 linked and LIVE but occupancy not exercised - see Final verification pass) | YOLO integration & occupancy workflow (see Phase 5 section) |
+| Phase 6 | ✅ Complete; real SMTP accepted by Gmail (inbox receipt not confirmed by me) | Notifications, alerts & analytics |
+| Phase 7 | ✅ Complete; real-Chrome E2E against the real backend (14/14 final pass + 24/24 earlier) | Complete frontend & UI integration |
+| Phase 8 | ✅ Complete except payment collection (**no gateway - external dependency**) | Subscription management & Super Admin |
+| Phase 9 | 🟡 Complete except Docker: Dockerfile/compose were **never executed** (no Docker on this machine); the same stack was verified without containers | Security, deployment & end-to-end testing |
 
 ---
 
@@ -331,3 +331,44 @@ Implemented in dependency order; details and honest limits in [TL_HANDOVER.md](T
 - **9** `/health/live`, `/health/ready`, startup configuration check, `scripts/backup-db.ps1`, `scripts/restore-db.ps1`, `deploy/*` (untested), docs, `docs/API_REFERENCE.md`.
 - Tests: 192 backend (incl. PostgreSQL) + 24/24 browser E2E (dev and production build).
 - Not committed: all Phase 6B-9 work is in the working tree on `develop`.
+
+
+---
+
+## Final verification pass (2026-12-04, working tree on `develop`, NOT committed)
+Goal of this pass: close real functional/verification gaps rather than edit status. Evidence below; limits are stated explicitly.
+
+### Real cameras -> platform (migration **0007**, additive)
+- New nullable `camera_registry.legacy_camera_id` (+ unique partial index). A **Super Admin** links a `cameras.yaml` camera to ONE organization (`POST /platform/organizations/{org}/legacy-cameras/{id}`, UI: Super Admin -> Legacy cameras). The original KP2P/RTSP pipeline, MediaMTX path, `cameras.yaml` and the legacy YOLO detector are untouched and keep owning the connection; no credential is copied. State is mirrored into the platform camera every 5 s; detection on/off maps to the existing detector; the occupancy engine maps legacy detector results to the platform camera. Unlinking (tenant deletes the camera) never touches the physical camera.
+- **Physical verification (cam1, real KP2P pipeline, real YOLO):** linked to a NEW test org (`Real Cameras bcdc220b`); tenant API/UI showed protocol kp2p, LIVE, no stored credentials, a working stream URL; real YOLO boxes (5-6 persons, chairs) reached the occupancy engine; 4 seats drawn on a real frame; a seat with a person seated stayed OCCUPIED with no false vacancy over 90 s; the model does not classify one black chair so it stayed UNKNOWN (the engine never assumes empty). **A genuine vacancy happened on the physical camera**: the brown-chair seat was confirmed vacant for 44 s, the long-vacancy rule notified, and the event closed as `returned` (events + in-app notifications recorded in PostgreSQL).
+- **cam2:** linked through the Super Admin UI to a test org and showed LIVE as a platform camera; then unlinked. Detection/occupancy on cam2 was **not** exercised.
+- **Not done on hardware:** a real camera-offline alert (would need unplugging a camera; covered only by automated tests with a fake manager) and analytics over a long real period (the real data window is minutes, not days). cam1 stays linked to the test org with detection OFF.
+- Automated: `tests/test_legacy_bridge.py` (uses a FAKE manager - proves wiring only, not hardware).
+
+### Real SMTP
+- Direct send and the full application path (user opted in -> `POST /notifications/test-email` -> outbox -> dispatcher) were **accepted by Gmail's SMTP server** (row status `sent`). Credentials were read from `.env`, never printed or changed. **Inbox receipt was not confirmed by me** (no mailbox access); the owner should confirm two messages arrived.
+
+### Deployment
+- **Docker Compose was NOT run**: no Docker/Podman/WSL/hypervisor on this machine; installing needs admin + reboot. `deploy/Dockerfile` and `deploy/docker-compose.yml` are therefore untested (YAML parses; services db/mediamtx/backend/proxy).
+- Substitute, no containers: clean copy of the project (no `.env`, empty `cameras.yaml`) -> `npm ci && npm run build`, `pip` resolve, production-mode backend on a fresh PostgreSQL DB, real nginx 1.26 using `deploy/nginx.conf` (ports/cert adapted): TLS proxy, HTTP->HTTPS 301, security headers, `/health/ready`, and the full browser E2E through nginx **24/24**.
+- **Bug found and fixed by that test:** with `ENVIRONMENT=production` and the default `SECRET_KEY` the app *started* because a settings validation error was swallowed in startup. `envcheck` now converts it to a `RuntimeError`, enforcement runs first in `lifespan`, and a subprocess regression test covers it.
+
+### Backup / restore
+- Fresh dump of the live DB restored into a brand-new database on an **isolated scratch PostgreSQL 16 instance** (port 5433): all 24 table row counts equal live, `alembic_version` 0007. The `texavision` role still lacks `CREATEDB` (granting it needs the postgres superuser, not changed); `restore-db.ps1` now fails loudly with that explanation instead of silently continuing. Migrations 0001->0007 from an empty DB and 0007 down/up were also verified.
+- Honest gap: the "before" row counts for the real-DB 0007 migration were not captured (script path error); safety rested on additive DDL, a fresh backup taken first and a rehearsal on a restored copy.
+
+### Subscription lifecycle (new)
+- Tenant `GET /organizations/current/subscription` (plan, effective status, limits, usage, days remaining) + panel on the Organization page; `POST /platform/organizations/{id}/subscription/renew` (also converts trial -> active; refuses cancelled/suspended); editing a plan's camera/user limits now propagates to current subscribers; in-app expiry notices to organization admins (7 days before, and on expiry; idempotent) from the evaluator loop; Super Admin org list is newest-first with name search. Enforcement (expired/cancelled/suspended blocks new cameras/users/branches; plan branch limit) was already in place. Tests: `tests/test_subscription_lifecycle.py`.
+- **Payment gateway: NOT implemented, by design.** No provider has been approved and no credentials exist; no payment is ever recorded or simulated as successful. See KNOWN_LIMITATIONS.md for the integration plan.
+
+### Test results for this pass
+| Suite | Result |
+|---|---|
+| Backend, SQLite | 183 passed, 14 skipped (PG-only) |
+| Backend, real PostgreSQL (`texavision_test`, restored real data at 0007) | **197 passed, 0 skipped** |
+| Real-Chrome E2E vs the REAL running backend (PostgreSQL, real cameras): subscription assign/renew, legacy-camera link (cam2), tenant subscription panel, employee + user CRUD, role sign-in, deactivate lock-out, alert-rule creation, CSV + PDF export (valid `%PDF-`), suspend/reactivate lock-out | **14/14** |
+| Production build (`vite build`), `frontend/dist` rebuilt | succeeds |
+| Clean-copy production deployment through nginx (earlier in this pass) | 24/24 |
+
+### Still not verified / external dependencies
+Docker run; payment gateway (needs provider + credentials + decision); real camera-offline alert; occupancy on cam2; inbox receipt of the test e-mails; non-Chrome browsers; load testing; camera password rotation (CAM1/CAM2 values in `.env` equal those in git history - deliberately not rotated); granting `CREATEDB` to the app role.

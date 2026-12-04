@@ -1,11 +1,12 @@
 # Known limitations and remaining work
 
 ## Not verified (honest list)
-- **Real e-mail:** the SMTP path is tested against a local sink only. A real send needs the user's mail credentials, so no real message was sent. First step after handover: sign in as an admin -> Notifications -> Preferences -> *Send test e-mail to me* (needs an address at the SMTP provider's domain rules; Gmail requires an app password).
-- **Docker/compose/nginx files are untested** (no Docker on the dev machine).
-- **Occupancy on the real cameras:** cam1/cam2 are legacy `cameras.yaml` cameras, not database cameras, so seat occupancy, camera-offline alerts and analytics apply to *platform cameras* only. Seat monitoring was validated on a simulated camera, never on the physical TP-Link cameras. To use them, register them as platform cameras (the vault stores credentials encrypted).
+- **Real e-mail:** a real message was accepted by Gmail's SMTP server through both a direct send and the full app path (status `sent`). I could not open the mailbox, so **inbox receipt is unconfirmed** - the owner should confirm. SMTP login is read from `.env` only.
+- **Docker/compose are untested** (no Docker/WSL/hypervisor on the dev machine). `deploy/nginx.conf` WAS verified with a native nginx, and the backend/frontend/PostgreSQL stack was verified in production mode without containers. A real `docker compose up --build` is the first thing to run on a Docker host; expect to fix container-specific issues (camera LAN access from a container, MediaMTX networking).
+- **Occupancy on the real cameras:** cam1 is bridged to platform cameras (Super Admin -> Legacy cameras) and was verified on the physical camera (real YOLO, seats, a genuine vacancy event and notification). cam2 links and shows LIVE but occupancy was not exercised. A real camera-offline alert was not provoked on hardware. YOLO does not classify every chair type (e.g. a black chair stayed UNKNOWN - the engine then never reports empty).
+- A cameras.yaml camera links to one organization at a time; the bridge mirrors state every 5 s and shares the original detector (detection is per camera, not per organization).
 - Not load-tested. Only Chrome (desktop + 390 px mobile viewport) was tested.
-- Restore into a *new* database could not be tested (role lacks CREATEDB); restore into an existing scratch DB was.
+- Restore into a *new* database was verified on an isolated scratch PostgreSQL instance (all table counts equal). The app role still lacks CREATEDB; run restore with an admin role or pre-create the target database.
 
 ## Design limits
 - One backend process only (in-process engine/dispatcher/evaluator). Celery/Valkey workers are a later step if scale demands.
@@ -13,8 +14,8 @@
 - `seat_vacant` rule cooldown uses the seat's previously notified event; long-vacancy/offline cooldown uses the rule's last notification.
 - Camera-offline "since" = `last_seen_at` (or last update); the platform has no separate outage-start column.
 - Analytics are computed from occupancy transitions on request (capped to 366 days); no pre-aggregated tables/caching.
-- Plans copy camera/user limits to the organization at assignment; editing a plan later does not retro-apply to existing subscribers (re-assign), and a manual PATCH of org limits can diverge from the plan.
-- **Payment gateway: pending.** No billing provider is integrated; subscriptions/expiry are set manually by the Super Admin. No invoices.
+- Plans copy camera/user limits to the organization at assignment; editing a plan's camera/user limits now propagates to current subscribers, but a manual PATCH of an organization's limits can still diverge from its plan until the next plan edit/renewal. Expiry notices are in-app only (no e-mail).
+- **Payment gateway: NOT implemented (external dependency).** No provider has been approved and no sandbox/live credentials exist, so nothing collects money and no payment is ever recorded as successful. Subscriptions are assigned/renewed by the Super Admin. When a provider is chosen (e.g. Stripe or Razorpay - a business decision), the plan is: hosted checkout session per plan, a signed webhook endpoint (`checkout.completed`/`invoice.paid`/`payment_failed`) that is the ONLY thing allowed to mark a `payments` row paid and call the existing renew logic, idempotency keys, and provider secrets in `.env`. The `payments` table and renew/expiry logic already exist. Needs: provider account, API/webhook secrets, currency/tax decisions.
 - Super Admin accounts must be created in the database (no UI/registration path, by design).
 - Frontend uses plain JSX + custom CSS (not TypeScript/Tailwind) to keep the existing codebase style; there are no frontend unit tests, only the external E2E script.
 - Users cannot change their own password/e-mail in the UI (the backend has no such endpoint).

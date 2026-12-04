@@ -119,3 +119,7 @@ class SubscriptionRead(BaseModel):
 
 class SuspendBody(BaseModel):
     reason: str = Field(min_length=3, max_length=500)
+
+
+class SubscriptionRenew(BaseModel):
+    duration_days: int = Field(ge=1, le=3650)

@@ -3,6 +3,7 @@ import { call, body, qs } from '../saasApi.js'
 
 const send = (method, path, data) => call(path, { method, ...body(data) })
 export const getOrg = () => call('/organizations/current')
+export const getSubscription = () => call('/organizations/current/subscription')
 export const updateOrg = (p) => send('PATCH', '/organizations/current', p)
 
 // structure: kind is 'branches' | 'departments' | 'teams'

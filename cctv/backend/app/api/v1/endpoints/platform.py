@@ -10,13 +10,14 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Query, Request
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 
 from ....core import audit, quota
 from ....core.deps import DbSession, perm
-from ....core.exceptions import ConflictError, NotFoundError, ValidationError
+from ....core.exceptions import ConflictError, NotFoundError, ServiceUnavailableError, ValidationError
 from ....core.tenant import save
 from ....models.auth import AuditLog, User
-from ....models.cameras import CameraRegistry
+from ....models.cameras import CameraProtocol, CameraRegistry
 from ....models.notifications import Notification, NotificationChannel, NotificationStatus
 from ....models.occupancy import Seat
 from ....models.organization import Organization
@@ -25,7 +26,7 @@ from ....notifications import mailer
 from ....schemas.auth import AuditLogRead
 from ....schemas.common import Page
 from ....schemas.organizations import OrganizationRead
-from ....schemas.platform import (PlanCreate, PlanRead, PlanUpdate, SubscriptionAssign, SubscriptionRead, SubscriptionUpdate,
+from ....schemas.platform import (PlanCreate, PlanRead, PlanUpdate, SubscriptionAssign, SubscriptionRead, SubscriptionRenew, SubscriptionUpdate,
                                   SuspendBody)
 
 router = APIRouter(prefix="/platform", tags=["platform"])
@@ -173,6 +174,12 @@ async def update_plan(plan_id: uuid.UUID, body: PlanUpdate, request: Request, db
         setattr(plan, k, v)
     await db.flush()
     await db.refresh(plan)
+    if {"max_cameras", "max_users"} & set(data):                   # keep subscribers' effective limits in step with the plan
+        for sub in (await db.execute(select(Subscription).where(Subscription.plan_id == plan.id,
+                                                                Subscription.status.in_(quota.GOOD)))).scalars():
+            if (await quota.current_subscription(db, sub.organization_id)).id == sub.id:
+                o = await db.get(Organization, sub.organization_id)
+                o.max_cameras, o.max_users = plan.max_cameras, plan.max_users
     audit.record(db, action="platform.plan_update", user=actor, resource_type="subscription_plan", resource_id=plan.id,
                  detail=",".join(sorted(data)), request=request)
     out = await _plan_read(db, plan)
@@ -248,6 +255,34 @@ async def update_subscription(org_id: uuid.UUID, body: SubscriptionUpdate, reque
     return out
 
 
+@router.post("/organizations/{org_id}/subscription/renew", response_model=SubscriptionRead)
+async def renew_subscription(org_id: uuid.UUID, body: SubscriptionRenew, request: Request, db: DbSession,
+                             actor: User = perm("platform.manage")):
+    """Renew (or convert a trial into) the current subscription: status becomes ACTIVE and the end date moves forward from the
+    later of now and the current end date. A cancelled/suspended subscription is not renewed - assign a plan instead."""
+    await _org(db, org_id)
+    sub = await quota.current_subscription(db, org_id)
+    if sub is None:
+        raise NotFoundError("This organization has no subscription")
+    if sub.status in (SubscriptionStatus.CANCELLED, SubscriptionStatus.SUSPENDED):
+        raise ConflictError(f"A {sub.status.value} subscription cannot be renewed; assign a plan instead")
+    now = _now()
+    base = max(now, quota._aware(sub.expires_at) or now)
+    sub.status, sub.trial_ends_at, sub.cancelled_at = SubscriptionStatus.ACTIVE, None, None
+    sub.expires_at = base + timedelta(days=body.duration_days)
+    plan = await db.get(SubscriptionPlan, sub.plan_id)
+    if plan is not None:
+        o = await db.get(Organization, org_id)
+        o.max_cameras, o.max_users = plan.max_cameras, plan.max_users
+    await db.flush()
+    await db.refresh(sub)
+    audit.record(db, action="platform.subscription_renew", user=actor, org_id=org_id, resource_type="subscription",
+                 resource_id=sub.id, detail=f"days={body.duration_days}", request=request)
+    out = _sub_read(sub, plan.name if plan else "?")
+    await db.commit()
+    return out
+
+
 # ---- audit trail across all organizations --------------------------------------------------------
 @router.get("/audit-logs", response_model=Page[AuditLogRead])
 async def platform_audit(db: DbSession, _: User = perm("platform.manage"), org_id: uuid.UUID | None = None,
@@ -265,10 +300,13 @@ async def platform_audit(db: DbSession, _: User = perm("platform.manage"), org_i
 
 @router.get("/usage")
 async def platform_usage(db: DbSession, _: User = perm("platform.manage"), limit: int = Query(50, ge=1, le=200),
-                         offset: int = Query(0, ge=0)):
-    """Per-organization usage against limits for the Super Admin organization table."""
-    orgs = (await db.execute(select(Organization).order_by(Organization.created_at).limit(limit).offset(offset))).scalars().all()
-    total = (await db.execute(select(func.count()).select_from(Organization))).scalar_one()
+                         offset: int = Query(0, ge=0), q: str | None = Query(None, max_length=100)):
+    """Per-organization usage against limits for the Super Admin organization table (newest first; `q` filters by name)."""
+    stmt = select(Organization)
+    if q and q.strip():
+        stmt = stmt.where(func.lower(Organization.name).contains(q.strip().lower(), autoescape=True))
+    orgs = (await db.execute(stmt.order_by(Organization.created_at.desc()).limit(limit).offset(offset))).scalars().all()
+    total = (await db.execute(select(func.count()).select_from(stmt.subquery()))).scalar_one()
     items = []
     for o in orgs:
         u = await quota.usage(db, o.id)
@@ -279,3 +317,56 @@ async def platform_usage(db: DbSession, _: User = perm("platform.manage"), limit
                       "branches": u["branches"], "plan": plan.name if plan else None,
                       "subscription_status": quota.effective_status(sub).value if sub else None})
     return {"items": items, "total": total}
+
+
+# ---- legacy (cameras.yaml) cameras: link them to an organization as platform cameras ----------------------
+def _manager(request: Request):
+    m = getattr(request.app.state, "manager", None)
+    if m is None:
+        raise ServiceUnavailableError("The camera manager is not running")
+    return m
+
+
+@router.get("/legacy-cameras")
+async def legacy_cameras(request: Request, db: DbSession, _: User = perm("platform.manage")):
+    """Cameras defined in cameras.yaml (cam1, cam2, ...) and which organization, if any, they are linked to. No credentials."""
+    m = _manager(request)
+    linked = {r.legacy_camera_id: (r.id, r.organization_id) for r in (await db.execute(
+        select(CameraRegistry).where(CameraRegistry.legacy_camera_id.is_not(None)))).scalars()}
+    orgs = {o.id: o.name for o in (await db.execute(select(Organization))).scalars()}
+    out = []
+    for cid, rt in m.cams.items():
+        cam_id, org_id = linked.get(cid, (None, None))
+        out.append({"legacy_id": cid, "name": rt.cfg.name, "model": rt.cfg.model, "mac": rt.cfg.mac, "state": rt.state.value,
+                    "ip": rt.ip, "linked_camera_id": cam_id, "organization_id": org_id,
+                    "organization_name": orgs.get(org_id)})
+    return out
+
+
+@router.post("/organizations/{org_id}/legacy-cameras/{legacy_id}", status_code=201)
+async def link_legacy_camera(org_id: uuid.UUID, legacy_id: str, request: Request, db: DbSession,
+                             actor: User = perm("platform.manage")):
+    """Make a cameras.yaml camera visible to an organization as a platform camera so seats, occupancy, alerts and analytics
+    work on it. The original KP2P/RTSP pipeline and cameras.yaml are NOT changed; no credential is copied or stored."""
+    org = await _org(db, org_id)
+    m = _manager(request)
+    rt = m.cams.get(legacy_id)
+    if rt is None:
+        raise NotFoundError("No such camera in cameras.yaml")
+    await quota.enforce(db, org_id, "cameras")
+    cam = CameraRegistry(organization_id=org_id, name=rt.cfg.name, host=rt.ip or getattr(rt.cfg, "last_known_ip", None),
+                         last_known_ip=rt.ip or getattr(rt.cfg, "last_known_ip", None), protocol=CameraProtocol.KP2P,
+                         manufacturer=None, model=rt.cfg.model, mac_address=rt.cfg.mac, firmware=getattr(rt.cfg, "firmware", None),
+                         external_id=legacy_id, legacy_camera_id=legacy_id, device_type="camera")
+    db.add(cam)
+    try:
+        await db.flush()
+    except IntegrityError:
+        raise ConflictError("This camera is already linked to an organization")
+    audit.record(db, action="platform.legacy_camera_link", user=actor, org_id=org_id, resource_type="camera",
+                 resource_id=cam.id, detail=f"legacy={legacy_id}", request=request)
+    await db.commit()
+    runtime = getattr(request.app.state, "saas_runtime", None)
+    if runtime is not None:
+        runtime.apply_bridge(cam.id, legacy_id, False)
+    return {"id": cam.id, "organization": org.name, "legacy_id": legacy_id, "state": rt.state.value}

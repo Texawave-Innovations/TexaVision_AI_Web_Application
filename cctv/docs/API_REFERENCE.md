@@ -127,6 +127,7 @@ All `/api/v1` endpoints except those marked **public** require `Authorization: B
 | PATCH | `/api/v1/departments/{obj_id}` | org_id | auth |
 | GET | `/api/v1/organizations/current` | org_id | auth |
 | PATCH | `/api/v1/organizations/current` | org_id | auth |
+| GET | `/api/v1/organizations/current/subscription` | org_id | auth |
 | GET | `/api/v1/platform/organizations` | limit, offset | auth |
 | PATCH | `/api/v1/platform/organizations/{org_id}` |  | auth |
 | GET | `/api/v1/teams` | org_id | auth |
@@ -139,17 +140,20 @@ All `/api/v1` endpoints except those marked **public** require `Authorization: B
 | Method | Path | Query parameters | Access |
 |---|---|---|---|
 | GET | `/api/v1/platform/audit-logs` | org_id, action, limit, offset | auth |
+| GET | `/api/v1/platform/legacy-cameras` |  | auth |
 | GET | `/api/v1/platform/organizations/{org_id}` |  | auth |
+| POST | `/api/v1/platform/organizations/{org_id}/legacy-cameras/{legacy_id}` |  | auth |
 | POST | `/api/v1/platform/organizations/{org_id}/reactivate` |  | auth |
 | PATCH | `/api/v1/platform/organizations/{org_id}/subscription` |  | auth |
 | POST | `/api/v1/platform/organizations/{org_id}/subscription` |  | auth |
+| POST | `/api/v1/platform/organizations/{org_id}/subscription/renew` |  | auth |
 | GET | `/api/v1/platform/organizations/{org_id}/subscriptions` |  | auth |
 | POST | `/api/v1/platform/organizations/{org_id}/suspend` |  | auth |
 | GET | `/api/v1/platform/plans` |  | auth |
 | POST | `/api/v1/platform/plans` |  | auth |
 | PATCH | `/api/v1/platform/plans/{plan_id}` |  | auth |
 | GET | `/api/v1/platform/stats` |  | auth |
-| GET | `/api/v1/platform/usage` | limit, offset | auth |
+| GET | `/api/v1/platform/usage` | limit, offset, q | auth |
 
 ## roles
 

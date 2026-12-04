@@ -102,10 +102,46 @@ class SaasCameraRuntime:
         self.state: dict[uuid.UUID, dict] = {}
         self.grabbers: dict[uuid.UUID, FrameGrabber] = {}
         self._boot: asyncio.Task | None = None
+        # Bridge to the ORIGINAL cameras.yaml pipeline (KP2P/RTSP): platform camera id -> legacy id ('cam1'). The original
+        # CameraManager keeps owning the connection and video; here we only mirror its state and enable/disable its detection.
+        self.manager = None
+        self.legacy: dict[uuid.UUID, str] = {}
+        self._bridge: asyncio.Task | None = None
+        self._persisted: dict[uuid.UUID, tuple[str, float]] = {}
 
     # ------------------------------------------------------------ lifecycle
     def start(self) -> None:
         self._boot = asyncio.create_task(self._bootstrap(), name="saas-cam-bootstrap")
+        self._bridge = asyncio.create_task(self._bridge_loop(), name="saas-cam-bridge")
+
+    # ------------------------------------------------------------ bridge to cameras.yaml cameras
+    def apply_bridge(self, camera_id: uuid.UUID, legacy_id: str, detection: bool = False) -> None:
+        self.remove_task(camera_id)
+        self.legacy[camera_id] = legacy_id
+        if detection:
+            self.set_detection(camera_id, True)
+
+    def _legacy_info(self, legacy_id: str) -> dict:
+        rt = self.manager.cams.get(legacy_id) if self.manager is not None else None
+        if rt is None:
+            return {"state": "OFFLINE", "message": "Legacy camera is not configured", "bridge": legacy_id}
+        return {"state": rt.state.value, "message": rt.message, "since": rt.last_state_change, "bridge": legacy_id}
+
+    async def _bridge_loop(self) -> None:
+        """Mirror the legacy camera's state into camera_registry (so alerts/analytics/UI see the real status)."""
+        while True:
+            try:
+                await asyncio.sleep(5)
+                for cid, legacy_id in list(self.legacy.items()):
+                    info = self._legacy_info(legacy_id)
+                    last = self._persisted.get(cid)
+                    if last is None or last[0] != info["state"] or time.monotonic() - last[1] > 30:
+                        self._persisted[cid] = (info["state"], time.monotonic())
+                        await self._record(cid, info["state"], info["message"], info["state"] == "LIVE")
+            except asyncio.CancelledError:
+                raise
+            except Exception as e:  # noqa: BLE001 - never let the mirror loop die
+                log.warning("bridge sync failed (%s)", type(e).__name__)
 
     async def _bootstrap(self) -> None:
         for attempt in range(1, 6):
@@ -116,7 +152,12 @@ class SaasCameraRuntime:
                         CameraRegistry.protocol.in_([CameraProtocol.RTSP, CameraProtocol.ONVIF])))).scalars().all()
                 for i in ids:
                     self.apply(i)
-                log.info("SaaS camera runtime started %d camera(s)", len(ids))
+                bridges = (await db.execute(select(CameraRegistry.id, CameraRegistry.legacy_camera_id,
+                                                   CameraRegistry.ai_detection_enabled).where(
+                    CameraRegistry.is_active.is_(True), CameraRegistry.legacy_camera_id.is_not(None)))).all()
+                for cid, legacy_id, ai in bridges:
+                    self.apply_bridge(cid, legacy_id, bool(ai))
+                log.info("SaaS camera runtime started %d camera(s), %d legacy bridge(s)", len(ids), len(bridges))
                 return
             except asyncio.CancelledError:
                 raise
@@ -127,6 +168,9 @@ class SaasCameraRuntime:
     async def stop(self) -> None:
         if self._boot:
             self._boot.cancel()
+        if self._bridge:
+            self._bridge.cancel()
+            await asyncio.gather(self._bridge, return_exceptions=True)
         for t in self.tasks.values():
             t.cancel()
         await asyncio.gather(*self.tasks.values(), *([self._boot] if self._boot else []), return_exceptions=True)
@@ -136,6 +180,8 @@ class SaasCameraRuntime:
 
     def apply(self, camera_id: uuid.UUID) -> None:
         """(Re)start supervision of one camera, e.g. after create/update/reconnect."""
+        if camera_id in self.legacy:      # bridged cameras are supervised by the original manager, never by this runtime
+            return
         self.remove_task(camera_id)
         self.wake[camera_id] = asyncio.Event()
         self.state[camera_id] = {"state": "CONNECTING", "message": "Starting", "since": _now().isoformat()}
@@ -147,6 +193,10 @@ class SaasCameraRuntime:
             t.cancel()
 
     async def remove(self, camera_id: uuid.UUID) -> None:
+        if camera_id in self.legacy:      # unlink only: the legacy camera, its video path and its detector stay untouched
+            self.legacy.pop(camera_id, None)
+            self._persisted.pop(camera_id, None)
+            return
         self.remove_task(camera_id)
         self.set_detection(camera_id, False)
         self.state.pop(camera_id, None)
@@ -154,12 +204,17 @@ class SaasCameraRuntime:
         await self.mtx.delete_path(path_name(camera_id))
 
     def reconnect(self, camera_id: uuid.UUID) -> bool:
+        if camera_id in self.legacy:
+            return bool(self.manager and self.manager.reconnect(self.legacy[camera_id]))
         if camera_id not in self.tasks:
             return False
         self.wake[camera_id].set()
         return True
 
     def set_detection(self, camera_id: uuid.UUID, on: bool) -> None:
+        if camera_id in self.legacy:      # the original KP2P adapter already feeds frames to the detector under its own id
+            DETECTOR.set_enabled(self.legacy[camera_id], on)
+            return
         key = str(camera_id)
         DETECTOR.set_enabled(key, on)
         g = self.grabbers.pop(camera_id, None)
@@ -171,6 +226,8 @@ class SaasCameraRuntime:
             g.start()
 
     def info(self, camera_id: uuid.UUID) -> dict:
+        if camera_id in self.legacy:
+            return self._legacy_info(self.legacy[camera_id])
         return dict(self.state.get(camera_id, {"state": "OFFLINE", "message": "Not supervised"}))
 
     # ------------------------------------------------------------ supervision

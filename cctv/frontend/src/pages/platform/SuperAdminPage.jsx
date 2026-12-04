@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ActionStatus, Badge, Empty, ErrorBox, Loading, Modal, Notice, Pager, Stat, fmtDate, can, useAction, useAsync } from '../../components/ui.jsx'
 import {
-  assignSubscription, createPlan, listPlans, orgDetail, orgSubscriptions, platformAudit, platformStats, platformUsage,
+  assignSubscription, createPlan, legacyCameras, linkLegacyCamera, listPlans, renewSubscription, orgDetail, orgSubscriptions, platformAudit, platformStats, platformUsage,
   reactivateOrg, suspendOrg, updateOrgLimits, updatePlan, updateSubscription,
 } from '../../lib/api/platform.js'
 import './platform.css'
@@ -111,6 +111,7 @@ function OrgModal({ id, plans, onClose, onChanged }) {
                 {sub.trial_ends_at ? ` · trial ends ${fmtDate(sub.trial_ends_at)}` : ''}{sub.notes ? ` · ${sub.notes}` : ''}</span></p>
           ) : <Empty>This organization has no subscription.</Empty>}
           <AssignForm id={id} plans={plans} onDone={refresh} />
+          {sub && <RenewForm id={id} onDone={refresh} />}
           {sub && <SubEditForm key={sub.id + sub.stored_status} id={id} sub={sub} onDone={refresh} />}
           <LimitsForm key={`${o.max_cameras}-${o.max_users}`} id={id} org={o} onDone={refresh} />
           <h4>Subscription history</h4>
@@ -159,6 +160,25 @@ function AssignForm({ id, plans, onDone }) {
       </div>
       <ActionStatus st={st} clear={clear} />
       <button type="submit" disabled={st.busy || !planId}>{st.busy ? 'Assigning…' : 'Assign plan'}</button>
+    </form>)
+}
+
+function RenewForm({ id, onDone }) {
+  const [days, setDays] = useState('30')
+  const [run, st, clear] = useAction()
+  const submit = async (e) => {
+    e.preventDefault()
+    const r = await run(() => renewSubscription(id, Number(days)), 'Subscription renewed (active)')
+    if (r) onDone()
+  }
+  return (
+    <form className="pl-form" onSubmit={submit} aria-label="Renew subscription">
+      <h4>Renew / convert trial to active</h4>
+      <div className="fields">
+        <label>Extend by (days)<input type="number" min="1" max="3650" value={days} onChange={(e) => setDays(e.target.value)} /></label>
+      </div>
+      <ActionStatus st={st} clear={clear} />
+      <button type="submit" disabled={st.busy || !(Number(days) >= 1)}>{st.busy ? 'Renewing…' : 'Renew'}</button>
     </form>)
 }
 
@@ -221,7 +241,9 @@ function LimitsForm({ id, org, onDone }) {
 const PAGE = 20
 function Organizations() {
   const [offset, setOffset] = useState(0)
-  const usage = useAsync(() => platformUsage({ limit: PAGE, offset }), [offset])
+  const [q, setQ] = useState('')
+  const [term, setTerm] = useState('')
+  const usage = useAsync(() => platformUsage({ limit: PAGE, offset, q: term || undefined }), [offset, term])
   const plans = useAsync(listPlans, [])
   const [detailId, setDetailId] = useState(null)
   const [suspending, setSuspending] = useState(null)
@@ -234,6 +256,10 @@ function Organizations() {
   const items = usage.data?.items || []
   return (
     <>
+      <form className="toolbar" role="search" onSubmit={(e) => { e.preventDefault(); setOffset(0); setTerm(q.trim()) }}>
+        <input aria-label="Search organizations" placeholder="Search organization name" maxLength={100} value={q} onChange={(e) => setQ(e.target.value)} />
+        <button type="submit">Search</button>
+      </form>
       <ActionStatus st={st} clear={clear} />
       {usage.loading && !usage.data && <Loading />}
       <ErrorBox error={usage.error} onRetry={usage.reload} />
@@ -379,8 +405,43 @@ function Audit() {
     </>)
 }
 
+// ---------------------------------------------------------------- Legacy cameras
+function LegacyCameras() {
+  const cams = useAsync(legacyCameras, [])
+  const orgs = useAsync(() => platformUsage({ limit: 200 }), [])
+  const [org, setOrg] = useState({})
+  const [run, st, clear] = useAction()
+  const list = orgs.data?.items || orgs.data || []
+  const link = async (c) => {
+    if (!org[c.legacy_id]) return
+    if (await run(() => linkLegacyCamera(org[c.legacy_id], c.legacy_id), `${c.name} linked`)) cams.reload()
+  }
+  if (cams.loading && !cams.data) return <Loading />
+  if (cams.error) return <ErrorBox error={cams.error} onRetry={cams.reload} />
+  return (
+    <div className="panel">
+      <h3>Cameras from cameras.yaml</h3>
+      <p className="sub">Linking makes a camera visible to one organization as a platform camera (seats, occupancy, alerts, analytics). The original connection is not changed and no credential is copied.</p>
+      <ActionStatus st={st} clear={clear} />
+      {!cams.data?.length ? <Empty>No cameras configured.</Empty> : (
+        <div className="table-wrap"><table className="tbl">
+          <thead><tr><th>Camera</th><th>Model</th><th>State</th><th>Linked to</th><th>Link to organization</th></tr></thead>
+          <tbody>{cams.data.map((c) => (
+            <tr key={c.legacy_id}><td>{c.name} <span className="sub">({c.legacy_id})</span></td><td>{c.model}</td>
+              <td><Badge kind={c.state === 'LIVE' ? 'good' : 'warn'}>{c.state}</Badge></td>
+              <td>{c.organization_name || '—'}</td>
+              <td>{c.organization_id ? '—' : (
+                <span className="pg-actions">
+                  <select aria-label={`Organization for ${c.legacy_id}`} value={org[c.legacy_id] || ''} onChange={(e) => setOrg({ ...org, [c.legacy_id]: e.target.value })}>
+                    <option value="">Select…</option>{list.map((o) => <option key={o.id || o.organization_id} value={o.id || o.organization_id}>{o.name || o.organization_name}</option>)}
+                  </select>
+                  <button disabled={st.busy || !org[c.legacy_id]} onClick={() => link(c)}>Link</button></span>)}</td></tr>))}</tbody>
+        </table></div>)}
+    </div>)
+}
+
 // ---------------------------------------------------------------- Page
-const TABS = [['overview', 'Overview'], ['orgs', 'Organizations'], ['plans', 'Plans'], ['audit', 'Audit log']]
+const TABS = [['overview', 'Overview'], ['orgs', 'Organizations'], ['plans', 'Plans'], ['cameras', 'Legacy cameras'], ['audit', 'Audit log']]
 
 export default function SuperAdminPage({ user }) {
   const [tab, setTab] = useState('overview')
@@ -396,6 +457,7 @@ export default function SuperAdminPage({ user }) {
         {tab === 'overview' && <Overview />}
         {tab === 'orgs' && <Organizations />}
         {tab === 'plans' && <Plans />}
+        {tab === 'cameras' && <LegacyCameras />}
         {tab === 'audit' && <Audit />}
       </div>
     </div>)

@@ -111,6 +111,7 @@ class CameraRead(ORMModel):
     consecutive_failures: int
     username: str | None = None
     has_credentials: bool = False      # the password itself is never returned
+    legacy_camera_id: str | None = None   # set when this camera is a bridge to a cameras.yaml camera (Super Admin only)
     runtime: CameraRuntimeInfo | None = None
     created_at: datetime
     updated_at: datetime

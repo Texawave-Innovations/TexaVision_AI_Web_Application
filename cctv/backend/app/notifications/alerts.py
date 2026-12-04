@@ -173,6 +173,8 @@ class AlertEvaluator:
         while True:
             try:
                 await evaluate(self.factory)
+                from .subscription_notices import sweep
+                await sweep(self.factory)
             except asyncio.CancelledError:
                 raise
             except Exception:                                              # pragma: no cover

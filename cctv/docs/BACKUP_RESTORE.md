@@ -14,4 +14,6 @@ The script refuses to restore over the live database name. The DB role needs `CR
 After restoring an older dump run `alembic upgrade head`.
 
 ## Verified on this machine (2026-12-04)
-Backup of the live database succeeded (dump ~115 KB). Restore into the scratch database `texavision_test` succeeded (28 organizations, matching the source). Creating a brand-new target database failed because the `texavision` role lacks `CREATEDB` - the script reports this clearly; create the target as admin first.
+Backup of the live database succeeded (dump ~115 KB). Restore into the scratch database `texavision_test` succeeded (28 organizations, matching the source). Creating a brand-new target database failed because the `texavision` role lacks `CREATEDB` - the script now reports this clearly; create the target as admin first.
+
+Fresh-database restore WAS then verified on an isolated throwaway PostgreSQL 16 instance (separate data directory and port, the live server untouched): a new dump (`backups\\texavision_<timestamp>.dump`) was restored into a brand-new database and all 24 table row counts matched the live database, `alembic_version` 0007.
